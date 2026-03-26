@@ -1,7 +1,5 @@
-use anchor_lang::{
-  prelude::*,
-  solana_program::{ed25519_program::ID as ED25519_ID, instruction::Instruction},
-};
+use anchor_lang::{prelude::*, solana_program::instruction::Instruction};
+use solana_sdk_ids::ed25519_program::ID as ED25519_ID;
 
 use crate::error::ErrorCode;
 

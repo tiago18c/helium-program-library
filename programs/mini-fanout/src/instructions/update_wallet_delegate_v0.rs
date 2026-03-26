@@ -76,7 +76,7 @@ pub fn handler(
   mini_fanout.shares[args.index as usize].delegate = args.delegate;
   if !ctx.accounts.next_task.data_is_empty() {
     dequeue_task_v0(CpiContext::new_with_signer(
-      ctx.accounts.tuktuk_program.to_account_info(),
+      Tuktuk::id(),
       DequeueTaskV0 {
         task_queue: ctx.accounts.task_queue.to_account_info(),
         task: ctx.accounts.next_task.to_account_info(),

@@ -31,7 +31,7 @@ pub struct SetMakerTreeV0<'info> {
     seeds::program = bubblegum_program.key()
   )]
   /// CHECK: Checked by cpi
-  pub tree_authority: AccountInfo<'info>,
+  pub tree_authority: UncheckedAccount<'info>,
 
   /// CHECK: Checked by cpi
   #[account(mut)]
@@ -53,7 +53,7 @@ pub fn handler(ctx: Context<SetMakerTreeV0>, args: SetMakerTreeArgsV0) -> Result
 
   create_tree(
     CpiContext::new_with_signer(
-      ctx.accounts.bubblegum_program.to_account_info().clone(),
+      Bubblegum::id(),
       CreateTree {
         tree_authority: ctx.accounts.tree_authority.to_account_info().clone(),
         merkle_tree: ctx.accounts.merkle_tree.to_account_info().clone(),

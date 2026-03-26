@@ -1,5 +1,6 @@
 use std::cmp::max;
 
+use anchor_lang::solana_program::instruction::Instruction;
 use anchor_lang::{prelude::*, InstructionData};
 use modular_governance::{
   organization::accounts::OrganizationV0,
@@ -11,7 +12,6 @@ use modular_governance::{
     accounts::ResolutionSettingsV0, client::args::ResolveV0, types::ResolutionNode,
   },
 };
-use spl_token::solana_program::instruction::Instruction;
 use tuktuk_program::{
   compile_transaction,
   tuktuk::{
@@ -51,7 +51,7 @@ pub struct QueueResolveProposalV0<'info> {
     seeds = [b"queue_authority"],
     bump,
   )]
-  pub queue_authority: AccountInfo<'info>,
+  pub queue_authority: UncheckedAccount<'info>,
   #[account(mut)]
   pub task_queue: Box<Account<'info, TaskQueueV0>>,
   #[account(
@@ -60,9 +60,9 @@ pub struct QueueResolveProposalV0<'info> {
     seeds::program = tuktuk_program.key(),
   )]
   pub task_queue_authority: Box<Account<'info, TaskQueueAuthorityV0>>,
-  #[account(mut)]
   /// CHECK: via cpi
-  pub task: AccountInfo<'info>,
+  #[account(mut)]
+  pub task: UncheckedAccount<'info>,
   pub tuktuk_program: Program<'info, Tuktuk>,
   pub system_program: Program<'info, System>,
 }
@@ -112,7 +112,7 @@ pub fn handler(
 
   queue_task_v0(
     CpiContext::new_with_signer(
-      ctx.accounts.tuktuk_program.to_account_info(),
+      Tuktuk::id(),
       QueueTaskV0 {
         payer: ctx.accounts.payer.to_account_info(),
         queue_authority: ctx.accounts.queue_authority.to_account_info(),

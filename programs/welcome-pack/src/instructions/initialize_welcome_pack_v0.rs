@@ -37,7 +37,7 @@ pub struct InitializeWelcomePackV0<'info> {
   #[account(mut)]
   pub payer: Signer<'info>,
   /// CHECK: Rent refund
-  pub rent_refund: AccountInfo<'info>,
+  pub rent_refund: UncheckedAccount<'info>,
   pub lazy_distributor: Box<Account<'info, LazyDistributorV0>>,
   #[account(
     mut,
@@ -46,7 +46,7 @@ pub struct InitializeWelcomePackV0<'info> {
   )]
   pub recipient: Box<Account<'info, RecipientV0>>,
   /// CHECK: Basically an arg
-  pub asset_return_address: AccountInfo<'info>,
+  pub asset_return_address: UncheckedAccount<'info>,
   #[account(
     init_if_needed,
     payer = payer,
@@ -69,12 +69,12 @@ pub struct InitializeWelcomePackV0<'info> {
     seeds::program = bubblegum_cpi::ID,
     bump,
   )]
-  pub tree_authority: AccountInfo<'info>,
+  pub tree_authority: UncheckedAccount<'info>,
   /// CHECK: Checked by cpi
   pub leaf_owner: Signer<'info>,
   /// CHECK: Checked by cpi
   #[account(mut)]
-  pub merkle_tree: AccountInfo<'info>,
+  pub merkle_tree: UncheckedAccount<'info>,
   pub log_wrapper: Program<'info, Noop>,
   pub compression_program: Program<'info, SplAccountCompression>,
   pub system_program: Program<'info, System>,
@@ -88,7 +88,7 @@ pub const ATA_SIZE: usize = 165;
 pub const FANOUT_FUNDING_AMOUNT: u64 = 10000000;
 
 pub fn handler<'info>(
-  ctx: Context<'_, '_, '_, 'info, InitializeWelcomePackV0<'info>>,
+  ctx: Context<'info, InitializeWelcomePackV0<'info>>,
   args: InitializeWelcomePackArgsV0,
 ) -> Result<()> {
   require_gt!(args.rewards_split.len(), 0, ErrorCode::InvalidRewardsSplit);
@@ -103,11 +103,11 @@ pub fn handler<'info>(
   let remaining_accounts = ctx.remaining_accounts.to_vec();
   update_compression_destination_v0(
     CpiContext::new(
-      ctx.accounts.lazy_distributor_program.to_account_info(),
+      LazyDistributor::id(),
       UpdateCompressionDestinationV0 {
         owner: ctx.accounts.leaf_owner.to_account_info().clone(),
         destination: ctx.accounts.owner.to_account_info(),
-        merkle_tree: ctx.accounts.merkle_tree.clone(),
+        merkle_tree: ctx.accounts.merkle_tree.to_account_info(),
         compression_program: ctx.accounts.compression_program.to_account_info(),
         recipient: ctx.accounts.recipient.to_account_info(),
       },
@@ -121,11 +121,11 @@ pub fn handler<'info>(
     },
   )?;
   let transfer_accounts = bubblegum_cpi::bubblegum::cpi::accounts::Transfer {
-    tree_authority: ctx.accounts.tree_authority.clone(),
+    tree_authority: ctx.accounts.tree_authority.to_account_info(),
     leaf_owner: ctx.accounts.leaf_owner.to_account_info(),
     leaf_delegate: ctx.accounts.leaf_owner.to_account_info(),
     new_leaf_owner: ctx.accounts.welcome_pack.to_account_info(),
-    merkle_tree: ctx.accounts.merkle_tree.clone(),
+    merkle_tree: ctx.accounts.merkle_tree.to_account_info(),
     log_wrapper: ctx.accounts.log_wrapper.to_account_info(),
     compression_program: ctx.accounts.compression_program.to_account_info(),
     system_program: ctx.accounts.system_program.to_account_info(),
@@ -204,7 +204,7 @@ pub fn handler<'info>(
   if needed_transfer_amount > 0 {
     transfer(
       CpiContext::new(
-        ctx.accounts.system_program.to_account_info(),
+        System::id(),
         Transfer {
           from: ctx.accounts.payer.to_account_info(),
           to: ctx.accounts.welcome_pack.to_account_info(),

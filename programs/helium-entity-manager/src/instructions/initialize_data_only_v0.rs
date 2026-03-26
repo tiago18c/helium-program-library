@@ -50,11 +50,11 @@ pub struct InitializeDataOnlyV0<'info> {
     seeds::program = bubblegum_program.key()
   )]
   /// CHECK: Checked by cpi
-  pub tree_authority: AccountInfo<'info>,
+  pub tree_authority: UncheckedAccount<'info>,
 
   /// CHECK: Checked by cpi
   #[account(mut)]
-  pub merkle_tree: AccountInfo<'info>,
+  pub merkle_tree: UncheckedAccount<'info>,
 
   #[account(
     init,
@@ -123,7 +123,7 @@ pub fn handler(ctx: Context<InitializeDataOnlyV0>, args: InitializeDataOnlyArgsV
 
   token::mint_to(
     CpiContext::new(
-      ctx.accounts.token_program.to_account_info(),
+      Token::id(),
       MintTo {
         mint: ctx.accounts.collection.to_account_info(),
         to: ctx.accounts.token_account.to_account_info(),
@@ -136,11 +136,7 @@ pub fn handler(ctx: Context<InitializeDataOnlyV0>, args: InitializeDataOnlyArgsV
 
   create_metadata_accounts_v3(
     CpiContext::new_with_signer(
-      ctx
-        .accounts
-        .token_metadata_program
-        .to_account_info()
-        .clone(),
+      Metadata::id(),
       CreateMetadataAccountsV3 {
         metadata: ctx.accounts.metadata.to_account_info().clone(),
         mint: ctx.accounts.collection.to_account_info().clone(),
@@ -172,11 +168,7 @@ pub fn handler(ctx: Context<InitializeDataOnlyV0>, args: InitializeDataOnlyArgsV
 
   create_master_edition_v3(
     CpiContext::new_with_signer(
-      ctx
-        .accounts
-        .token_metadata_program
-        .to_account_info()
-        .clone(),
+      Metadata::id(),
       CreateMasterEditionV3 {
         edition: ctx.accounts.master_edition.to_account_info().clone(),
         mint: ctx.accounts.collection.to_account_info().clone(),
@@ -199,7 +191,7 @@ pub fn handler(ctx: Context<InitializeDataOnlyV0>, args: InitializeDataOnlyArgsV
 
   create_tree(
     CpiContext::new_with_signer(
-      ctx.accounts.bubblegum_program.to_account_info().clone(),
+      Bubblegum::id(),
       CreateTree {
         tree_authority: ctx.accounts.tree_authority.to_account_info().clone(),
         merkle_tree: ctx.accounts.merkle_tree.to_account_info().clone(),

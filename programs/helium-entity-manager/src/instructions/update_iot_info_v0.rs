@@ -13,6 +13,7 @@ use data_credits::{
     accounts::{BurnCommonV0, BurnWithoutTrackingV0},
     burn_without_tracking_v0,
   },
+  program::DataCredits,
   BurnWithoutTrackingArgsV0, DataCreditsV0,
 };
 use helium_sub_daos::{DaoV0, SubDaoV0};
@@ -88,7 +89,7 @@ pub struct UpdateIotInfoV0<'info> {
   pub compression_program: Program<'info, SplAccountCompression>,
   /// CHECK: Checked with constraints
   #[account(address = data_credits::ID)]
-  pub data_credits_program: AccountInfo<'info>,
+  pub data_credits_program: UncheckedAccount<'info>,
   pub token_program: Program<'info, Token>,
   pub associated_token_program: Program<'info, AssociatedToken>,
   pub system_program: Program<'info, System>,
@@ -108,12 +109,12 @@ impl<'info> UpdateIotInfoV0<'info> {
       },
     };
 
-    CpiContext::new(self.data_credits_program.to_account_info(), cpi_accounts)
+    CpiContext::new(DataCredits::id(), cpi_accounts)
   }
 }
 
 pub fn handler<'info>(
-  ctx: Context<'_, '_, '_, 'info, UpdateIotInfoV0<'info>>,
+  ctx: Context<'info, UpdateIotInfoV0<'info>>,
   args: UpdateIotInfoArgsV0,
 ) -> Result<()> {
   verify_compressed_nft(VerifyCompressedNftArgs {

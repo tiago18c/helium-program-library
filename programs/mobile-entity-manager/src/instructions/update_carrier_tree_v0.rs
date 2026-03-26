@@ -38,9 +38,9 @@ pub struct UpdateCarrierTreeV0<'info> {
   )]
   /// CHECK: Checked by cpi
   pub new_tree_authority: UncheckedAccount<'info>,
-  #[account(mut)]
   /// CHECK: Checked by cpi
-  pub new_merkle_tree: AccountInfo<'info>,
+  #[account(mut)]
+  pub new_merkle_tree: UncheckedAccount<'info>,
 
   pub log_wrapper: Program<'info, Noop>,
   pub system_program: Program<'info, System>,
@@ -64,7 +64,7 @@ pub fn handler(ctx: Context<UpdateCarrierTreeV0>, args: UpdateCarrierTreeArgsV0)
 
   create_tree(
     CpiContext::new_with_signer(
-      ctx.accounts.bubblegum_program.to_account_info().clone(),
+      Bubblegum::id(),
       CreateTree {
         tree_authority: ctx.accounts.new_tree_authority.to_account_info().clone(),
         merkle_tree: ctx.accounts.new_merkle_tree.to_account_info().clone(),

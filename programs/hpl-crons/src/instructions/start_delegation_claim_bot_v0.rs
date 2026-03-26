@@ -1,9 +1,9 @@
 use std::cmp::max;
 
+use anchor_lang::solana_program::instruction::Instruction;
 use anchor_lang::{prelude::*, InstructionData};
 use anchor_spl::token::{Mint, TokenAccount};
 use helium_sub_daos::{DaoV0, DelegatedPositionV0, SubDaoV0};
-use spl_token::solana_program::instruction::Instruction;
 use tuktuk_program::{
   compile_transaction,
   tuktuk::{
@@ -31,7 +31,7 @@ pub struct StartDelegationClaimBotV0<'info> {
     seeds = [b"queue_authority"],
     bump,
   )]
-  pub queue_authority: AccountInfo<'info>,
+  pub queue_authority: UncheckedAccount<'info>,
   #[account(
     mut,
     has_one = task_queue,
@@ -49,7 +49,7 @@ pub struct StartDelegationClaimBotV0<'info> {
   pub task_queue_authority: Box<Account<'info, TaskQueueAuthorityV0>>,
   /// CHECK: Being initialize via cpi
   #[account(mut)]
-  pub task: AccountInfo<'info>,
+  pub task: UncheckedAccount<'info>,
   pub delegated_position: Account<'info, DelegatedPositionV0>,
   #[account(has_one = dao)]
   pub sub_dao: Box<Account<'info, SubDaoV0>>,
@@ -133,7 +133,7 @@ pub fn handler(
   ctx.accounts.delegation_claim_bot.next_task = ctx.accounts.task.key();
   queue_task_v0(
     CpiContext::new_with_signer(
-      ctx.accounts.tuktuk_program.to_account_info(),
+      Tuktuk::id(),
       QueueTaskV0 {
         payer: ctx.accounts.payer.to_account_info(),
         queue_authority: ctx.accounts.queue_authority.to_account_info(),

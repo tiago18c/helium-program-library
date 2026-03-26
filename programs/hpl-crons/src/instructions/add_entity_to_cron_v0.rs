@@ -24,7 +24,7 @@ pub struct AddEntityToCronV0<'info> {
     bump,
   )]
   /// CHECK: By seeds
-  pub authority: AccountInfo<'info>,
+  pub authority: UncheckedAccount<'info>,
   pub key_to_asset: Account<'info, KeyToAssetV0>,
   #[account(mut, has_one = authority)]
   pub cron_job: Box<Account<'info, CronJobV0>>,
@@ -35,7 +35,7 @@ pub struct AddEntityToCronV0<'info> {
     seeds::program = cron_program.key(),
   )]
   /// CHECK: Via CPI
-  pub cron_job_transaction: AccountInfo<'info>,
+  pub cron_job_transaction: UncheckedAccount<'info>,
   pub system_program: Program<'info, System>,
   pub cron_program: Program<'info, Cron>,
 }
@@ -43,7 +43,7 @@ pub struct AddEntityToCronV0<'info> {
 pub fn handler(ctx: Context<AddEntityToCronV0>, args: AddEntityToCronArgsV0) -> Result<()> {
   add_cron_transaction_v0(
     CpiContext::new_with_signer(
-      ctx.accounts.cron_program.to_account_info(),
+      Cron::id(),
       AddCronTransactionV0 {
         payer: ctx.accounts.payer.to_account_info(),
         authority: ctx.accounts.authority.to_account_info(),

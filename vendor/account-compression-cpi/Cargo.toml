@@ -1,0 +1,22 @@
+[package]
+name = "account-compression-cpi"
+version = "0.4.0"
+edition = "2021"
+description = "Anchor CPI client for SPL account compression program (vendored with anchor v1 support)"
+
+[lib]
+name = "account_compression_cpi"
+
+[features]
+default = []
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+cpi = ["no-entrypoint"]
+idl-build = ["anchor-lang/idl-build"]
+
+[dependencies]
+anchor-lang = { workspace = true }
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))'] }

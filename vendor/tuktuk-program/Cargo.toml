@@ -1,0 +1,19 @@
+[package]
+name = "tuktuk-program"
+version = "0.3.2"
+edition = "2021"
+description = "Raw rust sdk for interacting with the tuktuk program (vendored with anchor v1 support)"
+
+[lib]
+name = "tuktuk_program"
+
+[features]
+default = []
+idl-build = ["anchor-lang/idl-build"]
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))'] }
+
+[dependencies]
+anchor-lang = { workspace = true }
+solana-program = { workspace = true }

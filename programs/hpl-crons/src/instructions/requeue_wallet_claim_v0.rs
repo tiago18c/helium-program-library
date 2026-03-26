@@ -7,7 +7,7 @@ use crate::NUM_QUEUED_PER_BATCH;
 #[derive(Accounts)]
 pub struct RequeueWalletClaimV0<'info> {
   /// CHECK: No check
-  pub wallet: AccountInfo<'info>,
+  pub wallet: UncheckedAccount<'info>,
 }
 
 #[derive(AnchorSerialize, AnchorDeserialize)]

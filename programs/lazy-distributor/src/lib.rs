@@ -44,7 +44,7 @@ pub mod lazy_distributor {
   }
 
   pub fn initialize_compression_recipient_v0<'info>(
-    ctx: Context<'_, '_, '_, 'info, InitializeCompressionRecipientV0<'info>>,
+    ctx: Context<'info, InitializeCompressionRecipientV0<'info>>,
     args: InitializeCompressionRecipientArgsV0,
   ) -> Result<()> {
     initialize_compression_recipient_v0::handler(ctx, args)
@@ -58,13 +58,13 @@ pub mod lazy_distributor {
   }
 
   pub fn distribute_rewards_v0<'info>(
-    ctx: Context<'_, '_, '_, 'info, DistributeRewardsV0<'info>>,
+    ctx: Context<'info, DistributeRewardsV0<'info>>,
   ) -> Result<()> {
     distribute_rewards_v0::handler(ctx)
   }
 
   pub fn distribute_compression_rewards_v0<'info>(
-    ctx: Context<'_, '_, '_, 'info, DistributeCompressionRewardsV0<'info>>,
+    ctx: Context<'info, DistributeCompressionRewardsV0<'info>>,
     args: DistributeCompressionRewardsArgsV0,
   ) -> Result<()> {
     distribute_compression_rewards_v0::handler(ctx, args)
@@ -78,7 +78,7 @@ pub mod lazy_distributor {
   }
 
   pub fn update_compression_destination_v0<'info>(
-    ctx: Context<'_, '_, '_, 'info, UpdateCompressionDestinationV0<'info>>,
+    ctx: Context<'info, UpdateCompressionDestinationV0<'info>>,
     args: UpdateCompressionDestinationArgsV0,
   ) -> Result<()> {
     update_compression_destination_v0::handler(ctx, args)
@@ -89,7 +89,7 @@ pub mod lazy_distributor {
   }
 
   pub fn distribute_custom_destination_v0<'info>(
-    ctx: Context<'_, '_, '_, 'info, DistributeCustomDestinationV0<'info>>,
+    ctx: Context<'info, DistributeCustomDestinationV0<'info>>,
   ) -> Result<()> {
     distribute_custom_destination_v0::handler(ctx)
   }

@@ -18,12 +18,11 @@ no-log-ix-name = []
 cpi = ["no-entrypoint"]
 default = []
 
-[profile.release]
-overflow-checks = true
 
 [dependencies]
 anchor-lang = { workspace = true }
 anchor-spl = { workspace = true }
+solana-program = { workspace = true }
 solana-zk-sdk = { workspace = true }
 account-compression-cpi = { workspace = true }
 uint = "0.9"

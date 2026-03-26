@@ -19,13 +19,13 @@ pub struct AddWalletToEntityCronV0<'info> {
   pub payer: Signer<'info>,
   pub user_authority: Signer<'info>,
   /// CHECK: None needed
-  pub wallet: AccountInfo<'info>,
+  pub wallet: UncheckedAccount<'info>,
   #[account(
     seeds = [b"entity_cron_authority", user_authority.key().as_ref()],
     bump,
   )]
   /// CHECK: By seeds
-  pub authority: AccountInfo<'info>,
+  pub authority: UncheckedAccount<'info>,
   #[account(mut, has_one = authority)]
   pub cron_job: Box<Account<'info, CronJobV0>>,
   #[account(
@@ -35,7 +35,7 @@ pub struct AddWalletToEntityCronV0<'info> {
     seeds::program = cron_program.key(),
   )]
   /// CHECK: Via CPI
-  pub cron_job_transaction: AccountInfo<'info>,
+  pub cron_job_transaction: UncheckedAccount<'info>,
   pub system_program: Program<'info, System>,
   pub cron_program: Program<'info, Cron>,
 }
@@ -46,7 +46,7 @@ pub fn handler(
 ) -> Result<()> {
   add_cron_transaction_v0(
     CpiContext::new_with_signer(
-      ctx.accounts.cron_program.to_account_info(),
+      Cron::id(),
       AddCronTransactionV0 {
         payer: ctx.accounts.payer.to_account_info(),
         authority: ctx.accounts.authority.to_account_info(),

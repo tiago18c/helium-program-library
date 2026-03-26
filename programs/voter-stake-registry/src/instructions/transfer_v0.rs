@@ -66,13 +66,12 @@ pub struct TransferArgsV0 {
 
 impl<'info> TransferV0<'info> {
   pub fn transfer_ctx(&self) -> CpiContext<'_, '_, '_, 'info, token::Transfer<'info>> {
-    let program = self.token_program.to_account_info();
     let accounts = token::Transfer {
       from: self.source_vault.to_account_info(),
       to: self.target_vault.to_account_info(),
       authority: self.source_position.to_account_info(),
     };
-    CpiContext::new(program, accounts)
+    CpiContext::new(Token::id(), accounts)
   }
 }
 

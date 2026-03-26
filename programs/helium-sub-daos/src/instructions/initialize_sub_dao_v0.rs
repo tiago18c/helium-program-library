@@ -73,7 +73,7 @@ pub struct InitializeSubDaoV0<'info> {
   pub sub_dao_freeze_authority: Signer<'info>,
   /// CHECK: Checked via CPI
   #[account(mut)]
-  pub treasury: AccountInfo<'info>,
+  pub treasury: UncheckedAccount<'info>,
   /// CHECK: Checked via CPI
   #[account(
     mut,
@@ -81,7 +81,7 @@ pub struct InitializeSubDaoV0<'info> {
     seeds::program = circuit_breaker_program.key(),
     bump,
   )]
-  pub treasury_circuit_breaker: AccountInfo<'info>,
+  pub treasury_circuit_breaker: UncheckedAccount<'info>,
   /// CHECK: Checked via cpi
   #[account(
     mut,
@@ -89,7 +89,7 @@ pub struct InitializeSubDaoV0<'info> {
     seeds::program = treasury_management_program.key(),
     bump,
   )]
-  pub treasury_management: AccountInfo<'info>,
+  pub treasury_management: UncheckedAccount<'info>,
 
   pub system_program: Program<'info, System>,
   pub token_program: Program<'info, Token>,
@@ -110,7 +110,7 @@ pub fn create_end_epoch_cron(curr_ts: i64, offset: u64) -> String {
 pub fn handler(ctx: Context<InitializeSubDaoV0>, args: InitializeSubDaoArgsV0) -> Result<()> {
   initialize_treasury_management_v0(
     CpiContext::new(
-      ctx.accounts.treasury_management_program.to_account_info(),
+      TreasuryManagement::id(),
       InitializeTreasuryManagementV0 {
         payer: ctx.accounts.payer.to_account_info(),
         treasury_management: ctx.accounts.treasury_management.to_account_info(),
@@ -139,7 +139,7 @@ pub fn handler(ctx: Context<InitializeSubDaoV0>, args: InitializeSubDaoArgsV0) -
 
   set_authority(
     CpiContext::new(
-      ctx.accounts.token_program.to_account_info(),
+      Token::id(),
       SetAuthority {
         account_or_mint: ctx.accounts.dnt_mint.to_account_info(),
         current_authority: ctx.accounts.sub_dao_freeze_authority.to_account_info(),

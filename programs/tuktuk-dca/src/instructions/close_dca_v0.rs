@@ -85,7 +85,7 @@ pub fn handler(ctx: Context<CloseDcaV0>) -> Result<()> {
   if remaining_balance > 0 {
     anchor_spl::token::transfer(
       CpiContext::new_with_signer(
-        ctx.accounts.token_program.to_account_info(),
+        Token::id(),
         anchor_spl::token::Transfer {
           from: ctx.accounts.input_account.to_account_info(),
           to: ctx.accounts.authority_input_account.to_account_info(),
@@ -99,7 +99,7 @@ pub fn handler(ctx: Context<CloseDcaV0>) -> Result<()> {
 
   // Close the input token account
   anchor_spl::token::close_account(CpiContext::new_with_signer(
-    ctx.accounts.token_program.to_account_info(),
+    Token::id(),
     anchor_spl::token::CloseAccount {
       account: ctx.accounts.input_account.to_account_info(),
       destination: ctx.accounts.rent_refund.to_account_info(),
@@ -111,7 +111,7 @@ pub fn handler(ctx: Context<CloseDcaV0>) -> Result<()> {
   // Only dequeue the task if it's not pointing to itself (which means no task scheduled)
   if ctx.accounts.next_task.key() != ctx.accounts.dca.key() {
     dequeue_task_v0(CpiContext::new_with_signer(
-      ctx.accounts.tuktuk_program.to_account_info(),
+      Tuktuk::id(),
       DequeueTaskV0 {
         task_queue: ctx.accounts.task_queue.to_account_info(),
         task: ctx.accounts.next_task.to_account_info(),

@@ -1,5 +1,4 @@
-use anchor_lang::solana_program;
-use solana_program::keccak::hashv;
+use solana_keccak_hasher::hashv;
 
 pub type Node = [u8; 32];
 

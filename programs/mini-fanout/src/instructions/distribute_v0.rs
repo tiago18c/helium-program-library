@@ -1,9 +1,7 @@
-use anchor_lang::{
-  prelude::*,
-  solana_program::sysvar::instructions::{get_instruction_relative, ID as IX_ID},
-};
+use anchor_lang::prelude::*;
 use anchor_spl::token::{self, Token, TokenAccount, Transfer};
 use shared_utils::try_from;
+use solana_instructions_sysvar::{get_instruction_relative, ID as IX_ID};
 use tuktuk_program::{
   tuktuk, RunTaskReturnV0, TaskQueueV0, TaskReturnV0, TransactionSourceV0, TriggerV0,
 };
@@ -36,7 +34,7 @@ pub struct DistributeV0<'info> {
   /// The Instruction Sysvar has not been implemented
   /// in the Anchor framework yet, so this is the safe approach.
   #[account(address = IX_ID)]
-  pub instruction_sysvar: AccountInfo<'info>,
+  pub instruction_sysvar: UncheckedAccount<'info>,
   // Remaining accounts: shareholder token accounts (as TokenAccount)
 }
 
@@ -91,9 +89,7 @@ pub fn verify_running_in_tuktuk(instruction_sysvar: AccountInfo, task_id: Pubkey
   Ok(())
 }
 
-pub fn handler<'info>(
-  ctx: Context<'_, '_, '_, 'info, DistributeV0<'info>>,
-) -> Result<RunTaskReturnV0> {
+pub fn handler<'info>(ctx: Context<'info, DistributeV0<'info>>) -> Result<RunTaskReturnV0> {
   verify_running_in_tuktuk(
     ctx.accounts.instruction_sysvar.to_account_info(),
     ctx.accounts.mini_fanout.next_task,
@@ -194,7 +190,6 @@ pub fn handler<'info>(
   }
 
   let token_account_info = token_account.to_account_info();
-  let token_program_info = ctx.accounts.token_program.to_account_info();
   let mini_fanout_info = mini_fanout.to_account_info();
   // Have to vec/clone the seeds since we're borrowing mini_fanout is mutable to edit the shares
   let seeds_vec = crate::fanout_seeds!(mini_fanout)
@@ -218,7 +213,7 @@ pub fn handler<'info>(
           ErrorCode::InvalidOwner
         );
         let cpi_ctx = CpiContext::new(
-          token_program_info.clone(),
+          Token::id(),
           Transfer {
             from: token_account_info.clone(),
             to: to_token_account.clone(),

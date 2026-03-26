@@ -1,4 +1,5 @@
-use anchor_lang::{prelude::*, solana_program, solana_program::instruction::Instruction};
+use anchor_lang::{prelude::*, solana_program::instruction::Instruction};
+use solana_keccak_hasher as keccak;
 
 use crate::{
   canopy::fill_in_proof_from_canopy,
@@ -49,7 +50,7 @@ pub struct ExecuteTransactionV0<'info> {
     bump
   )]
   /// CHECK: You can throw things behind this signer and it will sign the tx via cpi
-  pub lazy_signer: AccountInfo<'info>,
+  pub lazy_signer: UncheckedAccount<'info>,
   /// CHECK: Temporary. We can remove this once executed txns is fully populated
   #[account(
     constraint = block.lamports() == 0,
@@ -57,11 +58,11 @@ pub struct ExecuteTransactionV0<'info> {
     seeds = ["block".as_bytes(), lazy_transactions.key().as_ref(), &args.index.to_le_bytes()],
     bump
   )]
-  pub block: AccountInfo<'info>,
+  pub block: UncheckedAccount<'info>,
   pub system_program: Program<'info, System>,
   /// CHECK: Checked by has_one
   #[account(mut)]
-  pub executed_transactions: AccountInfo<'info>,
+  pub executed_transactions: UncheckedAccount<'info>,
 }
 
 pub fn handler(ctx: Context<ExecuteTransactionV0>, args: ExecuteTransactionArgsV0) -> Result<()> {
@@ -95,10 +96,7 @@ pub fn handler(ctx: Context<ExecuteTransactionV0>, args: ExecuteTransactionArgsV
   let ixs = args
     .instructions
     .iter()
-    .map(|i| {
-      i.try_to_vec()
-        .map_err(|_| error!(ErrorCode::InstructionSerializeFailed))
-    })
+    .map(|i| borsh::to_vec(i).map_err(|_| error!(ErrorCode::InstructionSerializeFailed)))
     .collect::<Result<Vec<Vec<u8>>>>()
     .unwrap();
 
@@ -114,7 +112,7 @@ pub fn handler(ctx: Context<ExecuteTransactionV0>, args: ExecuteTransactionArgsV
     .map(|v| v.as_slice())
     .collect::<Vec<&[u8]>>();
 
-  let hash = solana_program::keccak::hashv(to_hash).0;
+  let hash = keccak::hashv(to_hash).to_bytes();
 
   if !verify(proof, ctx.accounts.lazy_transactions.root, hash, args.index) {
     return Err(error!(ErrorCode::InvalidData));
@@ -163,7 +161,7 @@ pub fn handler(ctx: Context<ExecuteTransactionV0>, args: ExecuteTransactionArgsV
         is_writable: acct.is_writable,
       })
     }
-    solana_program::program::invoke_signed(
+    anchor_lang::solana_program::program::invoke_signed(
       &Instruction {
         program_id: *ctx.remaining_accounts[ix.program_id_index as usize].key,
         accounts: account_infos,

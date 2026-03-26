@@ -1,12 +1,10 @@
-use anchor_lang::{
-  prelude::*,
-  solana_program::sysvar::instructions::{get_instruction_relative, ID as IX_ID},
-};
+use anchor_lang::prelude::*;
 use anchor_spl::{
   associated_token::AssociatedToken,
   token::{Mint, Token, TokenAccount},
 };
 use pyth_solana_receiver_sdk::price_update::{PriceUpdateV2, VerificationLevel};
+use solana_instructions_sysvar::{get_instruction_relative, ID as IX_ID};
 use tuktuk_dca::{
   cpi::{
     accounts::InitializeDcaNestedV0 as InitializeDcaNestedV0Accounts, initialize_dca_nested_v0,
@@ -76,7 +74,7 @@ pub struct TopOffHntV0<'info> {
   /// The Instruction Sysvar has not been implemented
   /// in the Anchor framework yet, so this is the safe approach.
   #[account(address = IX_ID)]
-  pub instruction_sysvar: AccountInfo<'info>,
+  pub instruction_sysvar: UncheckedAccount<'info>,
   /// CHECK: Custom signer for DCA operations
   #[account(mut)]
   pub dca_custom_signer: Signer<'info>,
@@ -118,9 +116,7 @@ pub fn verify_running_in_tuktuk(instruction_sysvar: AccountInfo, task_id: Pubkey
   Ok(())
 }
 
-pub fn handler<'info>(
-  ctx: Context<'_, '_, '_, 'info, TopOffHntV0<'info>>,
-) -> Result<RunTaskReturnV0> {
+pub fn handler<'info>(ctx: Context<'info, TopOffHntV0<'info>>) -> Result<RunTaskReturnV0> {
   let auto_top_off_key = ctx.accounts.auto_top_off.key();
   let mut auto_top_off = ctx.accounts.auto_top_off.load_mut()?;
   verify_running_in_tuktuk(
@@ -295,7 +291,7 @@ pub fn handler<'info>(
       // Initialize new DCA using nested version (no tuktuk accounts needed)
       let dca_result = initialize_dca_nested_v0(
         CpiContext::new_with_signer(
-          ctx.accounts.tuktuk_dca_program.to_account_info(),
+          TuktukDca::id(),
           InitializeDcaNestedV0Accounts {
             core: tuktuk_dca::cpi::accounts::InitializeDcaCore {
               rent_payer: ctx.accounts.dca_custom_signer.to_account_info(),

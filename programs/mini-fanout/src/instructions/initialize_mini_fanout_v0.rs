@@ -32,7 +32,7 @@ pub struct InitializeMiniFanoutV0<'info> {
   #[account(mut)]
   pub payer: Signer<'info>,
   /// CHECK: Just needed for setting the owner of the mini fanout
-  pub owner: AccountInfo<'info>,
+  pub owner: UncheckedAccount<'info>,
   /// The namespace for the seeds
   pub namespace: Signer<'info>,
   #[account(

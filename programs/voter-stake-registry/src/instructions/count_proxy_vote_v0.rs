@@ -25,7 +25,7 @@ pub struct CountProxyVoteV0<'info> {
   #[account(mut)]
   pub registrar: Box<Account<'info, Registrar>>,
   /// CHECK: Checked via the has_one on proxy_marker
-  pub voter: AccountInfo<'info>,
+  pub voter: UncheckedAccount<'info>,
   #[account(
     seeds = ["proxy_marker".as_bytes(), voter.key().as_ref(), proposal.key().as_ref()],
     bump = proxy_marker.bump_seed,
@@ -62,14 +62,14 @@ pub struct CountProxyVoteV0<'info> {
   pub proposal_config: Account<'info, ProposalConfigV0>,
   /// CHECK: Checked via cpi
   #[account(mut)]
-  pub state_controller: AccountInfo<'info>,
+  pub state_controller: UncheckedAccount<'info>,
   /// CHECK: Checked via has_one
-  pub on_vote_hook: AccountInfo<'info>,
+  pub on_vote_hook: UncheckedAccount<'info>,
   /// CHECK: Checked via constraint
   #[account(
     constraint = *proposal.to_account_info().owner == proposal_program.key()
   )]
-  pub proposal_program: AccountInfo<'info>,
+  pub proposal_program: UncheckedAccount<'info>,
   pub system_program: Program<'info, System>,
 }
 
@@ -126,7 +126,7 @@ pub fn handler(ctx: Context<CountProxyVoteV0>) -> Result<()> {
   for choice in choices_to_remove {
     proposal::cpi::vote_v0(
       CpiContext::new_with_signer(
-        ctx.accounts.proposal_program.to_account_info(),
+        *ctx.accounts.proposal_program.key,
         proposal::cpi::accounts::VoteV0 {
           voter: ctx.accounts.voter.to_account_info(),
           vote_controller: ctx.accounts.registrar.to_account_info(),
@@ -149,7 +149,7 @@ pub fn handler(ctx: Context<CountProxyVoteV0>) -> Result<()> {
   for choice in choices_to_add {
     proposal::cpi::vote_v0(
       CpiContext::new_with_signer(
-        ctx.accounts.proposal_program.to_account_info(),
+        *ctx.accounts.proposal_program.key,
         proposal::cpi::accounts::VoteV0 {
           voter: ctx.accounts.voter.to_account_info(),
           vote_controller: ctx.accounts.registrar.to_account_info(),

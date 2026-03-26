@@ -35,7 +35,7 @@ pub struct UpdateDataOnlyTreeV0<'info> {
     bump,
     seeds::program = bubblegum_program.key()
   )]
-  pub new_tree_authority: AccountInfo<'info>,
+  pub new_tree_authority: UncheckedAccount<'info>,
 
   /// CHECK: checked with seeds
   #[account(mut,
@@ -45,7 +45,7 @@ pub struct UpdateDataOnlyTreeV0<'info> {
     ],
     bump
   )]
-  pub data_only_escrow: AccountInfo<'info>,
+  pub data_only_escrow: UncheckedAccount<'info>,
 
   /// CHECK: Checked by cpi
   #[account(mut)]
@@ -80,7 +80,7 @@ pub fn handler(ctx: Context<UpdateDataOnlyTreeV0>) -> Result<()> {
   let data_only_seeds: &[&[&[u8]]] = &[data_only_config_seeds!(ctx.accounts.data_only_config)];
   create_tree(
     CpiContext::new_with_signer(
-      ctx.accounts.bubblegum_program.to_account_info().clone(),
+      Bubblegum::id(),
       CreateTree {
         tree_authority: ctx.accounts.new_tree_authority.to_account_info().clone(),
         merkle_tree: ctx.accounts.new_merkle_tree.to_account_info().clone(),

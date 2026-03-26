@@ -38,7 +38,7 @@ pub struct SetCurrentRewardsWrapperV1<'info> {
     seeds = ["oracle_signer".as_bytes()],
     bump
   )]
-  pub oracle_signer: AccountInfo<'info>,
+  pub oracle_signer: UncheckedAccount<'info>,
   pub lazy_distributor_program: Program<'info, LazyDistributor>,
   pub system_program: Program<'info, System>,
 }
@@ -59,12 +59,8 @@ pub fn handler(
 
   let signer_seeds: &[&[&[u8]]] = &[&["oracle_signer".as_bytes(), &[ctx.bumps.oracle_signer]]];
   set_current_rewards_v0(
-    CpiContext::new_with_signer(
-      ctx.accounts.lazy_distributor_program.to_account_info(),
-      cpi_accounts,
-      signer_seeds,
-    )
-    .with_remaining_accounts(vec![approver]),
+    CpiContext::new_with_signer(LazyDistributor::id(), cpi_accounts, signer_seeds)
+      .with_remaining_accounts(vec![approver]),
     SetCurrentRewardsArgsV0 {
       oracle_index: args.oracle_index,
       current_rewards: args.current_rewards,

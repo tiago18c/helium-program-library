@@ -38,7 +38,7 @@ pub struct NoEmitV0<'info> {
     seeds = [b"not_emitted"],
     bump
   )]
-  pub no_emit_wallet: AccountInfo<'info>,
+  pub no_emit_wallet: UncheckedAccount<'info>,
   #[account(
     init_if_needed,
     payer = payer,
@@ -88,7 +88,7 @@ pub mod no_emit {
       .unwrap();
     burn(
       CpiContext::new_with_signer(
-        ctx.accounts.token_program.to_account_info(),
+        Token::id(),
         Burn {
           mint: ctx.accounts.mint.to_account_info(),
           from: ctx.accounts.token_account.to_account_info(),

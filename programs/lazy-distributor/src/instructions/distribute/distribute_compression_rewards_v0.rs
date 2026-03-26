@@ -1,7 +1,5 @@
-use account_compression_cpi::account_compression::program::SplAccountCompression;
 use anchor_lang::prelude::*;
-use bubblegum_cpi::get_asset_id;
-use shared_utils::*;
+use shared_utils::{get_asset_id, verify_compressed_nft, VerifyCompressedNftArgs};
 
 use super::common::*;
 use crate::error::ErrorCode;
@@ -19,11 +17,12 @@ pub struct DistributeCompressionRewardsV0<'info> {
   pub common: DistributeRewardsCommonV0<'info>,
   /// CHECK: The merkle tree
   pub merkle_tree: UncheckedAccount<'info>,
-  pub compression_program: Program<'info, SplAccountCompression>,
+  /// CHECK: Verified as SPL Account Compression program during CPI
+  pub compression_program: UncheckedAccount<'info>,
 }
 
 pub fn handler<'info>(
-  ctx: Context<'_, '_, '_, 'info, DistributeCompressionRewardsV0<'info>>,
+  ctx: Context<'info, DistributeCompressionRewardsV0<'info>>,
   args: DistributeCompressionRewardsArgsV0,
 ) -> Result<()> {
   require_eq!(

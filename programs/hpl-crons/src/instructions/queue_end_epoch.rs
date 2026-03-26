@@ -1,11 +1,11 @@
 use std::cmp::max;
 
+use anchor_lang::solana_program::instruction::Instruction;
 use anchor_lang::{prelude::*, system_program, InstructionData};
 use helium_sub_daos::{
   accounts::CalculateUtilityScoreV0, instruction::IssueRewardsV0, CalculateUtilityScoreArgsV0,
   DaoV0, IssueRewardsArgsV0, SubDaoV0,
 };
-use spl_token::solana_program::instruction::Instruction;
 use tuktuk_program::{
   compile_transaction,
   write_return_tasks::{write_return_tasks, AccountWithSeeds, PayerInfo, WriteReturnTasksArgs},
@@ -39,7 +39,7 @@ pub struct QueueEndEpoch<'info> {
     seeds = [b"task_return_account"],
     bump,
   )]
-  pub task_return_account: AccountInfo<'info>,
+  pub task_return_account: UncheckedAccount<'info>,
   /// CHECK: Just used for key
   #[account(constraint = *task_queue.owner == tuktuk_program::tuktuk::ID)]
   pub task_queue: UncheckedAccount<'info>,
@@ -139,7 +139,7 @@ pub fn handler(ctx: Context<QueueEndEpoch>) -> Result<RunTaskReturnV0> {
         dao_epoch_info,
         sub_dao_epoch_info: *sub_dao_epoch_info,
         system_program: system_program::ID,
-        token_program: spl_token::ID,
+        token_program: anchor_spl::token::ID,
         circuit_breaker_program: CIRCUIT_BREAKER_PROGRAM,
         prev_sub_dao_epoch_info: *prev_sub_dao_epoch_info,
         not_emitted_counter: Pubkey::find_program_address(
@@ -165,7 +165,7 @@ pub fn handler(ctx: Context<QueueEndEpoch>) -> Result<RunTaskReturnV0> {
         dao_epoch_info,
         sub_dao_epoch_info: *sub_dao_epoch_info,
         system_program: system_program::ID,
-        token_program: spl_token::ID,
+        token_program: anchor_spl::token::ID,
         circuit_breaker_program: CIRCUIT_BREAKER_PROGRAM,
         prev_sub_dao_epoch_info: *prev_sub_dao_epoch_info,
         hnt_circuit_breaker,
@@ -192,12 +192,12 @@ pub fn handler(ctx: Context<QueueEndEpoch>) -> Result<RunTaskReturnV0> {
         &no_emit::ID,
       )
       .0,
-      token_account: spl_associated_token_account::get_associated_token_address(
+      token_account: anchor_spl::associated_token::get_associated_token_address(
         &no_emit_wallet,
         &hnt_mint,
       ),
       mint: hnt_mint,
-      token_program: spl_token::ID,
+      token_program: anchor_spl::token::ID,
     }
     .to_account_metas(None),
     data: no_emit::instruction::NoEmitV0.data(),

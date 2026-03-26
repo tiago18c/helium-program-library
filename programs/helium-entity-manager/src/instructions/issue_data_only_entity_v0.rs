@@ -89,10 +89,10 @@ pub struct IssueDataOnlyEntityV0<'info> {
   )]
   pub tree_authority: Box<Account<'info, TreeConfig>>,
   /// CHECK: Used in cpi
-  pub recipient: AccountInfo<'info>,
+  pub recipient: UncheckedAccount<'info>,
   /// CHECK: Used in cpi
   #[account(mut)]
-  pub merkle_tree: AccountInfo<'info>,
+  pub merkle_tree: UncheckedAccount<'info>,
 
   /// CHECK: checked with seeds
   #[account(mut,
@@ -102,7 +102,7 @@ pub struct IssueDataOnlyEntityV0<'info> {
     ],
     bump
   )]
-  pub data_only_escrow: AccountInfo<'info>,
+  pub data_only_escrow: UncheckedAccount<'info>,
   #[account(
     seeds = ["collection_cpi".as_bytes()],
     seeds::program = bubblegum_program.key(),
@@ -113,7 +113,7 @@ pub struct IssueDataOnlyEntityV0<'info> {
 
   /// CHECK: Verified by constraint  
   #[account(address = mpl_token_metadata::ID)]
-  pub token_metadata_program: AccountInfo<'info>,
+  pub token_metadata_program: UncheckedAccount<'info>,
   pub log_wrapper: Program<'info, Noop>,
   pub bubblegum_program: Program<'info, Bubblegum>,
   pub compression_program: Program<'info, SplAccountCompression>,
@@ -140,7 +140,7 @@ impl<'info> IssueDataOnlyEntityV0<'info> {
       bubblegum_signer: self.bubblegum_signer.to_account_info(),
       token_metadata_program: self.token_metadata_program.to_account_info(),
     };
-    CpiContext::new(self.bubblegum_program.to_account_info(), cpi_accounts)
+    CpiContext::new(Bubblegum::id(), cpi_accounts)
   }
 }
 

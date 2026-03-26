@@ -55,7 +55,7 @@ pub struct InitializeDaoV0<'info> {
     seeds::program = circuit_breaker_program.key(),
     bump
   )]
-  pub hnt_circuit_breaker: AccountInfo<'info>,
+  pub hnt_circuit_breaker: UncheckedAccount<'info>,
   pub dc_mint: Box<Account<'info, Mint>>,
   #[account(
     token::mint = hnt_mint
@@ -71,7 +71,7 @@ pub struct InitializeDaoV0<'info> {
     seeds::program = circuit_breaker_program.key(),
     bump
   )]
-  pub delegator_pool_circuit_breaker: AccountInfo<'info>,
+  pub delegator_pool_circuit_breaker: UncheckedAccount<'info>,
   #[account(
     token::mint = hnt_mint
   )]
@@ -111,7 +111,7 @@ pub fn handler(ctx: Context<InitializeDaoV0>, args: InitializeDaoArgsV0) -> Resu
   });
   initialize_account_windowed_breaker_v0(
     CpiContext::new_with_signer(
-      ctx.accounts.circuit_breaker_program.to_account_info(),
+      CircuitBreaker::id(),
       InitializeAccountWindowedBreakerV0 {
         payer: ctx.accounts.payer.to_account_info(),
         circuit_breaker: ctx
@@ -137,7 +137,7 @@ pub fn handler(ctx: Context<InitializeDaoV0>, args: InitializeDaoArgsV0) -> Resu
   )?;
   initialize_mint_windowed_breaker_v0(
     CpiContext::new(
-      ctx.accounts.circuit_breaker_program.to_account_info(),
+      CircuitBreaker::id(),
       InitializeMintWindowedBreakerV0 {
         payer: ctx.accounts.payer.to_account_info(),
         circuit_breaker: ctx.accounts.hnt_circuit_breaker.to_account_info(),
@@ -161,7 +161,7 @@ pub fn handler(ctx: Context<InitializeDaoV0>, args: InitializeDaoArgsV0) -> Resu
   )?;
   set_authority(
     CpiContext::new(
-      ctx.accounts.token_program.to_account_info(),
+      Token::id(),
       SetAuthority {
         account_or_mint: ctx.accounts.hnt_mint.to_account_info(),
         current_authority: ctx.accounts.hnt_freeze_authority.to_account_info(),

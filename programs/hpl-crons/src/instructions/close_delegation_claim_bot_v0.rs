@@ -15,9 +15,9 @@ use crate::DelegationClaimBotV0;
 
 #[derive(Accounts)]
 pub struct CloseDelegationClaimBotV0<'info> {
-  #[account(mut)]
   /// CHECK: Doesn't matter
-  pub rent_refund: AccountInfo<'info>,
+  #[account(mut)]
+  pub rent_refund: UncheckedAccount<'info>,
   #[account(
     mut,
     has_one = task_queue,
@@ -50,7 +50,7 @@ pub struct CloseDelegationClaimBotV0<'info> {
   pub system_program: Program<'info, System>,
   /// CHECK: By has_one
   #[account(mut)]
-  pub next_task: AccountInfo<'info>,
+  pub next_task: UncheckedAccount<'info>,
   #[account(
     seeds = [b"task_queue_authority", task_queue.key().as_ref(), queue_authority.key().as_ref()],
     bump = task_queue_authority.bump_seed,
@@ -62,7 +62,7 @@ pub struct CloseDelegationClaimBotV0<'info> {
     seeds = [b"queue_authority"],
     bump,
   )]
-  pub queue_authority: AccountInfo<'info>,
+  pub queue_authority: UncheckedAccount<'info>,
   pub tuktuk_program: Program<'info, Tuktuk>,
 }
 
@@ -76,7 +76,7 @@ pub fn handler(ctx: Context<CloseDelegationClaimBotV0>) -> Result<()> {
       ctx.accounts.rent_refund.to_account_info()
     };
     dequeue_task_v0(CpiContext::new_with_signer(
-      ctx.accounts.tuktuk_program.to_account_info(),
+      Tuktuk::id(),
       DequeueTaskV0 {
         task_queue: ctx.accounts.task_queue.to_account_info(),
         task_queue_authority: ctx.accounts.task_queue_authority.to_account_info(),

@@ -24,10 +24,10 @@ pub struct BoostConfigV0 {
 #[derive(AnchorSerialize, AnchorDeserialize, Clone, Copy, Default, PartialEq)]
 pub enum DeviceTypeV0 {
   #[default]
-  CbrsIndoor = 0,
-  CbrsOutdoor = 1,
-  WifiIndoor = 2,
-  WifiOutdoor = 3,
+  CbrsIndoor,
+  CbrsOutdoor,
+  WifiIndoor,
+  WifiOutdoor,
 }
 
 #[account]

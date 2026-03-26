@@ -23,7 +23,7 @@ pub struct IssueDataCreditsV0<'info> {
   #[account(mut)]
   pub dc_mint: Box<Account<'info, Mint>>,
   /// CHECK: Just needed for ata
-  pub to: AccountInfo<'info>,
+  pub to: UncheckedAccount<'info>,
   /// CHECK: Just needed for ata
   #[account(mut)]
   pub from: Signer<'info>,
@@ -62,7 +62,7 @@ pub fn handler(ctx: Context<IssueDataCreditsV0>, args: IssueDataCreditsArgsV0) -
 
   transfer(
     CpiContext::new(
-      ctx.accounts.token_program.to_account_info(),
+      Token::id(),
       Transfer {
         from: ctx.accounts.from_account.to_account_info(),
         to: ctx.accounts.to_account.to_account_info(),
@@ -73,7 +73,7 @@ pub fn handler(ctx: Context<IssueDataCreditsV0>, args: IssueDataCreditsArgsV0) -
   )?;
 
   freeze_account(CpiContext::new_with_signer(
-    ctx.accounts.token_program.to_account_info(),
+    Token::id(),
     FreezeAccount {
       account: ctx.accounts.to_account.to_account_info(),
       mint: ctx.accounts.dc_mint.to_account_info(),

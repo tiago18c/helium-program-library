@@ -125,7 +125,7 @@ pub fn initialize_dca_impl(
 
   anchor_spl::token::transfer(
     CpiContext::new(
-      core.token_program.to_account_info(),
+      Token::id(),
       anchor_spl::token::Transfer {
         from: core.dca_payer_account.to_account_info(),
         to: core.input_account.to_account_info(),
@@ -190,7 +190,7 @@ pub fn handler(ctx: Context<InitializeDcaV0>, args: InitializeDcaArgsV0) -> Resu
   // CPI to tuktuk to schedule the task
   queue_task_v0(
     CpiContext::new_with_signer(
-      ctx.accounts.tuktuk_program.to_account_info(),
+      Tuktuk::id(),
       QueueTaskV0 {
         payer: ctx.accounts.core.rent_payer.to_account_info(),
         queue_authority: ctx.accounts.queue_authority.to_account_info(),

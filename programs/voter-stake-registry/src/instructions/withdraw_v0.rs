@@ -60,13 +60,12 @@ pub struct WithdrawV0<'info> {
 
 impl<'info> WithdrawV0<'info> {
   pub fn transfer_ctx(&self) -> CpiContext<'_, '_, '_, 'info, Transfer<'info>> {
-    let program = self.token_program.to_account_info();
     let accounts = Transfer {
       from: self.vault.to_account_info(),
       to: self.destination.to_account_info(),
       authority: self.position.to_account_info(),
     };
-    CpiContext::new(program, accounts)
+    CpiContext::new(Token::id(), accounts)
   }
 }
 

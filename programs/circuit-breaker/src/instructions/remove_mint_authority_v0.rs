@@ -7,8 +7,8 @@ use crate::{mint_windowed_circuit_breaker_seeds, MintWindowedCircuitBreakerV0};
 
 #[derive(Accounts)]
 pub struct RemoveMintAuthorityV0<'info> {
-  #[account(mut)]
   /// CHECK: Just receives rent refund
+  #[account(mut)]
   pub rent_refund: UncheckedAccount<'info>,
   #[account(mut)]
   pub mint: Box<Account<'info, Mint>>,
@@ -26,7 +26,7 @@ pub struct RemoveMintAuthorityV0<'info> {
 pub fn handler(ctx: Context<RemoveMintAuthorityV0>) -> Result<()> {
   set_authority(
     CpiContext::new_with_signer(
-      ctx.accounts.token_program.to_account_info(),
+      Token::id(),
       SetAuthority {
         account_or_mint: ctx.accounts.mint.to_account_info(),
         current_authority: ctx.accounts.circuit_breaker.to_account_info(),

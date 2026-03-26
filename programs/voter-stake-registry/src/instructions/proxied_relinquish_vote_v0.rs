@@ -15,7 +15,7 @@ use crate::{error::VsrError, registrar_seeds, state::*, RelinquishVoteArgsV1};
 pub struct ProxiedRelinquishVoteV0<'info> {
   /// CHECK: has one on the marker gets this
   #[account(mut)]
-  pub rent_refund: AccountInfo<'info>,
+  pub rent_refund: UncheckedAccount<'info>,
   #[account(
     mut,
     seeds = [b"marker", mint.key().as_ref(), proposal.key().as_ref()],
@@ -59,14 +59,14 @@ pub struct ProxiedRelinquishVoteV0<'info> {
   pub proposal_config: Account<'info, ProposalConfigV0>,
   /// CHECK: Checked via cpi
   #[account(mut)]
-  pub state_controller: AccountInfo<'info>,
+  pub state_controller: UncheckedAccount<'info>,
   /// CHECK: Checked via has_one
-  pub on_vote_hook: AccountInfo<'info>,
+  pub on_vote_hook: UncheckedAccount<'info>,
   /// CHECK: Checked via constraint
   #[account(
     constraint = *proposal.to_account_info().owner == proposal_program.key()
   )]
-  pub proposal_program: AccountInfo<'info>,
+  pub proposal_program: UncheckedAccount<'info>,
   pub system_program: Program<'info, System>,
 }
 
@@ -91,7 +91,7 @@ pub fn handler(ctx: Context<ProxiedRelinquishVoteV0>, args: RelinquishVoteArgsV1
 
   modular_governance::proposal::cpi::vote_v0(
     CpiContext::new_with_signer(
-      ctx.accounts.proposal_program.to_account_info(),
+      *ctx.accounts.proposal_program.key,
       modular_governance::proposal::cpi::accounts::VoteV0 {
         voter: ctx.accounts.voter.to_account_info(),
         vote_controller: ctx.accounts.registrar.to_account_info(),

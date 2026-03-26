@@ -15,11 +15,12 @@ no-genesis = []
 no-entrypoint = []
 no-idl = []
 no-log-ix-name = []
+anchor-debug = []
+custom-heap = []
+custom-panic = []
 cpi = ["no-entrypoint"]
 default = []
 
-[profile.release]
-overflow-checks = true
 
 [dependencies]
 anchor-lang = { workspace = true }
@@ -35,4 +36,7 @@ account-compression-cpi = { workspace = true }
 lazy-distributor = { workspace = true }
 tuktuk-program = { workspace = true }
 clockwork-cron = { workspace = true }
+#getrandom = { version = "0.2.15", features = ["custom"] }
 
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))'] }

@@ -1,13 +1,14 @@
 use std::cmp::max;
 
+use anchor_lang::solana_program::instruction::Instruction;
 use anchor_lang::{
   prelude::*,
   system_program::{self, transfer, Transfer},
   InstructionData,
 };
 use anchor_spl::token::{Mint, TokenAccount};
+use anchor_spl::{associated_token, token};
 use helium_sub_daos::{ClaimRewardsArgsV0, DaoV0, DelegatedPositionV0, SubDaoV0};
-use spl_token::solana_program::instruction::Instruction;
 use tuktuk_program::{
   compile_transaction,
   write_return_tasks::{write_return_tasks, AccountWithSeeds, PayerInfo, WriteReturnTasksArgs},
@@ -25,7 +26,7 @@ pub const FIFTEEN_MINUTES: i64 = 60 * 15;
 pub struct QueueDelegationClaimV0<'info> {
   /// CHECK: Doesn't matter
   #[account(mut)]
-  pub rent_refund: AccountInfo<'info>,
+  pub rent_refund: UncheckedAccount<'info>,
   #[account(
     mut,
     has_one = delegated_position,
@@ -65,7 +66,7 @@ pub struct QueueDelegationClaimV0<'info> {
   )]
   pub position: Box<Account<'info, PositionV0>>,
   /// CHECK: The authority of the position
-  pub position_authority: AccountInfo<'info>,
+  pub position_authority: UncheckedAccount<'info>,
   pub mint: Box<Account<'info, Mint>>,
   #[account(
     token::mint = mint,
@@ -81,7 +82,7 @@ pub struct QueueDelegationClaimV0<'info> {
     seeds = [b"task_return_account"],
     bump,
   )]
-  pub task_return_account: AccountInfo<'info>,
+  pub task_return_account: UncheckedAccount<'info>,
   pub system_program: Program<'info, System>,
 }
 
@@ -169,7 +170,7 @@ pub fn handler(ctx: Context<QueueDelegationClaimV0>) -> Result<RunTaskReturnV0> 
       position_token_account: ctx.accounts.position_token_account.key(),
       position_authority: ctx.accounts.position_token_account.owner,
       system_program: system_program::ID,
-      token_program: spl_token::ID,
+      token_program: token::ID,
       circuit_breaker_program: CIRCUIT_BREAKER_PROGRAM,
       mint: ctx.accounts.position.mint,
       registrar: ctx.accounts.position.registrar,
@@ -180,7 +181,7 @@ pub fn handler(ctx: Context<QueueDelegationClaimV0>) -> Result<RunTaskReturnV0> 
       delegator_ata: ctx.accounts.delegator_ata.key(),
       delegator_pool_circuit_breaker,
       vsr_program: voter_stake_registry::ID,
-      associated_token_program: spl_associated_token_account::ID,
+      associated_token_program: associated_token::ID,
       payer: ctx.accounts.position_claim_payer.key(),
     }
     .to_account_metas(None),
@@ -234,7 +235,7 @@ pub fn handler(ctx: Context<QueueDelegationClaimV0>) -> Result<RunTaskReturnV0> 
   let task_costs = 2 * ctx.accounts.task_queue.min_crank_reward;
   transfer(
     CpiContext::new(
-      ctx.accounts.system_program.to_account_info(),
+      System::id(),
       Transfer {
         from: ctx.accounts.payer.to_account_info(),
         to: ctx.accounts.task_queue.to_account_info(),

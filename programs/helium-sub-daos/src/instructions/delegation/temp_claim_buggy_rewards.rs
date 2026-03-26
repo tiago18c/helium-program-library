@@ -34,7 +34,7 @@ pub struct TempClaimBuggyRewards<'info> {
   )]
   pub authority: Signer<'info>,
   /// CHECK: This is the position owner,
-  pub position_authority: AccountInfo<'info>,
+  pub position_authority: UncheckedAccount<'info>,
   pub registrar: Box<Account<'info, Registrar>>,
   #[account(
     has_one = registrar
@@ -81,7 +81,7 @@ pub struct TempClaimBuggyRewards<'info> {
     seeds::program = circuit_breaker_program.key(),
     bump
   )]
-  pub delegator_pool_circuit_breaker: AccountInfo<'info>,
+  pub delegator_pool_circuit_breaker: UncheckedAccount<'info>,
 
   pub vsr_program: Program<'info, VoterStakeRegistry>,
   pub system_program: Program<'info, System>,
@@ -100,7 +100,7 @@ impl<'info> TempClaimBuggyRewards<'info> {
       token_program: self.token_program.to_account_info(),
     };
 
-    CpiContext::new(self.circuit_breaker_program.to_account_info(), cpi_accounts)
+    CpiContext::new(CircuitBreaker::id(), cpi_accounts)
   }
 }
 

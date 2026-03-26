@@ -56,7 +56,7 @@ pub fn handler(ctx: Context<ResetLockupV0>, args: ResetLockupArgsV0) -> Result<(
 
   reset_lockup_v0(
     CpiContext::new_with_signer(
-      ctx.accounts.vsr_program.to_account_info(),
+      VoterStakeRegistry::id(),
       VsrResetLockupV0 {
         registrar: ctx.accounts.registrar.to_account_info(),
         position_update_authority: ctx.accounts.dao.to_account_info(),

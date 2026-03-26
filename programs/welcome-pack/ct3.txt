@@ -1,0 +1,923 @@
+welcome-pack v0.0.3 (/home/moses/repos/helium-program-library/programs/welcome-pack)
+├── account-compression-cpi v0.4.0 (/home/moses/repos/helium-program-library/vendor/account-compression-cpi)
+│   └── anchor-lang v1.0.0-rc.5
+│       ├── anchor-attribute-access-control v1.0.0-rc.5 (proc-macro)
+│       │   ├── proc-macro2 v1.0.106
+│       │   │   └── unicode-ident v1.0.24
+│       │   ├── quote v1.0.45
+│       │   │   └── proc-macro2 v1.0.106 (*)
+│       │   └── syn v1.0.109
+│       │       ├── proc-macro2 v1.0.106 (*)
+│       │       ├── quote v1.0.45 (*)
+│       │       └── unicode-ident v1.0.24
+│       ├── anchor-attribute-account v1.0.0-rc.5 (proc-macro)
+│       │   ├── anchor-syn v1.0.0-rc.5
+│       │   │   ├── anyhow v1.0.102
+│       │   │   ├── bs58 v0.5.1
+│       │   │   ├── heck v0.3.3
+│       │   │   │   └── unicode-segmentation v1.13.1
+│       │   │   ├── proc-macro2 v1.0.106 (*)
+│       │   │   ├── quote v1.0.45 (*)
+│       │   │   ├── serde v1.0.228
+│       │   │   │   ├── serde_core v1.0.228
+│       │   │   │   └── serde_derive v1.0.228 (proc-macro)
+│       │   │   │       ├── proc-macro2 v1.0.106 (*)
+│       │   │   │       ├── quote v1.0.45 (*)
+│       │   │   │       └── syn v2.0.117
+│       │   │   │           ├── proc-macro2 v1.0.106 (*)
+│       │   │   │           ├── quote v1.0.45 (*)
+│       │   │   │           └── unicode-ident v1.0.24
+│       │   │   ├── sha2 v0.10.9
+│       │   │   │   ├── cfg-if v1.0.4
+│       │   │   │   ├── cpufeatures v0.2.17
+│       │   │   │   └── digest v0.10.7
+│       │   │   │       ├── block-buffer v0.10.4
+│       │   │   │       │   └── generic-array v0.14.7
+│       │   │   │       │       ├── typenum v1.19.0
+│       │   │   │       │       └── zeroize v1.8.2
+│       │   │   │       │           └── zeroize_derive v1.4.3 (proc-macro)
+│       │   │   │       │               ├── proc-macro2 v1.0.106 (*)
+│       │   │   │       │               ├── quote v1.0.45 (*)
+│       │   │   │       │               └── syn v2.0.117 (*)
+│       │   │   │       │       [build-dependencies]
+│       │   │   │       │       └── version_check v0.9.5
+│       │   │   │       ├── const-oid v0.9.6
+│       │   │   │       ├── crypto-common v0.1.7
+│       │   │   │       │   ├── generic-array v0.14.7 (*)
+│       │   │   │       │   ├── rand_core v0.6.4
+│       │   │   │       │   │   └── getrandom v0.2.17
+│       │   │   │       │   │       ├── cfg-if v1.0.4
+│       │   │   │       │   │       └── libc v0.2.183
+│       │   │   │       │   └── typenum v1.19.0
+│       │   │   │       └── subtle v2.6.1
+│       │   │   ├── syn v1.0.109 (*)
+│       │   │   └── thiserror v1.0.69
+│       │   │       └── thiserror-impl v1.0.69 (proc-macro)
+│       │   │           ├── proc-macro2 v1.0.106 (*)
+│       │   │           ├── quote v1.0.45 (*)
+│       │   │           └── syn v2.0.117 (*)
+│       │   ├── proc-macro2 v1.0.106 (*)
+│       │   ├── quote v1.0.45 (*)
+│       │   └── syn v1.0.109 (*)
+│       ├── anchor-attribute-constant v1.0.0-rc.5 (proc-macro)
+│       │   ├── anchor-syn v1.0.0-rc.5 (*)
+│       │   ├── quote v1.0.45 (*)
+│       │   └── syn v1.0.109 (*)
+│       ├── anchor-attribute-error v1.0.0-rc.5 (proc-macro)
+│       │   ├── anchor-syn v1.0.0-rc.5 (*)
+│       │   ├── quote v1.0.45 (*)
+│       │   └── syn v1.0.109 (*)
+│       ├── anchor-attribute-event v1.0.0-rc.5 (proc-macro)
+│       │   ├── anchor-syn v1.0.0-rc.5 (*)
+│       │   ├── proc-macro2 v1.0.106 (*)
+│       │   ├── quote v1.0.45 (*)
+│       │   └── syn v1.0.109 (*)
+│       ├── anchor-attribute-program v1.0.0-rc.5 (proc-macro)
+│       │   ├── anchor-lang-idl v0.1.2
+│       │   │   ├── anchor-lang-idl-spec v0.1.0
+│       │   │   │   ├── anyhow v1.0.102
+│       │   │   │   └── serde v1.0.228 (*)
+│       │   │   ├── anyhow v1.0.102
+│       │   │   ├── heck v0.3.3 (*)
+│       │   │   ├── serde v1.0.228 (*)
+│       │   │   ├── serde_json v1.0.149
+│       │   │   │   ├── itoa v1.0.18
+│       │   │   │   ├── memchr v2.8.0
+│       │   │   │   ├── serde_core v1.0.228
+│       │   │   │   └── zmij v1.0.21
+│       │   │   └── sha2 v0.10.9 (*)
+│       │   ├── anchor-syn v1.0.0-rc.5 (*)
+│       │   ├── anyhow v1.0.102
+│       │   ├── heck v0.3.3 (*)
+│       │   ├── proc-macro2 v1.0.106 (*)
+│       │   ├── quote v1.0.45 (*)
+│       │   └── syn v1.0.109 (*)
+│       ├── anchor-derive-accounts v1.0.0-rc.5 (proc-macro)
+│       │   ├── anchor-syn v1.0.0-rc.5 (*)
+│       │   ├── quote v1.0.45 (*)
+│       │   └── syn v1.0.109 (*)
+│       ├── anchor-derive-serde v1.0.0-rc.5 (proc-macro)
+│       │   ├── anchor-syn v1.0.0-rc.5 (*)
+│       │   ├── proc-macro-crate v3.5.0
+│       │   │   └── toml_edit v0.25.8+spec-1.1.0
+│       │   │       ├── indexmap v2.13.0
+│       │   │       │   ├── equivalent v1.0.2
+│       │   │       │   └── hashbrown v0.16.1
+│       │   │       ├── toml_datetime v1.1.0+spec-1.1.0
+│       │   │       ├── toml_parser v1.1.0+spec-1.1.0
+│       │   │       │   └── winnow v1.0.0
+│       │   │       └── winnow v1.0.0
+│       │   ├── proc-macro2 v1.0.106 (*)
+│       │   ├── quote v1.0.45 (*)
+│       │   └── syn v1.0.109 (*)
+│       ├── anchor-derive-space v1.0.0-rc.5 (proc-macro)
+│       │   ├── proc-macro2 v1.0.106 (*)
+│       │   ├── quote v1.0.45 (*)
+│       │   └── syn v1.0.109 (*)
+│       ├── base64 v0.21.7
+│       ├── bincode v1.3.3
+│       │   └── serde v1.0.228 (*)
+│       ├── borsh v1.6.1
+│       │   └── borsh-derive v1.6.1 (proc-macro)
+│       │       ├── once_cell v1.21.4
+│       │       ├── proc-macro-crate v3.5.0 (*)
+│       │       ├── proc-macro2 v1.0.106 (*)
+│       │       ├── quote v1.0.45 (*)
+│       │       └── syn v2.0.117 (*)
+│       │   [build-dependencies]
+│       │   └── cfg_aliases v0.2.1
+│       ├── bytemuck v1.25.0
+│       │   └── bytemuck_derive v1.10.2 (proc-macro)
+│       │       ├── proc-macro2 v1.0.106 (*)
+│       │       ├── quote v1.0.45 (*)
+│       │       └── syn v2.0.117 (*)
+│       ├── const-crypto v0.3.0
+│       │   ├── keccak-const v0.2.0
+│       │   └── sha2-const-stable v0.1.0
+│       ├── solana-account-info v3.1.1
+│       │   ├── bincode v1.3.3 (*)
+│       │   ├── serde_core v1.0.228
+│       │   ├── solana-address v2.4.0
+│       │   │   ├── borsh v1.6.1 (*)
+│       │   │   ├── bytemuck v1.25.0 (*)
+│       │   │   ├── bytemuck_derive v1.10.2 (proc-macro) (*)
+│       │   │   ├── curve25519-dalek v4.1.3
+│       │   │   │   ├── cfg-if v1.0.4
+│       │   │   │   ├── cpufeatures v0.2.17
+│       │   │   │   ├── curve25519-dalek-derive v0.1.1 (proc-macro)
+│       │   │   │   │   ├── proc-macro2 v1.0.106 (*)
+│       │   │   │   │   ├── quote v1.0.45 (*)
+│       │   │   │   │   └── syn v2.0.117 (*)
+│       │   │   │   ├── digest v0.10.7 (*)
+│       │   │   │   ├── rand_core v0.6.4 (*)
+│       │   │   │   ├── serde v1.0.228 (*)
+│       │   │   │   ├── subtle v2.6.1
+│       │   │   │   └── zeroize v1.8.2 (*)
+│       │   │   │   [build-dependencies]
+│       │   │   │   └── rustc_version v0.4.1
+│       │   │   │       └── semver v1.0.27
+│       │   │   ├── five8 v1.0.0
+│       │   │   │   └── five8_core v1.0.0
+│       │   │   ├── five8_const v1.0.0
+│       │   │   │   └── five8_core v1.0.0
+│       │   │   ├── serde v1.0.228 (*)
+│       │   │   ├── serde_derive v1.0.228 (proc-macro) (*)
+│       │   │   ├── sha2-const-stable v0.1.0
+│       │   │   ├── solana-atomic-u64 v3.0.1
+│       │   │   ├── solana-nullable v1.0.0
+│       │   │   │   └── bytemuck v1.25.0 (*)
+│       │   │   ├── solana-program-error v3.0.1
+│       │   │   │   ├── borsh v1.6.1 (*)
+│       │   │   │   ├── serde v1.0.228 (*)
+│       │   │   │   └── serde_derive v1.0.228 (proc-macro) (*)
+│       │   │   ├── solana-sanitize v3.0.1
+│       │   │   └── solana-sha256-hasher v3.1.0
+│       │   │       ├── sha2 v0.10.9 (*)
+│       │   │       └── solana-hash v4.2.0
+│       │   │           ├── borsh v1.6.1 (*)
+│       │   │           ├── bytemuck v1.25.0 (*)
+│       │   │           ├── bytemuck_derive v1.10.2 (proc-macro) (*)
+│       │   │           ├── five8 v1.0.0 (*)
+│       │   │           ├── serde v1.0.228 (*)
+│       │   │           ├── serde_derive v1.0.228 (proc-macro) (*)
+│       │   │           ├── solana-atomic-u64 v3.0.1
+│       │   │           └── solana-sanitize v3.0.1
+│       │   ├── solana-program-error v3.0.1 (*)
+│       │   └── solana-program-memory v3.1.0
+│       ├── solana-clock v3.0.1
+│       │   ├── serde v1.0.228 (*)
+│       │   ├── serde_derive v1.0.228 (proc-macro) (*)
+│       │   ├── solana-sdk-ids v3.1.0
+│       │   │   └── solana-address v2.4.0 (*)
+│       │   ├── solana-sdk-macro v3.0.1 (proc-macro)
+│       │   │   ├── bs58 v0.5.1
+│       │   │   ├── proc-macro2 v1.0.106 (*)
+│       │   │   ├── quote v1.0.45 (*)
+│       │   │   └── syn v2.0.117 (*)
+│       │   └── solana-sysvar-id v3.1.0
+│       │       ├── solana-address v2.4.0 (*)
+│       │       └── solana-sdk-ids v3.1.0 (*)
+│       ├── solana-cpi v3.1.0
+│       │   ├── solana-account-info v3.1.1 (*)
+│       │   ├── solana-instruction v3.3.0
+│       │   │   ├── bincode v1.3.3 (*)
+│       │   │   ├── borsh v1.6.1 (*)
+│       │   │   ├── serde v1.0.228 (*)
+│       │   │   ├── serde_derive v1.0.228 (proc-macro) (*)
+│       │   │   ├── solana-instruction-error v2.2.0
+│       │   │   │   ├── num-traits v0.2.19
+│       │   │   │   │   [build-dependencies]
+│       │   │   │   │   └── autocfg v1.5.0
+│       │   │   │   └── solana-program-error v3.0.1 (*)
+│       │   │   └── solana-pubkey v4.1.0
+│       │   │       └── solana-address v2.4.0 (*)
+│       │   ├── solana-program-error v3.0.1 (*)
+│       │   └── solana-pubkey v4.1.0 (*)
+│       ├── solana-define-syscall v3.0.0
+│       ├── solana-feature-gate-interface v3.1.0
+│       │   ├── solana-program-error v3.0.1 (*)
+│       │   ├── solana-pubkey v4.1.0 (*)
+│       │   └── solana-sdk-ids v3.1.0 (*)
+│       ├── solana-instruction v3.3.0 (*)
+│       ├── solana-instructions-sysvar v3.0.0
+│       │   ├── bitflags v2.11.0
+│       │   ├── solana-account-info v3.1.1 (*)
+│       │   ├── solana-instruction v3.3.0 (*)
+│       │   ├── solana-instruction-error v2.2.0 (*)
+│       │   ├── solana-program-error v3.0.1 (*)
+│       │   ├── solana-pubkey v3.0.0
+│       │   │   └── solana-address v1.1.0
+│       │   │       └── solana-address v2.4.0 (*)
+│       │   ├── solana-sanitize v3.0.1
+│       │   ├── solana-sdk-ids v3.1.0 (*)
+│       │   ├── solana-serialize-utils v3.1.1
+│       │   │   ├── solana-instruction-error v2.2.0 (*)
+│       │   │   ├── solana-pubkey v4.1.0 (*)
+│       │   │   └── solana-sanitize v3.0.1
+│       │   └── solana-sysvar-id v3.1.0 (*)
+│       ├── solana-invoke v0.5.0
+│       │   ├── solana-account-info v3.1.1 (*)
+│       │   ├── solana-define-syscall v3.0.0
+│       │   ├── solana-instruction v3.3.0 (*)
+│       │   ├── solana-program-entrypoint v3.1.1
+│       │   │   ├── solana-account-info v3.1.1 (*)
+│       │   │   ├── solana-define-syscall v4.0.1
+│       │   │   ├── solana-program-error v3.0.1 (*)
+│       │   │   └── solana-pubkey v4.1.0 (*)
+│       │   └── solana-stable-layout v3.0.1
+│       │       ├── solana-instruction v3.3.0 (*)
+│       │       └── solana-pubkey v4.1.0 (*)
+│       ├── solana-loader-v3-interface v6.1.0
+│       │   ├── serde v1.0.228 (*)
+│       │   ├── serde_bytes v0.11.19
+│       │   │   └── serde_core v1.0.228
+│       │   ├── serde_derive v1.0.228 (proc-macro) (*)
+│       │   ├── solana-instruction v3.3.0 (*)
+│       │   ├── solana-pubkey v3.0.0 (*)
+│       │   ├── solana-sdk-ids v3.1.0 (*)
+│       │   └── solana-system-interface v2.0.0
+│       │       ├── num-traits v0.2.19 (*)
+│       │       ├── serde v1.0.228 (*)
+│       │       ├── serde_derive v1.0.228 (proc-macro) (*)
+│       │       ├── solana-instruction v3.3.0 (*)
+│       │       ├── solana-msg v3.1.0
+│       │       ├── solana-program-error v3.0.1 (*)
+│       │       └── solana-pubkey v3.0.0 (*)
+│       ├── solana-msg v3.1.0
+│       ├── solana-program-entrypoint v3.1.1 (*)
+│       ├── solana-program-error v3.0.1 (*)
+│       ├── solana-program-memory v3.1.0
+│       ├── solana-program-option v3.1.0
+│       ├── solana-program-pack v3.1.0
+│       │   └── solana-program-error v3.0.1 (*)
+│       ├── solana-pubkey v3.0.0 (*)
+│       ├── solana-sdk-ids v3.1.0 (*)
+│       ├── solana-stake-interface v2.0.2
+│       │   ├── num-traits v0.2.19 (*)
+│       │   ├── serde v1.0.228 (*)
+│       │   ├── serde_derive v1.0.228 (proc-macro) (*)
+│       │   ├── solana-clock v3.0.1 (*)
+│       │   ├── solana-cpi v3.1.0 (*)
+│       │   ├── solana-instruction v3.3.0 (*)
+│       │   ├── solana-program-error v3.0.1 (*)
+│       │   ├── solana-pubkey v3.0.0 (*)
+│       │   ├── solana-system-interface v2.0.0 (*)
+│       │   ├── solana-sysvar v3.1.1
+│       │   │   ├── base64 v0.22.1
+│       │   │   ├── bincode v1.3.3 (*)
+│       │   │   ├── bytemuck v1.25.0 (*)
+│       │   │   ├── bytemuck_derive v1.10.2 (proc-macro) (*)
+│       │   │   ├── lazy_static v1.5.0
+│       │   │   ├── serde v1.0.228 (*)
+│       │   │   ├── serde_derive v1.0.228 (proc-macro) (*)
+│       │   │   ├── solana-account-info v3.1.1 (*)
+│       │   │   ├── solana-clock v3.0.1 (*)
+│       │   │   ├── solana-epoch-rewards v3.0.1
+│       │   │   │   ├── serde v1.0.228 (*)
+│       │   │   │   ├── serde_derive v1.0.228 (proc-macro) (*)
+│       │   │   │   ├── solana-hash v4.2.0 (*)
+│       │   │   │   ├── solana-sdk-ids v3.1.0 (*)
+│       │   │   │   ├── solana-sdk-macro v3.0.1 (proc-macro) (*)
+│       │   │   │   └── solana-sysvar-id v3.1.0 (*)
+│       │   │   ├── solana-epoch-schedule v3.0.0
+│       │   │   │   ├── serde v1.0.228 (*)
+│       │   │   │   ├── serde_derive v1.0.228 (proc-macro) (*)
+│       │   │   │   ├── solana-sdk-ids v3.1.0 (*)
+│       │   │   │   ├── solana-sdk-macro v3.0.1 (proc-macro) (*)
+│       │   │   │   └── solana-sysvar-id v3.1.0 (*)
+│       │   │   ├── solana-fee-calculator v3.1.0
+│       │   │   │   ├── log v0.4.29
+│       │   │   │   ├── serde v1.0.228 (*)
+│       │   │   │   └── serde_derive v1.0.228 (proc-macro) (*)
+│       │   │   ├── solana-hash v4.2.0 (*)
+│       │   │   ├── solana-instruction v3.3.0 (*)
+│       │   │   ├── solana-last-restart-slot v3.0.0
+│       │   │   │   ├── serde v1.0.228 (*)
+│       │   │   │   ├── serde_derive v1.0.228 (proc-macro) (*)
+│       │   │   │   ├── solana-sdk-ids v3.1.0 (*)
+│       │   │   │   ├── solana-sdk-macro v3.0.1 (proc-macro) (*)
+│       │   │   │   └── solana-sysvar-id v3.1.0 (*)
+│       │   │   ├── solana-program-entrypoint v3.1.1 (*)
+│       │   │   ├── solana-program-error v3.0.1 (*)
+│       │   │   ├── solana-program-memory v3.1.0
+│       │   │   ├── solana-pubkey v4.1.0 (*)
+│       │   │   ├── solana-rent v3.1.0
+│       │   │   │   ├── serde v1.0.228 (*)
+│       │   │   │   ├── serde_derive v1.0.228 (proc-macro) (*)
+│       │   │   │   ├── solana-sdk-ids v3.1.0 (*)
+│       │   │   │   ├── solana-sdk-macro v3.0.1 (proc-macro) (*)
+│       │   │   │   └── solana-sysvar-id v3.1.0 (*)
+│       │   │   ├── solana-sdk-ids v3.1.0 (*)
+│       │   │   ├── solana-sdk-macro v3.0.1 (proc-macro) (*)
+│       │   │   ├── solana-slot-hashes v3.0.1
+│       │   │   │   ├── serde v1.0.228 (*)
+│       │   │   │   ├── serde_derive v1.0.228 (proc-macro) (*)
+│       │   │   │   ├── solana-hash v4.2.0 (*)
+│       │   │   │   ├── solana-sdk-ids v3.1.0 (*)
+│       │   │   │   └── solana-sysvar-id v3.1.0 (*)
+│       │   │   ├── solana-slot-history v3.0.0
+│       │   │   │   ├── bv v0.11.1
+│       │   │   │   │   └── serde v1.0.228 (*)
+│       │   │   │   │   [build-dependencies]
+│       │   │   │   │   └── feature-probe v0.1.1
+│       │   │   │   ├── serde v1.0.228 (*)
+│       │   │   │   ├── serde_derive v1.0.228 (proc-macro) (*)
+│       │   │   │   ├── solana-sdk-ids v3.1.0 (*)
+│       │   │   │   └── solana-sysvar-id v3.1.0 (*)
+│       │   │   └── solana-sysvar-id v3.1.0 (*)
+│       │   └── solana-sysvar-id v3.1.0 (*)
+│       ├── solana-system-interface v2.0.0 (*)
+│       ├── solana-sysvar v3.1.1 (*)
+│       ├── solana-sysvar-id v3.1.0 (*)
+│       └── thiserror v1.0.69 (*)
+├── anchor-lang v1.0.0-rc.5 (*)
+├── anchor-spl v1.0.0-rc.5
+│   ├── anchor-lang v1.0.0-rc.5 (*)
+│   ├── mpl-token-metadata v5.1.2-alpha.2
+│   │   ├── borsh v1.6.1 (*)
+│   │   ├── kaigan v0.3.0
+│   │   │   └── borsh v0.10.4
+│   │   │       ├── borsh-derive v0.10.4 (proc-macro)
+│   │   │       │   ├── borsh-derive-internal v0.10.4
+│   │   │       │   │   ├── proc-macro2 v1.0.106 (*)
+│   │   │       │   │   ├── quote v1.0.45 (*)
+│   │   │       │   │   └── syn v1.0.109 (*)
+│   │   │       │   ├── borsh-schema-derive-internal v0.10.4
+│   │   │       │   │   ├── proc-macro2 v1.0.106 (*)
+│   │   │       │   │   ├── quote v1.0.45 (*)
+│   │   │       │   │   └── syn v1.0.109 (*)
+│   │   │       │   ├── proc-macro-crate v0.1.5
+│   │   │       │   │   └── toml v0.5.11
+│   │   │       │   │       └── serde v1.0.228 (*)
+│   │   │       │   ├── proc-macro2 v1.0.106 (*)
+│   │   │       │   └── syn v1.0.109 (*)
+│   │   │       └── hashbrown v0.13.2
+│   │   │           └── ahash v0.8.12
+│   │   │               ├── cfg-if v1.0.4
+│   │   │               ├── once_cell v1.21.4
+│   │   │               └── zerocopy v0.8.47
+│   │   │               [build-dependencies]
+│   │   │               └── version_check v0.9.5
+│   │   ├── num-derive v0.3.3 (proc-macro)
+│   │   │   ├── proc-macro2 v1.0.106 (*)
+│   │   │   ├── quote v1.0.45 (*)
+│   │   │   └── syn v1.0.109 (*)
+│   │   ├── num-traits v0.2.19 (*)
+│   │   ├── solana-program v3.0.0
+│   │   │   ├── memoffset v0.9.1
+│   │   │   │   [build-dependencies]
+│   │   │   │   └── autocfg v1.5.0
+│   │   │   ├── solana-account-info v3.1.1 (*)
+│   │   │   ├── solana-big-mod-exp v3.0.0
+│   │   │   │   ├── num-bigint v0.4.6
+│   │   │   │   │   ├── num-integer v0.1.46
+│   │   │   │   │   │   └── num-traits v0.2.19 (*)
+│   │   │   │   │   └── num-traits v0.2.19 (*)
+│   │   │   │   └── num-traits v0.2.19 (*)
+│   │   │   ├── solana-blake3-hasher v3.1.0
+│   │   │   │   ├── blake3 v1.8.3
+│   │   │   │   │   ├── arrayref v0.3.9
+│   │   │   │   │   ├── arrayvec v0.7.6
+│   │   │   │   │   ├── cfg-if v1.0.4
+│   │   │   │   │   ├── constant_time_eq v0.4.2
+│   │   │   │   │   └── cpufeatures v0.2.17
+│   │   │   │   │   [build-dependencies]
+│   │   │   │   │   └── cc v1.2.57
+│   │   │   │   │       ├── find-msvc-tools v0.1.9
+│   │   │   │   │       └── shlex v1.3.0
+│   │   │   │   └── solana-hash v4.2.0 (*)
+│   │   │   ├── solana-borsh v3.0.2
+│   │   │   │   └── borsh v1.6.1 (*)
+│   │   │   ├── solana-clock v3.0.1 (*)
+│   │   │   ├── solana-cpi v3.1.0 (*)
+│   │   │   ├── solana-epoch-rewards v3.0.1 (*)
+│   │   │   ├── solana-epoch-schedule v3.0.0 (*)
+│   │   │   ├── solana-epoch-stake v3.0.1
+│   │   │   │   └── solana-pubkey v4.1.0 (*)
+│   │   │   ├── solana-example-mocks v3.0.0
+│   │   │   │   ├── serde v1.0.228 (*)
+│   │   │   │   ├── serde_derive v1.0.228 (proc-macro) (*)
+│   │   │   │   ├── solana-address-lookup-table-interface v3.0.1
+│   │   │   │   │   ├── solana-clock v3.0.1 (*)
+│   │   │   │   │   ├── solana-pubkey v4.1.0 (*)
+│   │   │   │   │   ├── solana-sdk-ids v3.1.0 (*)
+│   │   │   │   │   └── solana-slot-hashes v3.0.1 (*)
+│   │   │   │   ├── solana-clock v3.0.1 (*)
+│   │   │   │   ├── solana-hash v3.1.0
+│   │   │   │   │   └── solana-hash v4.2.0 (*)
+│   │   │   │   ├── solana-instruction v3.3.0 (*)
+│   │   │   │   ├── solana-keccak-hasher v3.1.0
+│   │   │   │   │   ├── sha3 v0.10.8
+│   │   │   │   │   │   ├── digest v0.10.7 (*)
+│   │   │   │   │   │   └── keccak v0.1.6
+│   │   │   │   │   └── solana-hash v4.2.0 (*)
+│   │   │   │   ├── solana-message v3.1.0
+│   │   │   │   │   ├── lazy_static v1.5.0
+│   │   │   │   │   ├── serde v1.0.228 (*)
+│   │   │   │   │   ├── serde_derive v1.0.228 (proc-macro) (*)
+│   │   │   │   │   ├── solana-address v2.4.0 (*)
+│   │   │   │   │   ├── solana-hash v4.2.0 (*)
+│   │   │   │   │   ├── solana-instruction v3.3.0 (*)
+│   │   │   │   │   ├── solana-sanitize v3.0.1
+│   │   │   │   │   ├── solana-sdk-ids v3.1.0 (*)
+│   │   │   │   │   ├── solana-short-vec v3.2.0
+│   │   │   │   │   │   └── serde_core v1.0.228
+│   │   │   │   │   └── solana-transaction-error v3.1.0
+│   │   │   │   │       ├── solana-instruction-error v2.2.0 (*)
+│   │   │   │   │       └── solana-sanitize v3.0.1
+│   │   │   │   ├── solana-nonce v3.1.0
+│   │   │   │   │   ├── solana-fee-calculator v3.1.0 (*)
+│   │   │   │   │   ├── solana-hash v4.2.0 (*)
+│   │   │   │   │   ├── solana-pubkey v4.1.0 (*)
+│   │   │   │   │   └── solana-sha256-hasher v3.1.0 (*)
+│   │   │   │   ├── solana-pubkey v3.0.0 (*)
+│   │   │   │   ├── solana-sdk-ids v3.1.0 (*)
+│   │   │   │   ├── solana-system-interface v2.0.0 (*)
+│   │   │   │   └── thiserror v2.0.18
+│   │   │   │       └── thiserror-impl v2.0.18 (proc-macro)
+│   │   │   │           ├── proc-macro2 v1.0.106 (*)
+│   │   │   │           ├── quote v1.0.45 (*)
+│   │   │   │           └── syn v2.0.117 (*)
+│   │   │   ├── solana-fee-calculator v3.1.0 (*)
+│   │   │   ├── solana-hash v3.1.0 (*)
+│   │   │   ├── solana-instruction v3.3.0 (*)
+│   │   │   ├── solana-instruction-error v2.2.0 (*)
+│   │   │   ├── solana-instructions-sysvar v3.0.0 (*)
+│   │   │   ├── solana-keccak-hasher v3.1.0 (*)
+│   │   │   ├── solana-last-restart-slot v3.0.0 (*)
+│   │   │   ├── solana-msg v3.1.0
+│   │   │   ├── solana-native-token v3.0.0
+│   │   │   ├── solana-program-entrypoint v3.1.1 (*)
+│   │   │   ├── solana-program-error v3.0.1 (*)
+│   │   │   ├── solana-program-memory v3.1.0
+│   │   │   ├── solana-program-option v3.1.0
+│   │   │   ├── solana-program-pack v3.1.0 (*)
+│   │   │   ├── solana-pubkey v3.0.0 (*)
+│   │   │   ├── solana-rent v3.1.0 (*)
+│   │   │   ├── solana-sdk-ids v3.1.0 (*)
+│   │   │   ├── solana-secp256k1-recover v3.1.1
+│   │   │   │   ├── k256 v0.13.4
+│   │   │   │   │   ├── cfg-if v1.0.4
+│   │   │   │   │   ├── ecdsa v0.16.9
+│   │   │   │   │   │   ├── der v0.7.10
+│   │   │   │   │   │   │   ├── const-oid v0.9.6
+│   │   │   │   │   │   │   └── zeroize v1.8.2 (*)
+│   │   │   │   │   │   ├── digest v0.10.7 (*)
+│   │   │   │   │   │   ├── elliptic-curve v0.13.8
+│   │   │   │   │   │   │   ├── base16ct v0.2.0
+│   │   │   │   │   │   │   ├── crypto-bigint v0.5.5
+│   │   │   │   │   │   │   │   ├── generic-array v0.14.7 (*)
+│   │   │   │   │   │   │   │   ├── rand_core v0.6.4 (*)
+│   │   │   │   │   │   │   │   ├── subtle v2.6.1
+│   │   │   │   │   │   │   │   └── zeroize v1.8.2 (*)
+│   │   │   │   │   │   │   ├── digest v0.10.7 (*)
+│   │   │   │   │   │   │   ├── ff v0.13.1
+│   │   │   │   │   │   │   │   ├── rand_core v0.6.4 (*)
+│   │   │   │   │   │   │   │   └── subtle v2.6.1
+│   │   │   │   │   │   │   ├── generic-array v0.14.7 (*)
+│   │   │   │   │   │   │   ├── group v0.13.0
+│   │   │   │   │   │   │   │   ├── ff v0.13.1 (*)
+│   │   │   │   │   │   │   │   ├── rand_core v0.6.4 (*)
+│   │   │   │   │   │   │   │   └── subtle v2.6.1
+│   │   │   │   │   │   │   ├── pkcs8 v0.10.2
+│   │   │   │   │   │   │   │   ├── der v0.7.10 (*)
+│   │   │   │   │   │   │   │   └── spki v0.7.3
+│   │   │   │   │   │   │   │       └── der v0.7.10 (*)
+│   │   │   │   │   │   │   ├── rand_core v0.6.4 (*)
+│   │   │   │   │   │   │   ├── sec1 v0.7.3
+│   │   │   │   │   │   │   │   ├── base16ct v0.2.0
+│   │   │   │   │   │   │   │   ├── der v0.7.10 (*)
+│   │   │   │   │   │   │   │   ├── generic-array v0.14.7 (*)
+│   │   │   │   │   │   │   │   ├── subtle v2.6.1
+│   │   │   │   │   │   │   │   └── zeroize v1.8.2 (*)
+│   │   │   │   │   │   │   ├── subtle v2.6.1
+│   │   │   │   │   │   │   └── zeroize v1.8.2 (*)
+│   │   │   │   │   │   ├── rfc6979 v0.4.0
+│   │   │   │   │   │   │   ├── hmac v0.12.1
+│   │   │   │   │   │   │   │   └── digest v0.10.7 (*)
+│   │   │   │   │   │   │   └── subtle v2.6.1
+│   │   │   │   │   │   ├── signature v2.2.0
+│   │   │   │   │   │   │   ├── digest v0.10.7 (*)
+│   │   │   │   │   │   │   └── rand_core v0.6.4 (*)
+│   │   │   │   │   │   └── spki v0.7.3 (*)
+│   │   │   │   │   ├── elliptic-curve v0.13.8 (*)
+│   │   │   │   │   ├── once_cell v1.21.4
+│   │   │   │   │   ├── sha2 v0.10.9 (*)
+│   │   │   │   │   └── signature v2.2.0 (*)
+│   │   │   │   └── thiserror v2.0.18 (*)
+│   │   │   ├── solana-serde-varint v3.0.1
+│   │   │   │   └── serde v1.0.228 (*)
+│   │   │   ├── solana-serialize-utils v3.1.1 (*)
+│   │   │   ├── solana-sha256-hasher v3.1.0 (*)
+│   │   │   ├── solana-short-vec v3.2.0 (*)
+│   │   │   ├── solana-slot-hashes v3.0.1 (*)
+│   │   │   ├── solana-slot-history v3.0.0 (*)
+│   │   │   ├── solana-stable-layout v3.0.1 (*)
+│   │   │   ├── solana-sysvar v3.1.1 (*)
+│   │   │   └── solana-sysvar-id v3.1.0 (*)
+│   │   ├── solana-program-error v3.0.1 (*)
+│   │   └── thiserror v1.0.69 (*)
+│   ├── solana-sysvar v3.1.1 (*)
+│   ├── spl-associated-token-account-interface v2.0.0
+│   │   ├── solana-instruction v3.3.0 (*)
+│   │   └── solana-pubkey v3.0.0 (*)
+│   ├── spl-pod v0.7.2
+│   │   ├── borsh v1.6.1 (*)
+│   │   ├── bytemuck v1.25.0 (*)
+│   │   ├── bytemuck_derive v1.10.2 (proc-macro) (*)
+│   │   ├── num-derive v0.4.2 (proc-macro)
+│   │   │   ├── proc-macro2 v1.0.106 (*)
+│   │   │   ├── quote v1.0.45 (*)
+│   │   │   └── syn v2.0.117 (*)
+│   │   ├── num-traits v0.2.19 (*)
+│   │   ├── num_enum v0.7.6
+│   │   │   ├── num_enum_derive v0.7.6 (proc-macro)
+│   │   │   │   ├── proc-macro-crate v3.5.0 (*)
+│   │   │   │   ├── proc-macro2 v1.0.106 (*)
+│   │   │   │   ├── quote v1.0.45 (*)
+│   │   │   │   └── syn v2.0.117 (*)
+│   │   │   └── rustversion v1.0.22 (proc-macro)
+│   │   ├── solana-program-error v3.0.1 (*)
+│   │   ├── solana-program-option v3.1.0
+│   │   ├── solana-pubkey v3.0.0 (*)
+│   │   ├── solana-zk-sdk v4.0.0
+│   │   │   ├── aes-gcm-siv v0.11.1
+│   │   │   │   ├── aead v0.5.2
+│   │   │   │   │   ├── crypto-common v0.1.7 (*)
+│   │   │   │   │   └── generic-array v0.14.7 (*)
+│   │   │   │   ├── aes v0.8.4
+│   │   │   │   │   ├── cfg-if v1.0.4
+│   │   │   │   │   ├── cipher v0.4.4
+│   │   │   │   │   │   ├── crypto-common v0.1.7 (*)
+│   │   │   │   │   │   └── inout v0.1.4
+│   │   │   │   │   │       └── generic-array v0.14.7 (*)
+│   │   │   │   │   └── cpufeatures v0.2.17
+│   │   │   │   ├── cipher v0.4.4 (*)
+│   │   │   │   ├── ctr v0.9.2
+│   │   │   │   │   └── cipher v0.4.4 (*)
+│   │   │   │   ├── polyval v0.6.2
+│   │   │   │   │   ├── cfg-if v1.0.4
+│   │   │   │   │   ├── cpufeatures v0.2.17
+│   │   │   │   │   ├── opaque-debug v0.3.1
+│   │   │   │   │   └── universal-hash v0.5.1
+│   │   │   │   │       ├── crypto-common v0.1.7 (*)
+│   │   │   │   │       └── subtle v2.6.1
+│   │   │   │   ├── subtle v2.6.1
+│   │   │   │   └── zeroize v1.8.2 (*)
+│   │   │   ├── base64 v0.22.1
+│   │   │   ├── bincode v1.3.3 (*)
+│   │   │   ├── bytemuck v1.25.0 (*)
+│   │   │   ├── bytemuck_derive v1.10.2 (proc-macro) (*)
+│   │   │   ├── curve25519-dalek v4.1.3 (*)
+│   │   │   ├── itertools v0.12.1
+│   │   │   │   └── either v1.15.0
+│   │   │   ├── merlin v3.0.0
+│   │   │   │   ├── byteorder v1.5.0
+│   │   │   │   ├── keccak v0.1.6
+│   │   │   │   ├── rand_core v0.6.4 (*)
+│   │   │   │   └── zeroize v1.8.2 (*)
+│   │   │   ├── num-derive v0.4.2 (proc-macro) (*)
+│   │   │   ├── num-traits v0.2.19 (*)
+│   │   │   ├── rand v0.8.5
+│   │   │   │   ├── libc v0.2.183
+│   │   │   │   ├── rand_chacha v0.3.1
+│   │   │   │   │   ├── ppv-lite86 v0.2.21
+│   │   │   │   │   │   └── zerocopy v0.8.47
+│   │   │   │   │   └── rand_core v0.6.4 (*)
+│   │   │   │   └── rand_core v0.6.4 (*)
+│   │   │   ├── serde v1.0.228 (*)
+│   │   │   ├── serde_derive v1.0.228 (proc-macro) (*)
+│   │   │   ├── serde_json v1.0.149 (*)
+│   │   │   ├── sha3 v0.10.8 (*)
+│   │   │   ├── solana-derivation-path v3.0.0
+│   │   │   │   ├── derivation-path v0.2.0
+│   │   │   │   ├── qstring v0.7.2
+│   │   │   │   │   └── percent-encoding v2.3.2
+│   │   │   │   └── uriparse v0.6.4
+│   │   │   │       ├── fnv v1.0.7
+│   │   │   │       └── lazy_static v1.5.0
+│   │   │   ├── solana-instruction v3.3.0 (*)
+│   │   │   ├── solana-pubkey v3.0.0 (*)
+│   │   │   ├── solana-sdk-ids v3.1.0 (*)
+│   │   │   ├── solana-seed-derivable v3.0.0
+│   │   │   │   └── solana-derivation-path v3.0.0 (*)
+│   │   │   ├── solana-seed-phrase v3.0.0
+│   │   │   │   ├── hmac v0.12.1 (*)
+│   │   │   │   ├── pbkdf2 v0.11.0
+│   │   │   │   │   └── digest v0.10.7 (*)
+│   │   │   │   └── sha2 v0.10.9 (*)
+│   │   │   ├── solana-signature v3.3.0
+│   │   │   │   ├── five8 v1.0.0 (*)
+│   │   │   │   └── solana-sanitize v3.0.1
+│   │   │   ├── solana-signer v3.0.0
+│   │   │   │   ├── solana-pubkey v3.0.0 (*)
+│   │   │   │   ├── solana-signature v3.3.0 (*)
+│   │   │   │   └── solana-transaction-error v3.1.0 (*)
+│   │   │   ├── subtle v2.6.1
+│   │   │   ├── thiserror v2.0.18 (*)
+│   │   │   └── zeroize v1.8.2 (*)
+│   │   └── thiserror v2.0.18 (*)
+│   ├── spl-token-2022-interface v2.1.0
+│   │   ├── arrayref v0.3.9
+│   │   ├── bytemuck v1.25.0 (*)
+│   │   ├── num-derive v0.4.2 (proc-macro) (*)
+│   │   ├── num-traits v0.2.19 (*)
+│   │   ├── num_enum v0.7.6 (*)
+│   │   ├── solana-account-info v3.1.1 (*)
+│   │   ├── solana-instruction v3.3.0 (*)
+│   │   ├── solana-program-error v3.0.1 (*)
+│   │   ├── solana-program-option v3.1.0
+│   │   ├── solana-program-pack v3.1.0 (*)
+│   │   ├── solana-pubkey v3.0.0 (*)
+│   │   ├── solana-sdk-ids v3.1.0 (*)
+│   │   ├── solana-zk-sdk v4.0.0 (*)
+│   │   ├── spl-pod v0.7.2 (*)
+│   │   ├── spl-token-confidential-transfer-proof-extraction v0.5.1
+│   │   │   ├── bytemuck v1.25.0 (*)
+│   │   │   ├── solana-account-info v3.1.1 (*)
+│   │   │   ├── solana-curve25519 v3.1.11
+│   │   │   │   ├── bytemuck v1.25.0 (*)
+│   │   │   │   ├── bytemuck_derive v1.10.2 (proc-macro) (*)
+│   │   │   │   ├── curve25519-dalek v4.1.3 (*)
+│   │   │   │   ├── subtle v2.6.1
+│   │   │   │   └── thiserror v2.0.18 (*)
+│   │   │   ├── solana-instruction v3.3.0 (*)
+│   │   │   ├── solana-instructions-sysvar v3.0.0 (*)
+│   │   │   ├── solana-msg v3.1.0
+│   │   │   ├── solana-program-error v3.0.1 (*)
+│   │   │   ├── solana-pubkey v3.0.0 (*)
+│   │   │   ├── solana-sdk-ids v3.1.0 (*)
+│   │   │   ├── solana-zk-sdk v4.0.0 (*)
+│   │   │   ├── spl-pod v0.7.2 (*)
+│   │   │   └── thiserror v2.0.18 (*)
+│   │   ├── spl-token-confidential-transfer-proof-generation v0.5.1
+│   │   │   ├── curve25519-dalek v4.1.3 (*)
+│   │   │   ├── solana-zk-sdk v4.0.0 (*)
+│   │   │   └── thiserror v2.0.18 (*)
+│   │   ├── spl-token-group-interface v0.7.2
+│   │   │   ├── bytemuck v1.25.0 (*)
+│   │   │   ├── num-derive v0.4.2 (proc-macro) (*)
+│   │   │   ├── num-traits v0.2.19 (*)
+│   │   │   ├── num_enum v0.7.6 (*)
+│   │   │   ├── solana-address v2.4.0 (*)
+│   │   │   ├── solana-instruction v3.3.0 (*)
+│   │   │   ├── solana-nullable v1.0.0 (*)
+│   │   │   ├── solana-program-error v3.0.1 (*)
+│   │   │   ├── solana-zero-copy v1.0.0
+│   │   │   │   ├── bytemuck v1.25.0 (*)
+│   │   │   │   └── bytemuck_derive v1.10.2 (proc-macro) (*)
+│   │   │   ├── spl-discriminator v0.5.2
+│   │   │   │   ├── bytemuck v1.25.0 (*)
+│   │   │   │   ├── solana-program-error v3.0.1 (*)
+│   │   │   │   ├── solana-sha256-hasher v3.1.0 (*)
+│   │   │   │   └── spl-discriminator-derive v0.2.0 (proc-macro)
+│   │   │   │       ├── quote v1.0.45 (*)
+│   │   │   │       ├── spl-discriminator-syn v0.2.1
+│   │   │   │       │   ├── proc-macro2 v1.0.106 (*)
+│   │   │   │       │   ├── quote v1.0.45 (*)
+│   │   │   │       │   ├── sha2 v0.10.9 (*)
+│   │   │   │       │   ├── syn v2.0.117 (*)
+│   │   │   │       │   └── thiserror v1.0.69 (*)
+│   │   │   │       └── syn v2.0.117 (*)
+│   │   │   └── thiserror v2.0.18 (*)
+│   │   ├── spl-token-metadata-interface v0.8.0
+│   │   │   ├── borsh v1.6.1 (*)
+│   │   │   ├── num-derive v0.4.2 (proc-macro) (*)
+│   │   │   ├── num-traits v0.2.19 (*)
+│   │   │   ├── solana-borsh v3.0.2 (*)
+│   │   │   ├── solana-instruction v3.3.0 (*)
+│   │   │   ├── solana-program-error v3.0.1 (*)
+│   │   │   ├── solana-pubkey v3.0.0 (*)
+│   │   │   ├── spl-discriminator v0.5.2 (*)
+│   │   │   ├── spl-pod v0.7.2 (*)
+│   │   │   ├── spl-type-length-value v0.9.1
+│   │   │   │   ├── bytemuck v1.25.0 (*)
+│   │   │   │   ├── num-derive v0.4.2 (proc-macro) (*)
+│   │   │   │   ├── num-traits v0.2.19 (*)
+│   │   │   │   ├── num_enum v0.7.6 (*)
+│   │   │   │   ├── solana-account-info v3.1.1 (*)
+│   │   │   │   ├── solana-program-error v3.0.1 (*)
+│   │   │   │   ├── solana-zero-copy v1.0.0 (*)
+│   │   │   │   ├── spl-discriminator v0.5.2 (*)
+│   │   │   │   └── thiserror v2.0.18 (*)
+│   │   │   └── thiserror v2.0.18 (*)
+│   │   ├── spl-type-length-value v0.9.1 (*)
+│   │   └── thiserror v2.0.18 (*)
+│   ├── spl-token-group-interface v0.7.2 (*)
+│   ├── spl-token-interface v2.0.0
+│   │   ├── arrayref v0.3.9
+│   │   ├── bytemuck v1.25.0 (*)
+│   │   ├── num-derive v0.4.2 (proc-macro) (*)
+│   │   ├── num-traits v0.2.19 (*)
+│   │   ├── num_enum v0.7.6 (*)
+│   │   ├── solana-instruction v3.3.0 (*)
+│   │   ├── solana-program-error v3.0.1 (*)
+│   │   ├── solana-program-option v3.1.0
+│   │   ├── solana-program-pack v3.1.0 (*)
+│   │   ├── solana-pubkey v3.0.0 (*)
+│   │   ├── solana-sdk-ids v3.1.0 (*)
+│   │   └── thiserror v2.0.18 (*)
+│   └── spl-token-metadata-interface v0.8.0 (*)
+├── brine-ed25519 v0.1.1
+│   ├── curve25519-dalek v4.1.3 (*)
+│   ├── sha2 v0.10.9 (*)
+│   └── solana-curve25519 v2.3.13
+│       ├── bytemuck v1.25.0 (*)
+│       ├── bytemuck_derive v1.10.2 (proc-macro) (*)
+│       ├── curve25519-dalek v4.1.3 (*)
+│       ├── subtle v2.6.1
+│       └── thiserror v2.0.18 (*)
+├── bubblegum-cpi v0.9.2 (/home/moses/repos/helium-program-library/vendor/bubblegum-cpi)
+│   ├── anchor-lang v1.0.0-rc.5 (*)
+│   └── solana-program v4.0.0
+│       ├── memoffset v0.9.1 (*)
+│       ├── solana-account-info v3.1.1 (*)
+│       ├── solana-big-mod-exp v3.0.0 (*)
+│       ├── solana-blake3-hasher v3.1.0 (*)
+│       ├── solana-borsh v3.0.2 (*)
+│       ├── solana-clock v3.0.1 (*)
+│       ├── solana-cpi v3.1.0 (*)
+│       ├── solana-epoch-rewards v3.0.1 (*)
+│       ├── solana-epoch-schedule v3.0.0 (*)
+│       ├── solana-epoch-stake v3.0.1 (*)
+│       ├── solana-example-mocks v4.0.0
+│       │   ├── serde v1.0.228 (*)
+│       │   ├── serde_derive v1.0.228 (proc-macro) (*)
+│       │   ├── solana-hash v4.2.0 (*)
+│       │   ├── solana-instruction v3.3.0 (*)
+│       │   ├── solana-nonce v3.1.0 (*)
+│       │   ├── solana-pubkey v4.1.0 (*)
+│       │   ├── solana-sdk-ids v3.1.0 (*)
+│       │   ├── solana-system-interface v3.1.0
+│       │   │   ├── num-traits v0.2.19 (*)
+│       │   │   ├── solana-address v2.4.0 (*)
+│       │   │   ├── solana-msg v3.1.0
+│       │   │   └── solana-program-error v3.0.1 (*)
+│       │   └── thiserror v2.0.18 (*)
+│       ├── solana-fee-calculator v3.1.0 (*)
+│       ├── solana-hash v4.2.0 (*)
+│       ├── solana-instruction v3.3.0 (*)
+│       ├── solana-instruction-error v2.2.0 (*)
+│       ├── solana-instructions-sysvar v3.0.0 (*)
+│       ├── solana-keccak-hasher v3.1.0 (*)
+│       ├── solana-last-restart-slot v3.0.0 (*)
+│       ├── solana-msg v3.1.0
+│       ├── solana-native-token v3.0.0
+│       ├── solana-program-entrypoint v3.1.1 (*)
+│       ├── solana-program-error v3.0.1 (*)
+│       ├── solana-program-memory v3.1.0
+│       ├── solana-program-option v3.1.0
+│       ├── solana-program-pack v3.1.0 (*)
+│       ├── solana-pubkey v4.1.0 (*)
+│       ├── solana-rent v4.1.0
+│       │   ├── serde v1.0.228 (*)
+│       │   ├── serde_derive v1.0.228 (proc-macro) (*)
+│       │   ├── solana-sdk-ids v3.1.0 (*)
+│       │   ├── solana-sdk-macro v3.0.1 (proc-macro) (*)
+│       │   └── solana-sysvar-id v3.1.0 (*)
+│       ├── solana-sdk-ids v3.1.0 (*)
+│       ├── solana-secp256k1-recover v3.1.1 (*)
+│       ├── solana-serde-varint v3.0.1 (*)
+│       ├── solana-serialize-utils v3.1.1 (*)
+│       ├── solana-sha256-hasher v3.1.0 (*)
+│       ├── solana-short-vec v3.2.0 (*)
+│       ├── solana-slot-hashes v3.0.1 (*)
+│       ├── solana-slot-history v3.0.0 (*)
+│       ├── solana-stable-layout v3.0.1 (*)
+│       ├── solana-sysvar v4.0.0
+│       │   ├── base64 v0.22.1
+│       │   ├── bincode v1.3.3 (*)
+│       │   ├── bytemuck v1.25.0 (*)
+│       │   ├── bytemuck_derive v1.10.2 (proc-macro) (*)
+│       │   ├── lazy_static v1.5.0
+│       │   ├── serde v1.0.228 (*)
+│       │   ├── serde_derive v1.0.228 (proc-macro) (*)
+│       │   ├── solana-account-info v3.1.1 (*)
+│       │   ├── solana-clock v3.0.1 (*)
+│       │   ├── solana-epoch-rewards v3.0.1 (*)
+│       │   ├── solana-epoch-schedule v3.0.0 (*)
+│       │   ├── solana-fee-calculator v3.1.0 (*)
+│       │   ├── solana-hash v4.2.0 (*)
+│       │   ├── solana-instruction v3.3.0 (*)
+│       │   ├── solana-last-restart-slot v3.0.0 (*)
+│       │   ├── solana-program-entrypoint v3.1.1 (*)
+│       │   ├── solana-program-error v3.0.1 (*)
+│       │   ├── solana-program-memory v3.1.0
+│       │   ├── solana-pubkey v4.1.0 (*)
+│       │   ├── solana-rent v4.1.0 (*)
+│       │   ├── solana-sdk-ids v3.1.0 (*)
+│       │   ├── solana-sdk-macro v3.0.1 (proc-macro) (*)
+│       │   ├── solana-slot-hashes v3.0.1 (*)
+│       │   ├── solana-slot-history v3.0.0 (*)
+│       │   └── solana-sysvar-id v3.1.0 (*)
+│       └── solana-sysvar-id v3.1.0 (*)
+├── circuit-breaker v0.1.4 (/home/moses/repos/helium-program-library/programs/circuit-breaker)
+│   ├── anchor-lang v1.0.0-rc.5 (*)
+│   ├── anchor-spl v1.0.0-rc.5 (*)
+│   ├── default-env v0.1.1 (proc-macro) (/home/moses/repos/helium-program-library/utils/default-env)
+│   │   ├── proc-macro2 v1.0.106 (*)
+│   │   ├── quote v1.0.45 (*)
+│   │   └── syn v2.0.117 (*)
+│   ├── shared-utils v0.0.1 (/home/moses/repos/helium-program-library/utils/shared-utils)
+│   │   ├── account-compression-cpi v0.4.0 (/home/moses/repos/helium-program-library/vendor/account-compression-cpi) (*)
+│   │   ├── anchor-lang v1.0.0-rc.5 (*)
+│   │   ├── anchor-spl v1.0.0-rc.5 (*)
+│   │   ├── bubblegum-cpi v0.9.2 (/home/moses/repos/helium-program-library/vendor/bubblegum-cpi) (*)
+│   │   ├── mpl-token-metadata v5.1.2-alpha.2 (*)
+│   │   ├── solana-program v4.0.0 (*)
+│   │   ├── solana-zk-sdk v5.0.1
+│   │   │   ├── aes-gcm-siv v0.11.1 (*)
+│   │   │   ├── base64 v0.22.1
+│   │   │   ├── bincode v1.3.3 (*)
+│   │   │   ├── bytemuck v1.25.0 (*)
+│   │   │   ├── bytemuck_derive v1.10.2 (proc-macro) (*)
+│   │   │   ├── curve25519-dalek v4.1.3 (*)
+│   │   │   ├── itertools v0.14.0
+│   │   │   │   └── either v1.15.0
+│   │   │   ├── merlin v3.0.0 (*)
+│   │   │   ├── num-derive v0.4.2 (proc-macro) (*)
+│   │   │   ├── num-traits v0.2.19 (*)
+│   │   │   ├── rand v0.8.5 (*)
+│   │   │   ├── serde v1.0.228 (*)
+│   │   │   ├── serde_derive v1.0.228 (proc-macro) (*)
+│   │   │   ├── serde_json v1.0.149 (*)
+│   │   │   ├── sha3 v0.10.8 (*)
+│   │   │   ├── solana-address v2.4.0 (*)
+│   │   │   ├── solana-derivation-path v3.0.0 (*)
+│   │   │   ├── solana-instruction v3.3.0 (*)
+│   │   │   ├── solana-sdk-ids v3.1.0 (*)
+│   │   │   ├── solana-seed-derivable v3.0.0 (*)
+│   │   │   ├── solana-seed-phrase v3.0.0 (*)
+│   │   │   ├── solana-signature v3.3.0 (*)
+│   │   │   ├── solana-signer v3.0.0 (*)
+│   │   │   ├── subtle v2.6.1
+│   │   │   ├── thiserror v2.0.18 (*)
+│   │   │   └── zeroize v1.8.2 (*)
+│   │   └── uint v0.9.5
+│   │       ├── byteorder v1.5.0
+│   │       ├── crunchy v0.2.4
+│   │       ├── hex v0.4.3
+│   │       └── static_assertions v1.1.0
+│   ├── solana-security-txt v1.1.2
+│   │   └── hashbrown v0.15.2
+│   │       ├── allocator-api2 v0.2.21
+│   │       ├── equivalent v1.0.2
+│   │       └── foldhash v0.1.5
+│   └── solana-zk-sdk v5.0.1 (*)
+├── clockwork-cron v2.0.19
+│   ├── chrono v0.4.44
+│   │   ├── iana-time-zone v0.1.65
+│   │   └── num-traits v0.2.19 (*)
+│   ├── nom v7.1.3
+│   │   ├── memchr v2.8.0
+│   │   └── minimal-lexical v0.2.1
+│   └── once_cell v1.21.4
+├── default-env v0.1.1 (proc-macro) (/home/moses/repos/helium-program-library/utils/default-env) (*)
+├── lazy-distributor v0.3.7 (/home/moses/repos/helium-program-library/programs/lazy-distributor)
+│   ├── account-compression-cpi v0.4.0 (/home/moses/repos/helium-program-library/vendor/account-compression-cpi) (*)
+│   ├── anchor-lang v1.0.0-rc.5 (*)
+│   ├── anchor-spl v1.0.0-rc.5 (*)
+│   ├── bubblegum-cpi v0.9.2 (/home/moses/repos/helium-program-library/vendor/bubblegum-cpi) (*)
+│   ├── circuit-breaker v0.1.4 (/home/moses/repos/helium-program-library/programs/circuit-breaker) (*)
+│   ├── default-env v0.1.1 (proc-macro) (/home/moses/repos/helium-program-library/utils/default-env) (*)
+│   ├── mpl-token-metadata v5.1.2-alpha.2 (*)
+│   ├── shared-utils v0.0.1 (/home/moses/repos/helium-program-library/utils/shared-utils) (*)
+│   ├── solana-program v4.0.0 (*)
+│   ├── solana-security-txt v1.1.2 (*)
+│   └── solana-zk-sdk v5.0.1 (*)
+├── mini-fanout v0.1.3 (/home/moses/repos/helium-program-library/programs/mini-fanout)
+│   ├── anchor-lang v1.0.0-rc.5 (*)
+│   ├── anchor-spl v1.0.0-rc.5 (*)
+│   ├── chrono v0.4.44 (*)
+│   ├── clockwork-cron v2.0.19 (*)
+│   ├── default-env v0.1.1 (proc-macro) (/home/moses/repos/helium-program-library/utils/default-env) (*)
+│   ├── shared-utils v0.0.1 (/home/moses/repos/helium-program-library/utils/shared-utils) (*)
+│   ├── solana-program v4.0.0 (*)
+│   ├── solana-security-txt v1.1.2 (*)
+│   ├── solana-zk-sdk v5.0.1 (*)
+│   └── tuktuk-program v0.3.2 (/home/moses/repos/helium-program-library/vendor/tuktuk-program)
+│       ├── anchor-lang v1.0.0-rc.5 (*)
+│       └── solana-program v4.0.0 (*)
+├── shared-utils v0.0.1 (/home/moses/repos/helium-program-library/utils/shared-utils) (*)
+├── solana-security-txt v1.1.2 (*)
+└── tuktuk-program v0.3.2 (/home/moses/repos/helium-program-library/vendor/tuktuk-program) (*)

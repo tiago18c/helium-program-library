@@ -84,7 +84,7 @@ pub fn handler(ctx: Context<SetEntityActiveV0>, args: SetEntityActiveArgsV0) -> 
 
   track_dc_onboarding_fees_v0(
     CpiContext::new_with_signer(
-      ctx.accounts.helium_sub_daos_program.to_account_info(),
+      HeliumSubDaos::id(),
       TrackDcOnboardingFeesV0 {
         hem_auth: ctx.accounts.rewardable_entity_config.to_account_info(),
         sub_dao: ctx.accounts.sub_dao.to_account_info(),

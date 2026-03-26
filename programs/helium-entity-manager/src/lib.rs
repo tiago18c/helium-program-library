@@ -84,14 +84,14 @@ pub mod helium_entity_manager {
   }
 
   pub fn onboard_iot_hotspot_v0<'info>(
-    ctx: Context<'_, '_, '_, 'info, OnboardIotHotspotV0<'info>>,
+    ctx: Context<'info, OnboardIotHotspotV0<'info>>,
     args: OnboardIotHotspotArgsV0,
   ) -> Result<()> {
     onboard_iot_hotspot_v0::handler(ctx, args)
   }
 
   pub fn onboard_mobile_hotspot_v0<'info>(
-    ctx: Context<'_, '_, '_, 'info, OnboardMobileHotspotV0<'info>>,
+    ctx: Context<'info, OnboardMobileHotspotV0<'info>>,
     args: OnboardMobileHotspotArgsV0,
   ) -> Result<()> {
     onboard_mobile_hotspot_v0::handler(ctx, args)
@@ -120,42 +120,42 @@ pub mod helium_entity_manager {
   }
 
   pub fn update_iot_info_v0<'info>(
-    ctx: Context<'_, '_, '_, 'info, UpdateIotInfoV0<'info>>,
+    ctx: Context<'info, UpdateIotInfoV0<'info>>,
     args: UpdateIotInfoArgsV0,
   ) -> Result<()> {
     update_iot_info_v0::handler(ctx, args)
   }
 
   pub fn update_mobile_info_v0<'info>(
-    ctx: Context<'_, '_, '_, 'info, UpdateMobileInfoV0<'info>>,
+    ctx: Context<'info, UpdateMobileInfoV0<'info>>,
     args: UpdateMobileInfoArgsV0,
   ) -> Result<()> {
     update_mobile_info_v0::handler(ctx, args)
   }
 
   pub fn initialize_data_only_v0<'info>(
-    ctx: Context<'_, '_, '_, 'info, InitializeDataOnlyV0<'info>>,
+    ctx: Context<'info, InitializeDataOnlyV0<'info>>,
     args: InitializeDataOnlyArgsV0,
   ) -> Result<()> {
     initialize_data_only_v0::handler(ctx, args)
   }
 
   pub fn issue_data_only_entity_v0<'info>(
-    ctx: Context<'_, '_, '_, 'info, IssueDataOnlyEntityV0<'info>>,
+    ctx: Context<'info, IssueDataOnlyEntityV0<'info>>,
     args: IssueDataOnlyEntityArgsV0,
   ) -> Result<()> {
     issue_data_only_entity_v0::handler(ctx, args)
   }
 
   pub fn onboard_data_only_iot_hotspot_v0<'info>(
-    ctx: Context<'_, '_, '_, 'info, OnboardDataOnlyIotHotspotV0<'info>>,
+    ctx: Context<'info, OnboardDataOnlyIotHotspotV0<'info>>,
     args: OnboardDataOnlyIotHotspotArgsV0,
   ) -> Result<()> {
     onboard_data_only_iot_hotspot_v0::handler(ctx, args)
   }
 
   pub fn update_data_only_tree_v0<'info>(
-    ctx: Context<'_, '_, '_, 'info, UpdateDataOnlyTreeV0<'info>>,
+    ctx: Context<'info, UpdateDataOnlyTreeV0<'info>>,
   ) -> Result<()> {
     update_data_only_tree_v0::handler(ctx)
   }
@@ -174,21 +174,21 @@ pub mod helium_entity_manager {
   }
 
   pub fn temp_standardize_entity<'info>(
-    ctx: Context<'_, '_, '_, 'info, TempStandardizeEntity<'info>>,
+    ctx: Context<'info, TempStandardizeEntity<'info>>,
     args: TempStandardizeEntityArgs,
   ) -> Result<()> {
     temp_standardize_entity::handler(ctx, args)
   }
 
   pub fn onboard_data_only_mobile_hotspot_v0<'info>(
-    ctx: Context<'_, '_, '_, 'info, OnboardDataOnlyMobileHotspotV0<'info>>,
+    ctx: Context<'info, OnboardDataOnlyMobileHotspotV0<'info>>,
     args: OnboardDataOnlyMobileHotspotArgsV0,
   ) -> Result<()> {
     onboard_data_only_mobile_hotspot_v0::handler(ctx, args)
   }
 
   pub fn temp_backfill_mobile_info<'info>(
-    ctx: Context<'_, '_, '_, 'info, TempBackfillMobileInfo<'info>>,
+    ctx: Context<'info, TempBackfillMobileInfo<'info>>,
     args: TempBackfillMobileInfoArgs,
   ) -> Result<()> {
     temp_backfill_mobile_info::handler(ctx, args)

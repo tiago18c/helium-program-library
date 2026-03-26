@@ -1,13 +1,11 @@
 use std::{collections::HashMap, str::FromStr};
 
-use anchor_lang::{
-  prelude::*,
-  solana_program::{instruction::Instruction, system_program, sysvar::instructions::ID as IX_ID},
-  InstructionData,
-};
+use anchor_lang::solana_program::instruction::Instruction;
+use anchor_lang::{prelude::*, system_program, InstructionData};
 use anchor_spl::{associated_token, token::spl_token};
 use chrono::{DateTime, Utc};
 use clockwork_cron::Schedule;
+use solana_instructions_sysvar::ID as IX_ID;
 use tuktuk_program::{
   tuktuk::{
     self,
@@ -340,7 +338,7 @@ pub fn schedule_impl(ctx: &mut ScheduleTaskV0, args: ScheduleTaskArgsV0) -> Resu
   //   msg!("heap ptr post compile dc: {:?}", heap_start);
   queue_task_v0(
     CpiContext::new_with_signer(
-      ctx.tuktuk_program.to_account_info(),
+      Tuktuk::id(),
       QueueTaskV0 {
         payer: payer.clone(),
         queue_authority: queue_authority.clone(),
@@ -368,7 +366,7 @@ pub fn schedule_impl(ctx: &mut ScheduleTaskV0, args: ScheduleTaskArgsV0) -> Resu
   //   msg!("heap ptr post compile hnt: {:?}", heap_start);
   queue_task_v0(
     CpiContext::new_with_signer(
-      ctx.tuktuk_program.to_account_info(),
+      Tuktuk::id(),
       QueueTaskV0 {
         payer,
         queue_authority,

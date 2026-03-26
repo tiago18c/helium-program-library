@@ -31,7 +31,7 @@ pub struct InitializeHntDelegatorPool<'info> {
     seeds::program = circuit_breaker_program.key(),
     bump
   )]
-  pub delegator_pool_circuit_breaker: AccountInfo<'info>,
+  pub delegator_pool_circuit_breaker: UncheckedAccount<'info>,
   #[account(
     init,
     payer = payer,
@@ -57,7 +57,7 @@ impl<'info> InitializeHntDelegatorPool<'info> {
       token_program: self.token_program.to_account_info(),
       system_program: self.system_program.to_account_info(),
     };
-    CpiContext::new(self.circuit_breaker_program.to_account_info(), cpi_accounts)
+    CpiContext::new(CircuitBreaker::id(), cpi_accounts)
   }
 }
 

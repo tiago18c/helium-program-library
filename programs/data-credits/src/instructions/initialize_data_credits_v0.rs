@@ -35,7 +35,7 @@ pub struct InitializeDataCreditsV0<'info> {
     seeds::program = circuit_breaker_program.key(),
     bump
   )]
-  pub circuit_breaker: AccountInfo<'info>,
+  pub circuit_breaker: UncheckedAccount<'info>,
   #[account(mut)]
   pub dc_mint: Box<Account<'info, Mint>>,
 
@@ -48,7 +48,7 @@ pub struct InitializeDataCreditsV0<'info> {
     seeds = ["account_payer".as_bytes()],
     bump,
   )]
-  pub account_payer: AccountInfo<'info>,
+  pub account_payer: UncheckedAccount<'info>,
 
   #[account(mut)]
   pub payer: Signer<'info>,
@@ -73,7 +73,7 @@ pub fn handler(
   msg!("Claiming mint and freeze authority");
   initialize_mint_windowed_breaker_v0(
     CpiContext::new(
-      ctx.accounts.circuit_breaker_program.to_account_info(),
+      CircuitBreaker::id(),
       InitializeMintWindowedBreakerV0 {
         payer: ctx.accounts.payer.to_account_info(),
         circuit_breaker: ctx.accounts.circuit_breaker.to_account_info(),
@@ -92,7 +92,7 @@ pub fn handler(
   let dc_authority = Some(*ctx.accounts.data_credits.to_account_info().key);
   set_authority(
     CpiContext::new(
-      ctx.accounts.token_program.to_account_info(),
+      Token::id(),
       SetAuthority {
         account_or_mint: ctx.accounts.dc_mint.to_account_info(),
         current_authority: ctx.accounts.freeze_authority.to_account_info(),

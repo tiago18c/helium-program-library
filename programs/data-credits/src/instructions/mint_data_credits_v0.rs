@@ -61,7 +61,7 @@ pub struct MintDataCreditsV0<'info> {
   )]
   pub recipient_token_account: Box<Account<'info, TokenAccount>>,
   /// CHECK: DC credits sent here
-  pub recipient: AccountInfo<'info>,
+  pub recipient: UncheckedAccount<'info>,
 
   #[account(mut)]
   pub owner: Signer<'info>,
@@ -92,7 +92,7 @@ impl<'info> MintDataCreditsV0<'info> {
       authority: self.owner.to_account_info(),
     };
 
-    CpiContext::new(self.token_program.to_account_info(), cpi_accounts)
+    CpiContext::new(Token::id(), cpi_accounts)
   }
 
   fn thaw_ctx(&self) -> CpiContext<'_, '_, '_, 'info, ThawAccount<'info>> {
@@ -101,7 +101,7 @@ impl<'info> MintDataCreditsV0<'info> {
       mint: self.dc_mint.to_account_info(),
       authority: self.data_credits.to_account_info(),
     };
-    CpiContext::new(self.token_program.to_account_info(), cpi_accounts)
+    CpiContext::new(Token::id(), cpi_accounts)
   }
 
   fn mint_ctx(&self) -> CpiContext<'_, '_, '_, 'info, MintV0<'info>> {
@@ -112,7 +112,7 @@ impl<'info> MintDataCreditsV0<'info> {
       token_program: self.token_program.to_account_info(),
       circuit_breaker: self.circuit_breaker.to_account_info(),
     };
-    CpiContext::new(self.circuit_breaker_program.to_account_info(), cpi_accounts)
+    CpiContext::new(CircuitBreaker::id(), cpi_accounts)
   }
 
   fn freeze_ctx(&self) -> CpiContext<'_, '_, '_, 'info, FreezeAccount<'info>> {
@@ -121,7 +121,7 @@ impl<'info> MintDataCreditsV0<'info> {
       mint: self.dc_mint.to_account_info(),
       authority: self.data_credits.to_account_info(),
     };
-    CpiContext::new(self.token_program.to_account_info(), cpi_accounts)
+    CpiContext::new(Token::id(), cpi_accounts)
   }
 }
 

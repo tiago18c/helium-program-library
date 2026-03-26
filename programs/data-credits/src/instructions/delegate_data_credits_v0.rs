@@ -93,7 +93,7 @@ pub fn handler(ctx: Context<DelegateDataCreditsV0>, args: DelegateDataCreditsArg
 
   if ctx.accounts.from_account.is_frozen() {
     thaw_account(CpiContext::new_with_signer(
-      ctx.accounts.token_program.to_account_info(),
+      Token::id(),
       ThawAccount {
         account: ctx.accounts.from_account.to_account_info(),
         mint: ctx.accounts.dc_mint.to_account_info(),
@@ -105,7 +105,7 @@ pub fn handler(ctx: Context<DelegateDataCreditsV0>, args: DelegateDataCreditsArg
 
   transfer(
     CpiContext::new(
-      ctx.accounts.token_program.to_account_info(),
+      Token::id(),
       Transfer {
         from: ctx.accounts.from_account.to_account_info(),
         to: ctx.accounts.escrow_account.to_account_info(),
@@ -116,7 +116,7 @@ pub fn handler(ctx: Context<DelegateDataCreditsV0>, args: DelegateDataCreditsArg
   )?;
 
   freeze_account(CpiContext::new_with_signer(
-    ctx.accounts.token_program.to_account_info(),
+    Token::id(),
     FreezeAccount {
       account: ctx.accounts.from_account.to_account_info(),
       mint: ctx.accounts.dc_mint.to_account_info(),

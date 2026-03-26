@@ -17,7 +17,7 @@ pub struct InitEpochTracker<'info> {
   pub epoch_tracker: Box<Account<'info, EpochTrackerV0>>,
   pub dao: Box<Account<'info, DaoV0>>,
   /// CHECK: The authority to set
-  pub authority: AccountInfo<'info>,
+  pub authority: UncheckedAccount<'info>,
   pub system_program: Program<'info, System>,
 }
 

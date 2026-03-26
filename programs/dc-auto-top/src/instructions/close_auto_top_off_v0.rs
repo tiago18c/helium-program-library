@@ -108,7 +108,7 @@ pub fn handler(ctx: Context<CloseAutoTopOffV0>) -> Result<()> {
     let next_task = try_from!(Account<TaskV0>, ctx.accounts.next_task)?;
     // Dequeue DC topoff task
     dequeue_task_v0(CpiContext::new_with_signer(
-      ctx.accounts.tuktuk_program.to_account_info(),
+      Tuktuk::id(),
       DequeueTaskV0 {
         task_queue: ctx.accounts.task_queue.to_account_info(),
         task: ctx.accounts.next_task.to_account_info(),
@@ -129,7 +129,7 @@ pub fn handler(ctx: Context<CloseAutoTopOffV0>) -> Result<()> {
   {
     let next_hnt_task = try_from!(Account<TaskV0>, ctx.accounts.next_hnt_task)?;
     dequeue_task_v0(CpiContext::new_with_signer(
-      ctx.accounts.tuktuk_program.to_account_info(),
+      Tuktuk::id(),
       DequeueTaskV0 {
         task_queue: ctx.accounts.task_queue.to_account_info(),
         task: ctx.accounts.next_hnt_task.to_account_info(),
@@ -149,7 +149,7 @@ pub fn handler(ctx: Context<CloseAutoTopOffV0>) -> Result<()> {
   if remaining_hnt_balance > 0 {
     anchor_spl::token::transfer(
       CpiContext::new_with_signer(
-        ctx.accounts.token_program.to_account_info(),
+        Token::id(),
         anchor_spl::token::Transfer {
           from: ctx.accounts.hnt_account.to_account_info(),
           to: ctx.accounts.authority_hnt_account.to_account_info(),
@@ -166,7 +166,7 @@ pub fn handler(ctx: Context<CloseAutoTopOffV0>) -> Result<()> {
   if remaining_dca_balance > 0 {
     anchor_spl::token::transfer(
       CpiContext::new_with_signer(
-        ctx.accounts.token_program.to_account_info(),
+        Token::id(),
         anchor_spl::token::Transfer {
           from: ctx.accounts.dca_mint_account.to_account_info(),
           to: ctx.accounts.authority_dca_mint_account.to_account_info(),
@@ -180,7 +180,7 @@ pub fn handler(ctx: Context<CloseAutoTopOffV0>) -> Result<()> {
 
   // Close the HNT account
   anchor_spl::token::close_account(CpiContext::new_with_signer(
-    ctx.accounts.token_program.to_account_info(),
+    Token::id(),
     anchor_spl::token::CloseAccount {
       account: ctx.accounts.hnt_account.to_account_info(),
       destination: ctx.accounts.rent_refund.to_account_info(),
@@ -190,7 +190,7 @@ pub fn handler(ctx: Context<CloseAutoTopOffV0>) -> Result<()> {
   ))?;
   // Close the DC account
   anchor_spl::token::close_account(CpiContext::new_with_signer(
-    ctx.accounts.token_program.to_account_info(),
+    Token::id(),
     anchor_spl::token::CloseAccount {
       account: ctx.accounts.dc_account.to_account_info(),
       destination: ctx.accounts.rent_refund.to_account_info(),
@@ -200,7 +200,7 @@ pub fn handler(ctx: Context<CloseAutoTopOffV0>) -> Result<()> {
   ))?;
   // Close the DCA mint account
   anchor_spl::token::close_account(CpiContext::new_with_signer(
-    ctx.accounts.token_program.to_account_info(),
+    Token::id(),
     anchor_spl::token::CloseAccount {
       account: ctx.accounts.dca_mint_account.to_account_info(),
       destination: ctx.accounts.rent_refund.to_account_info(),

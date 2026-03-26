@@ -84,10 +84,10 @@ pub struct IssueMappingRewardsNftV0<'info> {
   )]
   pub tree_authority: Box<Account<'info, TreeConfig>>,
   /// CHECK: Used in cpi
-  pub recipient: AccountInfo<'info>,
+  pub recipient: UncheckedAccount<'info>,
   /// CHECK: Used in cpi
   #[account(mut)]
-  pub merkle_tree: AccountInfo<'info>,
+  pub merkle_tree: UncheckedAccount<'info>,
   #[account(
     seeds = ["collection_cpi".as_bytes()],
     seeds::program = bubblegum_program.key(),
@@ -98,7 +98,7 @@ pub struct IssueMappingRewardsNftV0<'info> {
 
   /// CHECK: Verified by constraint
   #[account(address = mpl_token_metadata::ID)]
-  pub token_metadata_program: AccountInfo<'info>,
+  pub token_metadata_program: UncheckedAccount<'info>,
   pub log_wrapper: Program<'info, Noop>,
   pub bubblegum_program: Program<'info, Bubblegum>,
   pub compression_program: Program<'info, SplAccountCompression>,
@@ -114,7 +114,7 @@ pub fn handler(
 
   issue_program_entity_v0(
     CpiContext::new_with_signer(
-      ctx.accounts.helium_entity_manager_program.to_account_info(),
+      HeliumEntityManager::id(),
       IssueProgramEntityV0 {
         payer: ctx.accounts.payer.to_account_info(),
         program_approver: ctx.accounts.carrier.to_account_info(),

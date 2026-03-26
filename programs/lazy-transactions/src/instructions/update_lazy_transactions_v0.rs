@@ -23,7 +23,7 @@ pub struct UpdateLazyTransactionsV0<'info> {
     constraint = canopy.key() == lazy_transactions.canopy || canopy.data.borrow()[0] == 0,
     constraint = check_canopy_bytes(&canopy.data.borrow()[1..]).is_ok(),
   )]
-  pub canopy: AccountInfo<'info>,
+  pub canopy: UncheckedAccount<'info>,
   /// CHECK: Account to store the bitmap of executed txns, the size will determine the size of the bitmap
   #[account(
     mut,
@@ -31,7 +31,7 @@ pub struct UpdateLazyTransactionsV0<'info> {
     constraint = executed_transactions.key() == lazy_transactions.executed_transactions || executed_transactions.data.borrow()[0] == 0,
     constraint = executed_transactions.data.borrow().len() == 1 + get_bitmap_len(lazy_transactions.max_depth),
   )]
-  pub executed_transactions: AccountInfo<'info>,
+  pub executed_transactions: UncheckedAccount<'info>,
 }
 
 /// NOTE: This is a dangerous operation, as index markers will be preserved.

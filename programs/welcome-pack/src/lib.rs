@@ -32,21 +32,21 @@ pub mod welcome_pack {
   use super::*;
 
   pub fn initialize_welcome_pack_v0<'info>(
-    ctx: Context<'_, '_, '_, 'info, InitializeWelcomePackV0<'info>>,
+    ctx: Context<'info, InitializeWelcomePackV0<'info>>,
     args: InitializeWelcomePackArgsV0,
   ) -> Result<()> {
     initialize_welcome_pack_v0::handler(ctx, args)
   }
 
   pub fn claim_welcome_pack_v0<'info>(
-    ctx: Context<'_, '_, '_, 'info, ClaimWelcomePackV0<'info>>,
+    ctx: Context<'info, ClaimWelcomePackV0<'info>>,
     args: ClaimWelcomePackArgsV0,
   ) -> Result<()> {
     claim_welcome_pack_v0::handler(ctx, args)
   }
 
   pub fn close_welcome_pack_v0<'info>(
-    ctx: Context<'_, '_, '_, 'info, CloseWelcomePackV0<'info>>,
+    ctx: Context<'info, CloseWelcomePackV0<'info>>,
     args: CloseWelcomePackArgsV0,
   ) -> Result<()> {
     close_welcome_pack_v0::handler(ctx, args)

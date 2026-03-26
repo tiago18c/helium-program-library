@@ -183,7 +183,7 @@ pub fn handler(ctx: Context<BoostV0>, args: BoostArgsV0) -> Result<()> {
 
   burn_without_tracking_v0(
     CpiContext::new(
-      ctx.accounts.data_credits_program.to_account_info(),
+      DataCredits::id(),
       BurnWithoutTrackingV0 {
         burn_accounts: BurnCommonV0 {
           data_credits: ctx.accounts.data_credits.to_account_info(),

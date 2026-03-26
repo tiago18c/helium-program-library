@@ -9,8 +9,8 @@ pub struct CloseMarkerArgsV0 {
 #[derive(Accounts)]
 #[instruction(args: CloseMarkerArgsV0)]
 pub struct CloseMarkerV0<'info> {
-  #[account(mut)]
   /// CHECK: Just receiving funds
+  #[account(mut)]
   pub refund: UncheckedAccount<'info>,
   #[account(
     mut,
@@ -28,7 +28,7 @@ pub struct CloseMarkerV0<'info> {
   pub block: Account<'info, Block>,
   /// CHECK: Checked by has_one
   #[account(mut)]
-  pub executed_transactions: AccountInfo<'info>,
+  pub executed_transactions: UncheckedAccount<'info>,
 }
 
 pub fn handler(ctx: Context<CloseMarkerV0>, args: CloseMarkerArgsV0) -> Result<()> {

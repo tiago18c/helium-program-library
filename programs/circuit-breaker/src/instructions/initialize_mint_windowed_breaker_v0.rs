@@ -57,7 +57,7 @@ pub fn handler(
 
   set_authority(
     CpiContext::new(
-      ctx.accounts.token_program.to_account_info(),
+      Token::id(),
       SetAuthority {
         account_or_mint: ctx.accounts.mint.to_account_info(),
         current_authority: ctx.accounts.mint_authority.to_account_info(),

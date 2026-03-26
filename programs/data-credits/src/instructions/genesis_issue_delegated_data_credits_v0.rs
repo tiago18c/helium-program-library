@@ -111,11 +111,7 @@ pub fn handler(
 
   // mint the new tokens to recipient
   mint_v0(
-    CpiContext::new_with_signer(
-      ctx.accounts.circuit_breaker_program.to_account_info(),
-      cpi_accounts,
-      signer_seeds,
-    ),
+    CpiContext::new_with_signer(CircuitBreaker::id(), cpi_accounts, signer_seeds),
     MintArgsV0 {
       amount: args.amount,
     },

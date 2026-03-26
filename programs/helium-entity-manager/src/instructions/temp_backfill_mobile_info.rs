@@ -23,7 +23,7 @@ pub struct TempBackfillMobileInfo<'info> {
 }
 
 pub fn handler<'info>(
-  ctx: Context<'_, '_, '_, 'info, TempBackfillMobileInfo<'info>>,
+  ctx: Context<'info, TempBackfillMobileInfo<'info>>,
   args: TempBackfillMobileInfoArgs,
 ) -> Result<()> {
   if let Some(new_location) = args.location {

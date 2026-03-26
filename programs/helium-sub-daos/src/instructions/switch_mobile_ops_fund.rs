@@ -60,7 +60,7 @@ pub struct SwitchMobileOpsFund<'info> {
 pub fn handler(ctx: Context<SwitchMobileOpsFund>) -> Result<()> {
   burn(
     CpiContext::new(
-      ctx.accounts.token_program.to_account_info(),
+      Token::id(),
       Burn {
         mint: ctx.accounts.mobile_mint.to_account_info(),
         from: ctx.accounts.ops_fund_mobile.to_account_info(),
@@ -71,7 +71,7 @@ pub fn handler(ctx: Context<SwitchMobileOpsFund>) -> Result<()> {
   )?;
   mint_v0(
     CpiContext::new_with_signer(
-      ctx.accounts.circuit_breaker_program.to_account_info(),
+      CircuitBreaker::id(),
       MintV0 {
         mint: ctx.accounts.hnt_mint.to_account_info(),
         to: ctx.accounts.ops_fund_hnt.to_account_info(),
