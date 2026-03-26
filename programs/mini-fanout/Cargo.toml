@@ -16,13 +16,15 @@ no-genesis = []
 no-entrypoint = []
 no-idl = []
 no-log-ix-name = []
+anchor-debug = []
+custom-heap = []
+custom-panic = []
 cpi = ["no-entrypoint"]
 default = []
 
-[profile.release]
-overflow-checks = true
 
 [dependencies]
+solana-instructions-sysvar = { workspace = true }
 anchor-lang = { workspace = true }
 anchor-spl = { workspace = true }
 solana-zk-sdk = { workspace = true }
@@ -32,3 +34,6 @@ tuktuk-program = { workspace = true }
 clockwork-cron = { workspace = true }
 chrono = { workspace = true }
 shared-utils = { workspace = true }
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))'] }

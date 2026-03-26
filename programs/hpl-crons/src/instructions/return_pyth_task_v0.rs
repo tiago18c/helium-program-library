@@ -37,7 +37,7 @@ pub fn handler(
 
   transfer(
     CpiContext::new(
-      ctx.accounts.system_program.to_account_info(),
+      System::id(),
       Transfer {
         from: ctx.accounts.payer.to_account_info(),
         to: ctx.accounts.task.to_account_info(),

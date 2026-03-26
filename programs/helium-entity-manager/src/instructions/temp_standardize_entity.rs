@@ -1,7 +1,7 @@
 use std::str::FromStr;
 
 use account_compression_cpi::{account_compression::program::SplAccountCompression, Noop};
-use anchor_lang::{prelude::*, solana_program::keccak};
+use anchor_lang::prelude::*;
 use anchor_spl::token::Mint;
 use bubblegum_cpi::{
   bubblegum::{
@@ -18,6 +18,7 @@ use bubblegum_cpi::{
   },
   get_asset_id,
 };
+use solana_keccak_hasher as keccak;
 
 use crate::{
   constants::ENTITY_METADATA_URL, data_only_config_seeds, key_to_asset_seeds, DataOnlyConfigV0,
@@ -63,7 +64,7 @@ pub struct TempStandardizeEntity<'info> {
   pub key_to_asset: Box<Account<'info, KeyToAssetV0>>,
   /// CHECK: Used in cpi
   #[account(mut)]
-  pub merkle_tree: AccountInfo<'info>,
+  pub merkle_tree: UncheckedAccount<'info>,
   /// CHECK: Signs as a verified creator to make searching easier
   #[account(mut)]
   pub maker: Option<Account<'info, MakerV0>>,
@@ -96,12 +97,12 @@ pub struct TempStandardizeEntity<'info> {
   pub bubblegum_program: Program<'info, Bubblegum>,
   /// CHECK: Verified by constraint
   #[account(address = mpl_token_metadata::ID)]
-  pub token_metadata_program: AccountInfo<'info>,
+  pub token_metadata_program: UncheckedAccount<'info>,
   pub system_program: Program<'info, System>,
 }
 
 pub fn handler<'info>(
-  ctx: Context<'_, '_, '_, 'info, TempStandardizeEntity<'info>>,
+  ctx: Context<'info, TempStandardizeEntity<'info>>,
   args: TempStandardizeEntityArgs,
 ) -> Result<()> {
   let mut sub_uri = ENTITY_METADATA_URL;
@@ -172,7 +173,7 @@ pub fn handler<'info>(
   ];
   update_metadata(
     CpiContext::new(
-      ctx.accounts.bubblegum_program.to_account_info(),
+      Bubblegum::id(),
       UpdateMetadata {
         tree_authority: ctx.accounts.tree_authority.to_account_info(),
         authority: ctx.accounts.maker.as_ref().map_or_else(
@@ -247,7 +248,7 @@ pub fn handler<'info>(
     drop(merkle_tree_bytes);
 
     let context = CpiContext::new_with_signer(
-      ctx.accounts.bubblegum_program.to_account_info(),
+      Bubblegum::id(),
       VerifyCreator {
         tree_authority: ctx.accounts.tree_authority.to_account_info(),
         leaf_owner: ctx.accounts.leaf_owner.to_account_info(),
@@ -296,7 +297,7 @@ pub fn hash_creators(creators: &[BCreator]) -> Result<[u8; 32]> {
 }
 
 pub fn hash_metadata(metadata: &BMetadataArgs) -> Result<[u8; 32]> {
-  let metadata_args_hash = keccak::hashv(&[metadata.try_to_vec()?.as_slice()]);
+  let metadata_args_hash = keccak::hashv(&[borsh::to_vec(metadata)?.as_slice()]);
   // Calculate new data hash.
   Ok(
     keccak::hashv(&[

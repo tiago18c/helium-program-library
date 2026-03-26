@@ -82,7 +82,7 @@ pub struct TransferArgsV0 {
 pub fn handler(ctx: Context<TransferV0>, args: TransferArgsV0) -> Result<()> {
   transfer_v0(
     CpiContext::new_with_signer(
-      ctx.accounts.vsr_program.to_account_info(),
+      VoterStakeRegistry::id(),
       VsrTransferV0 {
         registrar: ctx.accounts.registrar.to_account_info(),
         position_update_authority: ctx.accounts.dao.to_account_info(),

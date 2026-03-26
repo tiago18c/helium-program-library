@@ -101,7 +101,7 @@ pub fn handler(
 
   transfer(
     CpiContext::new_with_signer(
-      ctx.accounts.token_program.to_account_info(),
+      Token::id(),
       Transfer {
         from: ctx.accounts.escrow_account.to_account_info(),
         to: ctx.accounts.destination_escrow_account.to_account_info(),

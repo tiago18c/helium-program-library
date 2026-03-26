@@ -1,11 +1,11 @@
 use crate::{DataCreditsV0, DelegatedDataCreditsV0};
 use anchor_lang::prelude::*;
-use anchor_lang::solana_program::hash::hash;
 use anchor_spl::token::{self, Mint, Token, TokenAccount};
 use helium_sub_daos::{
   cpi::{accounts::TrackDcBurnV0, track_dc_burn_v0},
   DaoV0, SubDaoV0, TrackDcBurnArgsV0,
 };
+use solana_sha256_hasher::hash;
 
 #[derive(Debug, Clone)]
 pub struct HeliumSubDaos;
@@ -25,7 +25,7 @@ pub struct BurnDelegatedDataCreditsArgsV0 {
 pub struct BurnDelegatedDataCreditsV0<'info> {
   /// CHECK: Verified by cpi
   #[account(mut)]
-  pub sub_dao_epoch_info: AccountInfo<'info>,
+  pub sub_dao_epoch_info: UncheckedAccount<'info>,
   #[account(
     mut,
     has_one = dao,
@@ -34,7 +34,7 @@ pub struct BurnDelegatedDataCreditsV0<'info> {
   pub sub_dao: Box<Account<'info, SubDaoV0>>,
   pub dc_burn_authority: Signer<'info>,
   /// CHECK: Used by cpi
-  pub registrar: AccountInfo<'info>,
+  pub registrar: UncheckedAccount<'info>,
   #[account(
     has_one = dc_mint,
     has_one = registrar
@@ -48,7 +48,7 @@ pub struct BurnDelegatedDataCreditsV0<'info> {
     seeds = ["account_payer".as_bytes()],
     bump,
   )]
-  pub account_payer: AccountInfo<'info>,
+  pub account_payer: UncheckedAccount<'info>,
   #[account(
     seeds=[
       "dc".as_bytes(),
@@ -95,7 +95,7 @@ pub fn handler(
   // burn the dc tokens
   token::burn(
     CpiContext::new_with_signer(
-      ctx.accounts.token_program.to_account_info(),
+      Token::id(),
       token::Burn {
         mint: ctx.accounts.dc_mint.to_account_info(),
         from: ctx.accounts.escrow_account.to_account_info(),
@@ -117,11 +117,7 @@ pub fn handler(
   ]];
   let cpi_accounts = ctx.accounts.track_context();
   track_dc_burn_v0(
-    CpiContext::new_with_signer(
-      ctx.accounts.helium_sub_daos_program.to_account_info(),
-      cpi_accounts,
-      payer_seeds,
-    ),
+    CpiContext::new_with_signer(HeliumSubDaos::id(), cpi_accounts, payer_seeds),
     TrackDcBurnArgsV0 {
       dc_burned: args.amount,
       bump: ctx.accounts.data_credits.account_payer_bump,

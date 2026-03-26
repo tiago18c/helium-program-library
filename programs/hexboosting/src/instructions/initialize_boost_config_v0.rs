@@ -27,11 +27,11 @@ pub struct InitializeBoostConfigV0<'info> {
   pub sub_dao: Box<Account<'info, SubDaoV0>>,
   pub authority: Signer<'info>,
   /// CHECK: Just for settings
-  pub rent_reclaim_authority: AccountInfo<'info>,
+  pub rent_reclaim_authority: UncheckedAccount<'info>,
   /// CHECK: Just for settings
-  pub start_authority: AccountInfo<'info>,
+  pub start_authority: UncheckedAccount<'info>,
   /// CHECK: Pyth price oracle
-  pub price_oracle: AccountInfo<'info>,
+  pub price_oracle: UncheckedAccount<'info>,
   pub dc_mint: Box<Account<'info, Mint>>,
 
   #[account(

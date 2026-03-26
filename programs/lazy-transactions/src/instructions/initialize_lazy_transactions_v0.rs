@@ -30,7 +30,7 @@ pub struct InitializeLazyTransactionsV0<'info> {
     constraint = canopy.data.borrow()[0] == 0,
     constraint = check_canopy_bytes(&canopy.data.borrow()[1..]).is_ok(),
   )]
-  pub canopy: AccountInfo<'info>,
+  pub canopy: UncheckedAccount<'info>,
   /// CHECK: Account to store the bitmap of executed txns, the size will determine the size of the bitmap
   #[account(
     mut,
@@ -38,7 +38,7 @@ pub struct InitializeLazyTransactionsV0<'info> {
     constraint = executed_transactions.data.borrow()[0] == 0,
     constraint = executed_transactions.data.borrow().len() == 1 + get_bitmap_len(args.max_depth),
   )]
-  pub executed_transactions: AccountInfo<'info>,
+  pub executed_transactions: UncheckedAccount<'info>,
   pub system_program: Program<'info, System>,
 }
 

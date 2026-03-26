@@ -16,13 +16,16 @@ no-genesis = []
 no-entrypoint = []
 no-idl = []
 no-log-ix-name = []
+anchor-debug = []
+custom-heap = []
+custom-panic = []
 cpi = ["no-entrypoint"]
 default = []
 
-[profile.release]
-overflow-checks = true
 
 [dependencies]
+solana-sha256-hasher = { workspace = true }
+solana-keccak-hasher = { workspace = true }
 bs58 = "0.3.1"
 anchor-lang = { workspace = true }
 anchor-spl = { workspace = true }
@@ -41,3 +44,6 @@ pyth-solana-receiver-sdk = { workspace = true }
 pythnet-sdk = { workspace = true }
 default-env = { workspace = true }
 
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))'] }

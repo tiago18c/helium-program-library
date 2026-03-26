@@ -38,7 +38,7 @@ pub struct DistributeRewardsCommonV0<'info> {
   /// TODO: Should this be permissioned? Should the owner have to sign to receive rewards?
   /// CHECK: Just required for ATA
   #[account(mut)]
-  pub owner: AccountInfo<'info>,
+  pub owner: UncheckedAccount<'info>,
   #[account(
     init_if_needed,
     payer = payer,
@@ -82,7 +82,7 @@ pub fn distribute_impl(ctx: &mut DistributeRewardsCommonV0) -> Result<()> {
 
   transfer_v0(
     CpiContext::new_with_signer(
-      ctx.circuit_breaker_program.to_account_info().clone(),
+      CircuitBreaker::id(),
       TransferV0 {
         from: ctx.rewards_escrow.to_account_info().clone(),
         to: ctx.destination_account.to_account_info().clone(),

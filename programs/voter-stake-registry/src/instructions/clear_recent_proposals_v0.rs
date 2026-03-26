@@ -1,6 +1,6 @@
 use anchor_lang::prelude::*;
+use anchor_lang::solana_program::pubkey;
 use shared_utils::resize_to_fit_pda;
-use solana_program::pubkey;
 
 use crate::state::*;
 

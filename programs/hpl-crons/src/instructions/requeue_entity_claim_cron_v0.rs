@@ -1,7 +1,7 @@
 use std::cmp::max;
 
+use anchor_lang::solana_program::instruction::Instruction;
 use anchor_lang::{prelude::*, InstructionData};
-use spl_token::solana_program::instruction::Instruction;
 use tuktuk_program::{
   compile_transaction,
   cron::{accounts::CronJobV0, client::accounts::QueueCronTasksV0, program::Cron},
@@ -24,7 +24,7 @@ pub struct RequeueEntityClaimCronV0<'info> {
     bump,
   )]
   /// CHECK: Via seeds
-  pub queue_authority: AccountInfo<'info>,
+  pub queue_authority: UncheckedAccount<'info>,
   #[account(
         seeds = [b"task_queue_authority", task_queue.key().as_ref(), queue_authority.key().as_ref()],
         bump = task_queue_authority.bump_seed,
@@ -37,7 +37,7 @@ pub struct RequeueEntityClaimCronV0<'info> {
     bump,
   )]
   /// CHECK: Via seeds
-  pub authority: AccountInfo<'info>,
+  pub authority: UncheckedAccount<'info>,
   #[account(
     mut,
     seeds = [b"user_cron_jobs", authority.key().as_ref()],
@@ -52,28 +52,28 @@ pub struct RequeueEntityClaimCronV0<'info> {
     constraint = cron_job.removed_from_queue @ ErrorCode::CronJobNotRemovedFromQueue,
   )]
   pub cron_job: Account<'info, CronJobV0>,
-  #[account(mut)]
   /// CHECK: Via CPI
-  pub cron_job_name_mapping: AccountInfo<'info>,
+  #[account(mut)]
+  pub cron_job_name_mapping: UncheckedAccount<'info>,
   #[account(mut)]
   pub task_queue: Box<Account<'info, TaskQueueV0>>,
   /// CHECK: Initialized in CPI
   #[account(mut)]
-  pub task: AccountInfo<'info>,
+  pub task: UncheckedAccount<'info>,
   /// CHECK: Used to write return data
   #[account(
     seeds = [b"task_return_account_1", cron_job.key().as_ref()],
     bump,
     seeds::program = cron_program.key()
   )]
-  pub task_return_account_1: AccountInfo<'info>,
+  pub task_return_account_1: UncheckedAccount<'info>,
   /// CHECK: Used to write return data
   #[account(
     seeds = [b"task_return_account_2", cron_job.key().as_ref()],
     bump,
     seeds::program = cron_program.key()
   )]
-  pub task_return_account_2: AccountInfo<'info>,
+  pub task_return_account_2: UncheckedAccount<'info>,
   pub system_program: Program<'info, System>,
   pub tuktuk_program: Program<'info, Tuktuk>,
   pub cron_program: Program<'info, Cron>,
@@ -127,7 +127,7 @@ pub fn handler(ctx: Context<RequeueEntityClaimCronV0>) -> Result<()> {
     .collect::<String>();
   queue_task_v0(
     CpiContext::new_with_signer(
-      ctx.accounts.tuktuk_program.to_account_info(),
+      Tuktuk::id(),
       QueueTaskV0 {
         payer: ctx.accounts.payer.to_account_info(),
         queue_authority: ctx.accounts.queue_authority.to_account_info(),

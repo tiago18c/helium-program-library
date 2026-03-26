@@ -22,7 +22,7 @@ pub struct InitializeFanoutV0<'info> {
   #[account(mut)]
   pub payer: Signer<'info>,
   /// CHECK: Deposit the collection
-  pub authority: AccountInfo<'info>,
+  pub authority: UncheckedAccount<'info>,
 
   #[account(
     init,
@@ -86,7 +86,7 @@ pub fn handler(ctx: Context<InitializeFanoutV0>, args: InitializeFanoutArgsV0) -
 
   token::mint_to(
     CpiContext::new_with_signer(
-      ctx.accounts.token_program.to_account_info(),
+      Token::id(),
       MintTo {
         mint: ctx.accounts.collection.to_account_info(),
         to: ctx.accounts.collection_account.to_account_info(),
@@ -99,11 +99,7 @@ pub fn handler(ctx: Context<InitializeFanoutV0>, args: InitializeFanoutArgsV0) -
 
   create_metadata_accounts_v3(
     CpiContext::new_with_signer(
-      ctx
-        .accounts
-        .token_metadata_program
-        .to_account_info()
-        .clone(),
+      Metadata::id(),
       CreateMetadataAccountsV3 {
         metadata: ctx.accounts.metadata.to_account_info().clone(),
         mint: ctx.accounts.collection.to_account_info().clone(),
@@ -133,11 +129,7 @@ pub fn handler(ctx: Context<InitializeFanoutV0>, args: InitializeFanoutArgsV0) -
 
   create_master_edition_v3(
     CpiContext::new_with_signer(
-      ctx
-        .accounts
-        .token_metadata_program
-        .to_account_info()
-        .clone(),
+      Metadata::id(),
       CreateMasterEditionV3 {
         edition: ctx.accounts.master_edition.to_account_info().clone(),
         mint: ctx.accounts.collection.to_account_info().clone(),

@@ -76,7 +76,7 @@ pub struct CloseMiniFanoutV0<'info> {
 pub fn handler(ctx: Context<CloseMiniFanoutV0>) -> Result<()> {
   transfer(
     CpiContext::new_with_signer(
-      ctx.accounts.token_program.to_account_info(),
+      Token::id(),
       Transfer {
         from: ctx.accounts.token_account.to_account_info(),
         to: ctx.accounts.owner_token_account.to_account_info(),
@@ -87,7 +87,7 @@ pub fn handler(ctx: Context<CloseMiniFanoutV0>) -> Result<()> {
     ctx.accounts.token_account.amount,
   )?;
   close_account(CpiContext::new_with_signer(
-    ctx.accounts.token_program.to_account_info(),
+    Token::id(),
     CloseAccount {
       account: ctx.accounts.token_account.to_account_info(),
       authority: ctx.accounts.mini_fanout.to_account_info(),
@@ -99,7 +99,7 @@ pub fn handler(ctx: Context<CloseMiniFanoutV0>) -> Result<()> {
     && !ctx.accounts.next_task.data_is_empty()
   {
     dequeue_task_v0(CpiContext::new_with_signer(
-      ctx.accounts.tuktuk_program.to_account_info(),
+      Tuktuk::id(),
       DequeueTaskV0 {
         task_queue: ctx.accounts.task_queue.to_account_info(),
         task: ctx.accounts.next_task.to_account_info(),
@@ -114,7 +114,7 @@ pub fn handler(ctx: Context<CloseMiniFanoutV0>) -> Result<()> {
     && !ctx.accounts.next_pre_task.data_is_empty()
   {
     dequeue_task_v0(CpiContext::new_with_signer(
-      ctx.accounts.tuktuk_program.to_account_info(),
+      Tuktuk::id(),
       DequeueTaskV0 {
         task_queue: ctx.accounts.task_queue.to_account_info(),
         task: ctx.accounts.next_pre_task.to_account_info(),

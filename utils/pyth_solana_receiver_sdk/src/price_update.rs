@@ -1,9 +1,24 @@
-pub use pythnet_sdk::messages::{FeedId, PriceFeedMessage};
 use {
     crate::{check, error::GetPriceError},
-    anchor_lang::prelude::{borsh::BorshSchema, *},
+    anchor_lang::prelude::*,
     solana_program::pubkey::Pubkey,
 };
+
+/// Price feed ID: a 32-byte unique identifier for a Pyth price feed.
+pub type FeedId = [u8; 32];
+
+/// The price and confidence of a Pyth price feed, matching the on-chain layout of PriceFeedMessage.
+#[derive(AnchorSerialize, AnchorDeserialize, Copy, Clone, PartialEq, Debug)]
+pub struct PriceFeedMessage {
+    pub feed_id: FeedId,
+    pub price: i64,
+    pub conf: u64,
+    pub exponent: i32,
+    pub publish_time: i64,
+    pub prev_publish_time: i64,
+    pub ema_price: i64,
+    pub ema_conf: u64,
+}
 
 /// Pyth price updates are bridged to all blockchains via Wormhole.
 /// Using the price updates on another chain requires verifying the signatures of the Wormhole guardians.
@@ -16,7 +31,7 @@ use {
 ///
 /// # Warning
 /// Using partially verified price updates is dangerous, as it lowers the threshold of guardians that need to collude to produce a malicious price update.
-#[derive(AnchorSerialize, AnchorDeserialize, Copy, Clone, PartialEq, BorshSchema, Debug)]
+#[derive(AnchorSerialize, AnchorDeserialize, Copy, Clone, PartialEq, Debug)]
 pub enum VerificationLevel {
     Partial {
         #[allow(unused)]
@@ -48,7 +63,7 @@ impl VerificationLevel {
 /// - `price_message`: The actual price update.
 /// - `posted_slot`: The slot at which this price update was posted.
 #[account]
-#[derive(BorshSchema)]
+
 pub struct PriceUpdateV2 {
     pub write_authority: Pubkey,
     pub verification_level: VerificationLevel,
@@ -68,7 +83,7 @@ impl PriceUpdateV2 {
 /// - `write_authority`: The write authority for this account. This authority can close this account to reclaim rent or update the account to contain a different TWAP update.
 /// - `twap`: The actual TWAP update.
 #[account]
-#[derive(BorshSchema)]
+
 pub struct TwapUpdate {
     pub write_authority: Pubkey,
     pub twap: TwapPrice,
@@ -158,7 +173,7 @@ impl TwapUpdate {
 }
 /// The time weighted average price & conf for a feed over the window [start_time, end_time].
 /// This type is used to persist the calculated TWAP in TwapUpdate accounts on Solana.
-#[derive(AnchorSerialize, AnchorDeserialize, Copy, Clone, PartialEq, BorshSchema, Debug)]
+#[derive(AnchorSerialize, AnchorDeserialize, Copy, Clone, PartialEq, Debug)]
 pub struct TwapPrice {
     pub feed_id: FeedId,
     pub start_time: i64,

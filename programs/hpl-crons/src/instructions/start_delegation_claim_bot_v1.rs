@@ -1,10 +1,10 @@
 use std::cmp::max;
 
+use anchor_lang::solana_program::instruction::Instruction;
 use anchor_lang::{prelude::*, InstructionData};
 use anchor_spl::token::{Mint, TokenAccount};
 use helium_sub_daos::{DaoV0, DelegatedPositionV0, SubDaoV0};
 use shared_utils::try_from;
-use spl_token::solana_program::instruction::Instruction;
 use tuktuk_program::{
   compile_transaction,
   tuktuk::{
@@ -32,7 +32,7 @@ pub struct StartDelegationClaimBotV1<'info> {
     seeds = [b"queue_authority"],
     bump,
   )]
-  pub queue_authority: AccountInfo<'info>,
+  pub queue_authority: UncheckedAccount<'info>,
   #[account(
     mut,
     has_one = task_queue,
@@ -50,7 +50,7 @@ pub struct StartDelegationClaimBotV1<'info> {
   pub task_queue_authority: Box<Account<'info, TaskQueueAuthorityV0>>,
   /// CHECK: Being initialize via cpi
   #[account(mut)]
-  pub task: AccountInfo<'info>,
+  pub task: UncheckedAccount<'info>,
   #[account(
     constraint = delegated_position.last_claimed_epoch >= HNT_EPOCH @ ErrorCode::UnclaimedIotMobileRewards
   )]
@@ -61,7 +61,7 @@ pub struct StartDelegationClaimBotV1<'info> {
   pub dao: Box<Account<'info, DaoV0>>,
   pub hnt_mint: Box<Account<'info, Mint>>,
   /// CHECK: The authority of the position
-  pub position_authority: AccountInfo<'info>,
+  pub position_authority: UncheckedAccount<'info>,
   pub mint: Box<Account<'info, Mint>>,
   #[account(
     token::mint = mint,
@@ -81,10 +81,10 @@ pub struct StartDelegationClaimBotV1<'info> {
     mut,
     constraint = next_task.key() == delegation_claim_bot.next_task || (delegation_claim_bot.next_task == Pubkey::default() && next_task.key() == task.key()),
   )]
-  pub next_task: AccountInfo<'info>,
+  pub next_task: UncheckedAccount<'info>,
   /// CHECK: By has_one
   #[account(mut)]
-  pub rent_refund: AccountInfo<'info>,
+  pub rent_refund: UncheckedAccount<'info>,
 }
 
 pub fn handler(
@@ -102,7 +102,7 @@ pub fn handler(
       ctx.accounts.rent_refund.to_account_info()
     };
     dequeue_task_v0(CpiContext::new_with_signer(
-      ctx.accounts.tuktuk_program.to_account_info(),
+      Tuktuk::id(),
       DequeueTaskV0 {
         task_queue: ctx.accounts.task_queue.to_account_info(),
         task_queue_authority: ctx.accounts.task_queue_authority.to_account_info(),
@@ -168,7 +168,7 @@ pub fn handler(
   let trigger_time = ((curr_epoch + 1) * EPOCH_LENGTH) - FIFTEEN_MINUTES as u64;
   queue_task_v0(
     CpiContext::new_with_signer(
-      ctx.accounts.tuktuk_program.to_account_info(),
+      Tuktuk::id(),
       QueueTaskV0 {
         payer: ctx.accounts.payer.to_account_info(),
         queue_authority: ctx.accounts.queue_authority.to_account_info(),

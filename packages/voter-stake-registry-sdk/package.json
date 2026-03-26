@@ -31,7 +31,7 @@
     "prebuild": "npm run clean && npm run package"
   },
   "dependencies": {
-    "@coral-xyz/anchor": "^0.31.0",
+    "@anchor-lang/core": "^1.0.0-rc.5",
     "@helium/anchor-resolvers": "^0.11.11",
     "@helium/idls": "^0.11.11",
     "@helium/nft-proxy-sdk": "^0.1.5-alpha.0",

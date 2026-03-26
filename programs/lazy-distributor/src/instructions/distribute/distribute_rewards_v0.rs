@@ -14,7 +14,7 @@ pub struct DistributeRewardsV0<'info> {
   pub recipient_mint_account: Box<Account<'info, TokenAccount>>,
 }
 
-pub fn handler<'info>(ctx: Context<'_, '_, '_, 'info, DistributeRewardsV0<'info>>) -> Result<()> {
+pub fn handler<'info>(ctx: Context<'info, DistributeRewardsV0<'info>>) -> Result<()> {
   require_eq!(
     ctx.accounts.common.recipient.destination,
     Pubkey::default(),

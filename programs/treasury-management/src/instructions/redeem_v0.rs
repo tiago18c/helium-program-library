@@ -78,7 +78,7 @@ pub fn handler(ctx: Context<RedeemV0>, args: RedeemArgsV0) -> Result<()> {
 
   burn(
     CpiContext::new(
-      ctx.accounts.token_program.to_account_info(),
+      Token::id(),
       Burn {
         from: ctx.accounts.from.to_account_info(),
         mint: ctx.accounts.supply_mint.to_account_info(),
@@ -90,7 +90,7 @@ pub fn handler(ctx: Context<RedeemV0>, args: RedeemArgsV0) -> Result<()> {
 
   transfer_v0(
     CpiContext::new_with_signer(
-      ctx.accounts.circuit_breaker_program.to_account_info(),
+      CircuitBreaker::id(),
       TransferV0 {
         from: ctx.accounts.treasury.to_account_info(),
         to: ctx.accounts.to.to_account_info(),

@@ -189,7 +189,7 @@ pub fn handler(ctx: Context<CheckRepayV0>, _args: CheckRepayArgsV0) -> Result<Ru
     drop(dca);
 
     anchor_spl::token::close_account(CpiContext::new_with_signer(
-      ctx.accounts.token_program.to_account_info(),
+      Token::id(),
       anchor_spl::token::CloseAccount {
         account: ctx.accounts.input_account.to_account_info(),
         destination: ctx.accounts.rent_refund.to_account_info(),

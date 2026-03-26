@@ -1,9 +1,9 @@
+use anchor_lang::solana_program::instruction::Instruction;
 use anchor_lang::{
   prelude::*,
   system_program::{self, transfer, Transfer},
   InstructionData,
 };
-use spl_token::solana_program::instruction::Instruction;
 use tuktuk_program::{
   compile_transaction,
   tuktuk::{
@@ -32,7 +32,7 @@ pub struct QueueRelinquishExpiredProxyVoteMarkerV0<'info> {
     seeds = [b"queue_authority"],
     bump,
   )]
-  pub queue_authority: AccountInfo<'info>,
+  pub queue_authority: UncheckedAccount<'info>,
   #[account(mut)]
   pub task_queue: Box<Account<'info, TaskQueueV0>>,
   #[account(
@@ -41,9 +41,9 @@ pub struct QueueRelinquishExpiredProxyVoteMarkerV0<'info> {
     seeds::program = tuktuk_program.key(),
   )]
   pub task_queue_authority: Box<Account<'info, TaskQueueAuthorityV0>>,
-  #[account(mut)]
   /// CHECK: via cpi
-  pub task: AccountInfo<'info>,
+  #[account(mut)]
+  pub task: UncheckedAccount<'info>,
   pub tuktuk_program: Program<'info, Tuktuk>,
   pub system_program: Program<'info, System>,
 }
@@ -79,7 +79,7 @@ pub fn handler(
     payer = ctx.accounts.queue_authority.to_account_info();
     transfer(
       CpiContext::new_with_signer(
-        ctx.accounts.system_program.to_account_info(),
+        System::id(),
         Transfer {
           from: ctx.accounts.payer.to_account_info(),
           to: ctx.accounts.queue_authority.to_account_info(),
@@ -91,7 +91,7 @@ pub fn handler(
   }
   queue_task_v0(
     CpiContext::new_with_signer(
-      ctx.accounts.tuktuk_program.to_account_info(),
+      Tuktuk::id(),
       QueueTaskV0 {
         payer,
         queue_authority: ctx.accounts.queue_authority.to_account_info(),

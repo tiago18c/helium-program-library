@@ -16,18 +16,23 @@ no-genesis = []
 no-entrypoint = []
 no-idl = []
 no-log-ix-name = []
+anchor-debug = []
+custom-heap = []
+custom-panic = []
 cpi = ["no-entrypoint"]
 default = []
 
-[profile.release]
-overflow-checks = true
 
 [dependencies]
+solana-keccak-hasher = { workspace = true }
 anchor-lang = { workspace = true }
 anchor-spl = { workspace = true }
 solana-zk-sdk = { workspace = true }
-spl-concurrent-merkle-tree = "0.4.0"
+spl-concurrent-merkle-tree = { git = "https://github.com/tiago18c/account-compression", branch = "anchor-v1"}
 bytemuck = "1.13.0"
 shared-utils = { workspace = true }
 solana-security-txt = { workspace = true }
 default-env = { workspace = true }
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))'] }

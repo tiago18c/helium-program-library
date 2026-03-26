@@ -72,7 +72,7 @@ impl<'info> LedgerTransferPositionV0<'info> {
       to: self.to_token_account.to_account_info(),
       authority: self.from.to_account_info(),
     };
-    CpiContext::new(self.token_program.to_account_info(), cpi_accounts)
+    CpiContext::new(Token::id(), cpi_accounts)
   }
 
   fn freeze_ctx(&self) -> CpiContext<'_, '_, '_, 'info, FreezeAccount<'info>> {
@@ -81,7 +81,7 @@ impl<'info> LedgerTransferPositionV0<'info> {
       mint: self.mint.to_account_info(),
       authority: self.position.to_account_info(),
     };
-    CpiContext::new(self.token_program.to_account_info(), cpi_accounts)
+    CpiContext::new(Token::id(), cpi_accounts)
   }
 
   fn thaw_ctx(&self) -> CpiContext<'_, '_, '_, 'info, ThawAccount<'info>> {
@@ -90,7 +90,7 @@ impl<'info> LedgerTransferPositionV0<'info> {
       mint: self.mint.to_account_info(),
       authority: self.position.to_account_info(),
     };
-    CpiContext::new(self.token_program.to_account_info(), cpi_accounts)
+    CpiContext::new(Token::id(), cpi_accounts)
   }
 }
 

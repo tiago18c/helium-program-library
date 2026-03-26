@@ -68,7 +68,7 @@ pub fn handler(ctx: Context<SwapCarrierStake>) -> Result<()> {
   // Transfer original stake back to payer
   token::transfer(
     CpiContext::new_with_signer(
-      ctx.accounts.token_program.to_account_info(),
+      Token::id(),
       Transfer {
         from: ctx.accounts.original_stake.to_account_info(),
         to: ctx.accounts.original_stake_destination.to_account_info(),
@@ -79,7 +79,7 @@ pub fn handler(ctx: Context<SwapCarrierStake>) -> Result<()> {
     ctx.accounts.original_stake.amount,
   )?;
   token::close_account(CpiContext::new_with_signer(
-    ctx.accounts.token_program.to_account_info(),
+    Token::id(),
     CloseAccount {
       account: ctx.accounts.original_stake.to_account_info(),
       destination: ctx.accounts.payer.to_account_info(),
@@ -91,7 +91,7 @@ pub fn handler(ctx: Context<SwapCarrierStake>) -> Result<()> {
   // Transfer new stake to carrier
   token::transfer(
     CpiContext::new(
-      ctx.accounts.token_program.to_account_info(),
+      Token::id(),
       Transfer {
         from: ctx.accounts.new_stake_source.to_account_info(),
         to: ctx.accounts.new_escrow.to_account_info(),

@@ -101,7 +101,7 @@ pub struct OnboardMobileHotspotV0<'info> {
   #[account(
     address = Pubkey::from_str("DQ4C1tzvu28cwo1roN1Wm6TW35sfJEjLh517k3ZeWevx").unwrap(),
   )]
-  pub dnt_price: AccountInfo<'info>,
+  pub dnt_price: UncheckedAccount<'info>,
 
   #[account(
     seeds=[
@@ -136,7 +136,7 @@ impl<'info> OnboardMobileHotspotV0<'info> {
       },
     };
 
-    CpiContext::new(self.data_credits_program.to_account_info(), cpi_accounts)
+    CpiContext::new(DataCredits::id(), cpi_accounts)
   }
 
   pub fn mobile_burn_ctx(&self) -> CpiContext<'_, '_, '_, 'info, Burn<'info>> {
@@ -146,12 +146,12 @@ impl<'info> OnboardMobileHotspotV0<'info> {
       authority: self.payer.to_account_info(),
     };
 
-    CpiContext::new(self.token_program.to_account_info(), cpi_accounts)
+    CpiContext::new(Token::id(), cpi_accounts)
   }
 }
 
 pub fn handler<'info>(
-  ctx: Context<'_, '_, '_, 'info, OnboardMobileHotspotV0<'info>>,
+  ctx: Context<'info, OnboardMobileHotspotV0<'info>>,
   args: OnboardMobileHotspotArgsV0,
 ) -> Result<()> {
   let asset_id = get_asset_id(&ctx.accounts.merkle_tree.key(), u64::from(args.index));

@@ -81,7 +81,7 @@ pub struct ClaimRewardsV0<'info> {
     seeds::program = circuit_breaker_program.key(),
     bump
   )]
-  pub delegator_pool_circuit_breaker: AccountInfo<'info>,
+  pub delegator_pool_circuit_breaker: UncheckedAccount<'info>,
 
   pub vsr_program: Program<'info, VoterStakeRegistry>,
   pub system_program: Program<'info, System>,
@@ -100,7 +100,7 @@ impl<'info> ClaimRewardsV0<'info> {
       token_program: self.token_program.to_account_info(),
     };
 
-    CpiContext::new(self.circuit_breaker_program.to_account_info(), cpi_accounts)
+    CpiContext::new(CircuitBreaker::id(), cpi_accounts)
   }
 }
 

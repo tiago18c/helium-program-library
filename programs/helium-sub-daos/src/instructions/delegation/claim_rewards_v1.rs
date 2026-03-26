@@ -51,7 +51,7 @@ pub struct ClaimRewardsV1<'info> {
   #[account(
     constraint = (position_authority.is_signer && position_authority.key() == payer.key()) || payer.key() == TUKTUK_SIGNER_KEY
   )]
-  pub position_authority: AccountInfo<'info>,
+  pub position_authority: UncheckedAccount<'info>,
   #[account(mut)]
   pub registrar: Box<Account<'info, Registrar>>,
   #[account(
@@ -124,7 +124,7 @@ impl<'info> ClaimRewardsV1<'info> {
       token_program: self.token_program.to_account_info(),
     };
 
-    CpiContext::new(self.circuit_breaker_program.to_account_info(), cpi_accounts)
+    CpiContext::new(CircuitBreaker::id(), cpi_accounts)
   }
 
   fn burn_ctx(&self) -> CpiContext<'_, '_, '_, 'info, BurnV0<'info>> {
@@ -136,7 +136,7 @@ impl<'info> ClaimRewardsV1<'info> {
       owner: self.dao.to_account_info(),
     };
 
-    CpiContext::new(self.circuit_breaker_program.to_account_info(), cpi_accounts)
+    CpiContext::new(CircuitBreaker::id(), cpi_accounts)
   }
 }
 
@@ -206,7 +206,7 @@ pub fn handler(ctx: Context<ClaimRewardsV1>, args: ClaimRewardsArgsV0) -> Result
     {
       clear_recent_proposals_v0(
         CpiContext::new_with_signer(
-          ctx.accounts.vsr_program.to_account_info(),
+          VoterStakeRegistry::id(),
           ClearRecentProposalsV0 {
             position: ctx.accounts.position.to_account_info(),
             registrar: ctx.accounts.registrar.to_account_info(),

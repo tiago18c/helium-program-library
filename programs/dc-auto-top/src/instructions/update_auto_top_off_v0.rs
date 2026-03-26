@@ -124,7 +124,7 @@ pub fn handler(ctx: Context<UpdateAutoTopOffV0>, args: UpdateAutoTopOffArgsV0) -
     && ctx.accounts.next_task.key() != ctx.accounts.auto_top_off.key()
   {
     dequeue_task_v0(CpiContext::new_with_signer(
-      ctx.accounts.tuktuk_program.to_account_info(),
+      Tuktuk::id(),
       DequeueTaskV0 {
         task_queue: task_queue.clone(),
         task: ctx.accounts.next_task.to_account_info(),
@@ -140,7 +140,7 @@ pub fn handler(ctx: Context<UpdateAutoTopOffV0>, args: UpdateAutoTopOffArgsV0) -
     && ctx.accounts.next_hnt_task.key() != ctx.accounts.auto_top_off.key()
   {
     dequeue_task_v0(CpiContext::new_with_signer(
-      ctx.accounts.tuktuk_program.to_account_info(),
+      Tuktuk::id(),
       DequeueTaskV0 {
         task_queue,
         task: ctx.accounts.next_hnt_task.to_account_info(),

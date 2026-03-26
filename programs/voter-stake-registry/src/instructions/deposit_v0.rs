@@ -36,13 +36,12 @@ pub struct DepositV0<'info> {
 
 impl<'info> DepositV0<'info> {
   pub fn transfer_ctx(&self) -> CpiContext<'_, '_, '_, 'info, token::Transfer<'info>> {
-    let program = self.token_program.to_account_info();
     let accounts = token::Transfer {
       from: self.deposit_token.to_account_info(),
       to: self.vault.to_account_info(),
       authority: self.deposit_authority.to_account_info(),
     };
-    CpiContext::new(program, accounts)
+    CpiContext::new(Token::id(), accounts)
   }
 }
 

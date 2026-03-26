@@ -45,7 +45,7 @@ pub fn handler(ctx: Context<ClosePositionV0>) -> Result<()> {
   let signer_seeds: &[&[&[u8]]] = &[position_seeds!(ctx.accounts.position)];
   token::thaw_account(
     CpiContext::new(
-      ctx.accounts.token_program.to_account_info(),
+      Token::id(),
       ThawAccount {
         account: ctx.accounts.position_token_account.to_account_info(),
         mint: ctx.accounts.mint.to_account_info(),
@@ -57,7 +57,7 @@ pub fn handler(ctx: Context<ClosePositionV0>) -> Result<()> {
 
   token::burn(
     CpiContext::new(
-      ctx.accounts.token_program.to_account_info(),
+      Token::id(),
       Burn {
         mint: ctx.accounts.mint.to_account_info(),
         from: ctx.accounts.position_token_account.to_account_info(),
@@ -68,7 +68,7 @@ pub fn handler(ctx: Context<ClosePositionV0>) -> Result<()> {
   )?;
 
   token::close_account(CpiContext::new(
-    ctx.accounts.token_program.to_account_info(),
+    Token::id(),
     CloseAccount {
       account: ctx.accounts.position_token_account.to_account_info(),
       destination: ctx.accounts.sol_destination.to_account_info(),

@@ -1,7 +1,4 @@
-use anchor_lang::{
-  prelude::*,
-  solana_program::sysvar::instructions::{get_instruction_relative, ID as IX_ID},
-};
+use anchor_lang::prelude::*;
 use anchor_spl::{
   associated_token::AssociatedToken,
   token::{Token, TokenAccount},
@@ -16,6 +13,7 @@ use data_credits::{
   DelegateDataCreditsArgsV0, DelegatedDataCreditsV0, MintDataCreditsArgsV0,
 };
 use helium_sub_daos::DaoV0;
+use solana_instructions_sysvar::{get_instruction_relative, ID as IX_ID};
 use tuktuk_program::{tuktuk, RunTaskReturnV0, TaskReturnV0, TransactionSourceV0, TriggerV0};
 
 use crate::{auto_top_off_seeds, errors::ErrorCode, get_next_time, get_task_ix_dc, state::*};
@@ -59,11 +57,11 @@ pub struct TopOffDcV0<'info> {
 
   /// CHECK: Verified by cpi
   #[account(mut)]
-  pub from_account: AccountInfo<'info>,
+  pub from_account: UncheckedAccount<'info>,
 
   /// CHECK: Verified by cpi
   #[account(mut)]
-  pub from_hnt_account: AccountInfo<'info>,
+  pub from_hnt_account: UncheckedAccount<'info>,
 
   #[account(mut)]
   pub hnt_account: Box<Account<'info, TokenAccount>>,
@@ -76,7 +74,7 @@ pub struct TopOffDcV0<'info> {
   pub escrow_account: Box<Account<'info, TokenAccount>>,
   /// CHECK: Verified by cpi
   #[account(mut)]
-  pub circuit_breaker: AccountInfo<'info>,
+  pub circuit_breaker: UncheckedAccount<'info>,
 
   pub associated_token_program: Program<'info, AssociatedToken>,
   pub token_program: Program<'info, Token>,
@@ -88,7 +86,7 @@ pub struct TopOffDcV0<'info> {
   /// The Instruction Sysvar has not been implemented
   /// in the Anchor framework yet, so this is the safe approach.
   #[account(address = IX_ID)]
-  pub instruction_sysvar: AccountInfo<'info>,
+  pub instruction_sysvar: UncheckedAccount<'info>,
 }
 
 pub fn verify_running_in_tuktuk(instruction_sysvar: AccountInfo, task_id: Pubkey) -> Result<()> {
@@ -127,9 +125,7 @@ pub fn verify_running_in_tuktuk(instruction_sysvar: AccountInfo, task_id: Pubkey
   Ok(())
 }
 
-pub fn handler<'info>(
-  ctx: Context<'_, '_, '_, 'info, TopOffDcV0<'info>>,
-) -> Result<RunTaskReturnV0> {
+pub fn handler<'info>(ctx: Context<'info, TopOffDcV0<'info>>) -> Result<RunTaskReturnV0> {
   let auto_top_off_acc = ctx.accounts.auto_top_off.to_account_info();
   let auto_top_off_key = auto_top_off_acc.key();
   let mut auto_top_off = ctx.accounts.auto_top_off.load_mut()?;
@@ -154,7 +150,7 @@ pub fn handler<'info>(
   drop(auto_top_off);
   if dc_amount > 0 {
     let cpi_ctx = CpiContext::new_with_signer(
-      ctx.accounts.data_credits_program.to_account_info(),
+      DataCredits::id(),
       MintDataCreditsV0 {
         data_credits: ctx.accounts.data_credits.to_account_info(),
         hnt_price_oracle: ctx.accounts.hnt_price_oracle.to_account_info(),
@@ -180,7 +176,7 @@ pub fn handler<'info>(
       },
     )?;
     let cpi_ctx = CpiContext::new_with_signer(
-      ctx.accounts.data_credits_program.to_account_info(),
+      DataCredits::id(),
       DelegateDataCreditsV0 {
         data_credits: ctx.accounts.data_credits.to_account_info(),
         sub_dao: ctx.accounts.sub_dao.to_account_info(),

@@ -83,7 +83,7 @@ pub fn get_task_ix(mini_fanout: &Account<MiniFanoutV0>) -> Result<CompiledTransa
     token_program: spl_token::ID,
     task_queue: mini_fanout.task_queue,
     next_pre_task: mini_fanout.next_pre_task,
-    instruction_sysvar: anchor_lang::solana_program::sysvar::instructions::ID,
+    instruction_sysvar: solana_instructions_sysvar::ID,
   }
   .to_account_metas(None);
 
@@ -139,7 +139,7 @@ pub fn schedule_impl(ctx: &mut ScheduleTaskV0, args: ScheduleTaskArgsV0) -> Resu
     mini_fanout.next_pre_task = ctx.pre_task.key();
     queue_task_v0(
       CpiContext::new_with_signer(
-        ctx.tuktuk_program.to_account_info(),
+        Tuktuk::id(),
         QueueTaskV0 {
           payer: ctx.payer.to_account_info(),
           queue_authority: ctx.queue_authority.to_account_info(),
@@ -167,7 +167,7 @@ pub fn schedule_impl(ctx: &mut ScheduleTaskV0, args: ScheduleTaskArgsV0) -> Resu
   let compiled_tx = get_task_ix(mini_fanout)?;
   queue_task_v0(
     CpiContext::new_with_signer(
-      ctx.tuktuk_program.to_account_info(),
+      Tuktuk::id(),
       QueueTaskV0 {
         payer: ctx.payer.to_account_info(),
         queue_authority: ctx.queue_authority.to_account_info(),

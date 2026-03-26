@@ -23,7 +23,7 @@ pub struct InitEntityClaimCronV0<'info> {
     bump,
   )]
   /// CHECK: Via seeds
-  pub queue_authority: AccountInfo<'info>,
+  pub queue_authority: UncheckedAccount<'info>,
   #[account(
         seeds = [b"task_queue_authority", task_queue.key().as_ref(), queue_authority.key().as_ref()],
         bump = task_queue_authority.bump_seed,
@@ -36,7 +36,7 @@ pub struct InitEntityClaimCronV0<'info> {
     bump,
   )]
   /// CHECK: Via seeds
-  pub authority: AccountInfo<'info>,
+  pub authority: UncheckedAccount<'info>,
   #[account(
     mut,
     seeds = [b"user_cron_jobs", authority.key().as_ref()],
@@ -45,17 +45,17 @@ pub struct InitEntityClaimCronV0<'info> {
   )]
   /// CHECK: Via CPI
   pub user_cron_jobs: UncheckedAccount<'info>,
-  #[account(mut)]
   /// CHECK: Via CPI
+  #[account(mut)]
   pub cron_job: UncheckedAccount<'info>,
-  #[account(mut)]
   /// CHECK: Via CPI
-  pub cron_job_name_mapping: AccountInfo<'info>,
+  #[account(mut)]
+  pub cron_job_name_mapping: UncheckedAccount<'info>,
   #[account(mut)]
   pub task_queue: Box<Account<'info, TaskQueueV0>>,
   /// CHECK: Initialized in CPI
   #[account(mut)]
-  pub task: AccountInfo<'info>,
+  pub task: UncheckedAccount<'info>,
   /// CHECK: Used to write return data
   #[account(
     mut,
@@ -63,7 +63,7 @@ pub struct InitEntityClaimCronV0<'info> {
     bump,
     seeds::program = cron_program.key()
   )]
-  pub task_return_account_1: AccountInfo<'info>,
+  pub task_return_account_1: UncheckedAccount<'info>,
   /// CHECK: Used to write return data
   #[account(
     mut,
@@ -71,7 +71,7 @@ pub struct InitEntityClaimCronV0<'info> {
     bump,
     seeds::program = cron_program.key()
   )]
-  pub task_return_account_2: AccountInfo<'info>,
+  pub task_return_account_2: UncheckedAccount<'info>,
   pub system_program: Program<'info, System>,
   pub tuktuk_program: Program<'info, Tuktuk>,
   pub cron_program: Program<'info, Cron>,
@@ -80,7 +80,7 @@ pub struct InitEntityClaimCronV0<'info> {
 pub fn handler(ctx: Context<InitEntityClaimCronV0>, args: InitEntityClaimCronArgsV0) -> Result<()> {
   initialize_cron_job_v0(
     CpiContext::new_with_signer(
-      ctx.accounts.cron_program.to_account_info(),
+      Cron::id(),
       InitializeCronJobV0 {
         cron_job: ctx.accounts.cron_job.to_account_info(),
         cron_job_name_mapping: ctx.accounts.cron_job_name_mapping.to_account_info(),

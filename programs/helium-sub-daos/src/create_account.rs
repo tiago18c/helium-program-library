@@ -1,4 +1,4 @@
-use anchor_lang::prelude::borsh::BorshSerialize;
+use anchor_lang::prelude::{borsh, borsh::BorshSerialize};
 use anchor_lang::solana_program::{
   account_info::AccountInfo,
   msg,
@@ -70,7 +70,8 @@ pub fn create_and_serialize_account_with_owner_signed<'a, T: BorshSerialize + Ac
   let (serialized_data, account_size) = if let Some(max_size) = account_data.get_max_size() {
     (None, max_size)
   } else {
-    let serialized_data = account_data.try_to_vec()?;
+    let serialized_data =
+      borsh::to_vec(account_data).map_err(|_| ProgramError::InvalidAccountData)?;
     let account_size = serialized_data.len();
     (Some(serialized_data), account_size)
   };

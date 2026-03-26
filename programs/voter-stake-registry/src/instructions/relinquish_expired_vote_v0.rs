@@ -9,13 +9,13 @@ use crate::state::*;
 pub struct RelinquishExpiredVoteV0<'info> {
   /// CHECK: Destination for refunded rent
   #[account(mut)]
-  pub rent_refund: AccountInfo<'info>,
+  pub rent_refund: UncheckedAccount<'info>,
   /// CHECK: Account may or may not be initialized (could already have been closed)
   #[account(mut)]
   pub marker: UncheckedAccount<'info>,
-  #[account(mut)]
   /// CHECK: Deserialized later
-  pub position: AccountInfo<'info>,
+  #[account(mut)]
+  pub position: UncheckedAccount<'info>,
   #[account(
     constraint = !matches!(proposal.state, ProposalState::Voting { .. })
   )]

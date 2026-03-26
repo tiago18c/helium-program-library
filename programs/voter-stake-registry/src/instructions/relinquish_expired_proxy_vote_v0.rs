@@ -8,7 +8,7 @@ use crate::state::*;
 pub struct RelinquishExpiredProxyVoteV0<'info> {
   /// CHECK: Destination for refunded rent
   #[account(mut)]
-  pub rent_refund: AccountInfo<'info>,
+  pub rent_refund: UncheckedAccount<'info>,
   #[account(
     mut,
     has_one = proposal,

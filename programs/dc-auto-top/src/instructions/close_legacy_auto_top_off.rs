@@ -49,7 +49,7 @@ pub fn close<'info>(info: AccountInfo<'info>, sol_destination: AccountInfo<'info
   **info.lamports.borrow_mut() = 0;
 
   info.assign(&system_program::ID);
-  info.realloc(0, false).map_err(Into::into)
+  info.resize(0).map_err(Into::into)
 }
 
 pub fn handler(ctx: Context<CloseLegacyAutoTopOff>) -> Result<()> {
@@ -62,7 +62,7 @@ pub fn handler(ctx: Context<CloseLegacyAutoTopOff>) -> Result<()> {
   if remaining_hnt_balance > 0 {
     anchor_spl::token::transfer(
       CpiContext::new_with_signer(
-        ctx.accounts.token_program.to_account_info(),
+        Token::id(),
         anchor_spl::token::Transfer {
           from: ctx.accounts.hnt_account.to_account_info(),
           to: ctx.accounts.authority_hnt_account.to_account_info(),
@@ -76,7 +76,7 @@ pub fn handler(ctx: Context<CloseLegacyAutoTopOff>) -> Result<()> {
 
   // Close the HNT account
   anchor_spl::token::close_account(CpiContext::new_with_signer(
-    ctx.accounts.token_program.to_account_info(),
+    Token::id(),
     anchor_spl::token::CloseAccount {
       account: ctx.accounts.hnt_account.to_account_info(),
       destination: ctx.accounts.authority.to_account_info(),
@@ -86,7 +86,7 @@ pub fn handler(ctx: Context<CloseLegacyAutoTopOff>) -> Result<()> {
   ))?;
   // Close the DC account
   anchor_spl::token::close_account(CpiContext::new_with_signer(
-    ctx.accounts.token_program.to_account_info(),
+    Token::id(),
     anchor_spl::token::CloseAccount {
       account: ctx.accounts.dc_account.to_account_info(),
       destination: ctx.accounts.authority.to_account_info(),

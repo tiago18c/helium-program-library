@@ -1,5 +1,5 @@
 use account_compression_cpi::account_compression::program::SplAccountCompression;
-use anchor_lang::{prelude::*, solana_program::hash::hash};
+use anchor_lang::prelude::*;
 use anchor_spl::{
   associated_token::AssociatedToken,
   token::{Mint, Token, TokenAccount},
@@ -15,6 +15,7 @@ use data_credits::{
 };
 use helium_sub_daos::{program::HeliumSubDaos, DaoV0, SubDaoV0};
 use shared_utils::*;
+use solana_sha256_hasher::hash;
 
 use crate::state::*;
 
@@ -125,12 +126,12 @@ impl<'info> OnboardDataOnlyIotHotspotV0<'info> {
       },
     };
 
-    CpiContext::new(self.data_credits_program.to_account_info(), cpi_accounts)
+    CpiContext::new(DataCredits::id(), cpi_accounts)
   }
 }
 
 pub fn handler<'info>(
-  ctx: Context<'_, '_, '_, 'info, OnboardDataOnlyIotHotspotV0<'info>>,
+  ctx: Context<'info, OnboardDataOnlyIotHotspotV0<'info>>,
   args: OnboardDataOnlyIotHotspotArgsV0,
 ) -> Result<()> {
   let asset_id = get_asset_id(&ctx.accounts.merkle_tree.key(), args.index.into());

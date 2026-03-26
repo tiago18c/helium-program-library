@@ -15,14 +15,14 @@ pub struct CloseEntityClaimCronV0<'info> {
   pub payer: Signer<'info>,
   /// CHECK: Just receiving funds.
   #[account(mut)]
-  pub rent_refund: AccountInfo<'info>,
+  pub rent_refund: UncheckedAccount<'info>,
   pub user_authority: Signer<'info>,
   #[account(
     seeds = [b"entity_cron_authority", user_authority.key().as_ref()],
     bump,
   )]
   /// CHECK: Via seeds
-  pub authority: AccountInfo<'info>,
+  pub authority: UncheckedAccount<'info>,
   #[account(
     mut,
     seeds = [b"user_cron_jobs", authority.key().as_ref()],
@@ -33,9 +33,9 @@ pub struct CloseEntityClaimCronV0<'info> {
   pub user_cron_jobs: UncheckedAccount<'info>,
   #[account(mut, has_one = authority)]
   pub cron_job: Box<Account<'info, CronJobV0>>,
-  #[account(mut)]
   /// CHECK: Via CPI
-  pub cron_job_name_mapping: AccountInfo<'info>,
+  #[account(mut)]
+  pub cron_job_name_mapping: UncheckedAccount<'info>,
   pub system_program: Program<'info, System>,
   pub tuktuk_program: Program<'info, Tuktuk>,
   pub cron_program: Program<'info, Cron>,
@@ -46,7 +46,7 @@ pub struct CloseEntityClaimCronV0<'info> {
         bump,
         seeds::program = cron::ID,
     )]
-  pub task_return_account_1: AccountInfo<'info>,
+  pub task_return_account_1: UncheckedAccount<'info>,
   /// CHECK: Used to write return data
   #[account(
         mut,
@@ -54,12 +54,12 @@ pub struct CloseEntityClaimCronV0<'info> {
         bump,
         seeds::program = cron::ID,
     )]
-  pub task_return_account_2: AccountInfo<'info>,
+  pub task_return_account_2: UncheckedAccount<'info>,
 }
 
 pub fn handler(ctx: Context<CloseEntityClaimCronV0>) -> Result<()> {
   close_cron_job_v0(CpiContext::new_with_signer(
-    ctx.accounts.cron_program.to_account_info(),
+    Cron::id(),
     CloseCronJobV0 {
       authority: ctx.accounts.authority.to_account_info(),
       cron_job: ctx.accounts.cron_job.to_account_info(),

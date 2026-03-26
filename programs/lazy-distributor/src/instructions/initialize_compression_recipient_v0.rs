@@ -1,7 +1,5 @@
-use account_compression_cpi::account_compression::program::SplAccountCompression;
 use anchor_lang::prelude::*;
-use bubblegum_cpi::get_asset_id;
-use shared_utils::*;
+use shared_utils::{get_asset_id, verify_compressed_nft, VerifyCompressedNftArgs};
 
 use crate::state::*;
 
@@ -14,7 +12,7 @@ pub struct InitializeCompressionRecipientArgsV0 {
 }
 
 pub fn local_get_asset_id(tree_id: Pubkey, nonce: u32) -> [u8; 32] {
-  get_asset_id(&tree_id, nonce.into()).to_bytes()
+  get_asset_id(&tree_id, nonce as u64).to_bytes()
 }
 
 #[derive(Accounts)]
@@ -47,12 +45,13 @@ pub struct InitializeCompressionRecipientV0<'info> {
   pub owner: UncheckedAccount<'info>,
   /// CHECK: delegate of the NFT
   pub delegate: UncheckedAccount<'info>,
-  pub compression_program: Program<'info, SplAccountCompression>,
+  /// CHECK: Verified as SPL Account Compression program during CPI
+  pub compression_program: UncheckedAccount<'info>,
   pub system_program: Program<'info, System>,
 }
 
 pub fn handler<'info>(
-  ctx: Context<'_, '_, '_, 'info, InitializeCompressionRecipientV0<'info>>,
+  ctx: Context<'info, InitializeCompressionRecipientV0<'info>>,
   args: InitializeCompressionRecipientArgsV0,
 ) -> Result<()> {
   verify_compressed_nft(VerifyCompressedNftArgs {

@@ -1,8 +1,6 @@
-use anchor_lang::{
-  prelude::*,
-  solana_program::sysvar::instructions::{get_instruction_relative, ID as IX_ID},
-};
+use anchor_lang::prelude::*;
 use anchor_spl::token::{transfer, Token, TokenAccount, Transfer};
+use solana_instructions_sysvar::{get_instruction_relative, ID as IX_ID};
 use tuktuk_program::{tuktuk, TaskV0};
 
 use crate::{dca_seeds, errors::ErrorCode, state::*};
@@ -34,7 +32,7 @@ pub struct LendV0<'info> {
   /// CHECK: The address check is needed because otherwise
   /// the supplied Sysvar could be anything else.
   #[account(address = IX_ID)]
-  pub instruction_sysvar: AccountInfo<'info>,
+  pub instruction_sysvar: UncheckedAccount<'info>,
 }
 
 pub fn verify_running_in_tuktuk(instruction_sysvar: AccountInfo, task_id: Pubkey) -> Result<()> {
@@ -109,7 +107,7 @@ pub fn handler(ctx: Context<LendV0>) -> Result<()> {
   // Transfer (lend) the input tokens to the lend destination so they can be swapped
   transfer(
     CpiContext::new_with_signer(
-      ctx.accounts.token_program.to_account_info(),
+      Token::id(),
       Transfer {
         from: ctx.accounts.input_account.to_account_info(),
         to: ctx.accounts.lend_destination.to_account_info(),

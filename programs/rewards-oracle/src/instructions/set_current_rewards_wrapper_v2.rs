@@ -1,4 +1,4 @@
-use anchor_lang::{prelude::*, solana_program::sysvar::instructions::ID as IX_ID};
+use anchor_lang::prelude::*;
 use helium_entity_manager::state::*;
 use lazy_distributor::{
   cpi::{accounts::SetCurrentRewardsV1, set_current_rewards_v1},
@@ -6,6 +6,7 @@ use lazy_distributor::{
   state::*,
   SetCurrentRewardsArgsV0,
 };
+use solana_instructions_sysvar::ID as IX_ID;
 
 use crate::SetCurrentRewardsWrapperArgsV1;
 
@@ -33,7 +34,7 @@ pub struct SetCurrentRewardsWrapperV2<'info> {
     seeds = ["oracle_signer".as_bytes()],
     bump
   )]
-  pub oracle_signer: AccountInfo<'info>,
+  pub oracle_signer: UncheckedAccount<'info>,
   pub lazy_distributor_program: Program<'info, LazyDistributor>,
   pub system_program: Program<'info, System>,
   /// CHECK: The address check is needed because otherwise
@@ -41,7 +42,7 @@ pub struct SetCurrentRewardsWrapperV2<'info> {
   /// The Instruction Sysvar has not been implemented
   /// in the Anchor framework yet, so this is the safe approach.
   #[account(address = IX_ID)]
-  pub sysvar_instructions: AccountInfo<'info>,
+  pub sysvar_instructions: UncheckedAccount<'info>,
 }
 
 pub fn handler(
@@ -60,12 +61,8 @@ pub fn handler(
 
   let signer_seeds: &[&[&[u8]]] = &[&["oracle_signer".as_bytes(), &[ctx.bumps.oracle_signer]]];
   set_current_rewards_v1(
-    CpiContext::new_with_signer(
-      ctx.accounts.lazy_distributor_program.to_account_info(),
-      cpi_accounts,
-      signer_seeds,
-    )
-    .with_remaining_accounts(vec![approver]),
+    CpiContext::new_with_signer(LazyDistributor::id(), cpi_accounts, signer_seeds)
+      .with_remaining_accounts(vec![approver]),
     SetCurrentRewardsArgsV0 {
       oracle_index: args.oracle_index,
       current_rewards: args.current_rewards,

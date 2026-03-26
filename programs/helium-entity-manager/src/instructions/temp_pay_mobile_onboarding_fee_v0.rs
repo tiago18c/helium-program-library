@@ -96,7 +96,7 @@ pub fn handler(ctx: Context<TempPayMobileOnboardingFeeV0>) -> Result<()> {
 
   burn_without_tracking_v0(
     CpiContext::new(
-      ctx.accounts.data_credits_program.to_account_info(),
+      DataCredits::id(),
       BurnWithoutTrackingV0 {
         burn_accounts: BurnCommonV0 {
           data_credits: ctx.accounts.dc.to_account_info(),
@@ -115,7 +115,7 @@ pub fn handler(ctx: Context<TempPayMobileOnboardingFeeV0>) -> Result<()> {
   if ctx.accounts.mobile_info.is_active {
     track_dc_onboarding_fees_v0(
       CpiContext::new_with_signer(
-        ctx.accounts.helium_sub_daos_program.to_account_info(),
+        HeliumSubDaos::id(),
         TrackDcOnboardingFeesV0 {
           hem_auth: ctx.accounts.rewardable_entity_config.to_account_info(),
           sub_dao: ctx.accounts.sub_dao.to_account_info(),

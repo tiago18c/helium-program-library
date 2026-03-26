@@ -39,17 +39,17 @@ pub struct CloseWelcomePackV0<'info> {
     mut,
     constraint = (welcome_pack.rent_refund == Pubkey::default() && rent_refund.key() == owner.key()) || rent_refund.key() == welcome_pack.rent_refund @ ErrorCode::InvalidRentRefund
   )]
-  pub rent_refund: AccountInfo<'info>,
+  pub rent_refund: UncheckedAccount<'info>,
   /// CHECK: Checked by cpi
   #[account(mut)]
-  pub merkle_tree: AccountInfo<'info>,
+  pub merkle_tree: UncheckedAccount<'info>,
   /// CHECK: Checked by cpi
   #[account(
     seeds = [merkle_tree.key().as_ref()],
     seeds::program = bubblegum_cpi::ID,
     bump,
   )]
-  pub tree_authority: AccountInfo<'info>,
+  pub tree_authority: UncheckedAccount<'info>,
   /// CHECK: Checked by cpi
   pub log_wrapper: Program<'info, Noop>,
   pub compression_program: Program<'info, SplAccountCompression>,
@@ -64,7 +64,7 @@ pub struct CloseWelcomePackV0<'info> {
 }
 
 pub fn handler<'info>(
-  ctx: Context<'_, '_, '_, 'info, CloseWelcomePackV0<'info>>,
+  ctx: Context<'info, CloseWelcomePackV0<'info>>,
   args: CloseWelcomePackArgsV0,
 ) -> Result<()> {
   if ctx.accounts.welcome_pack.id == ctx.accounts.user_welcome_packs.next_id {
@@ -78,11 +78,11 @@ pub fn handler<'info>(
   // go back to the asset owner via the standard distribution path.
   update_compression_destination_v0(
     CpiContext::new_with_signer(
-      ctx.accounts.lazy_distributor_program.to_account_info(),
+      LazyDistributor::id(),
       UpdateCompressionDestinationV0 {
         owner: welcome_pack.to_account_info().clone(),
         destination: ctx.accounts.system_program.to_account_info(),
-        merkle_tree: ctx.accounts.merkle_tree.clone(),
+        merkle_tree: ctx.accounts.merkle_tree.to_account_info(),
         compression_program: ctx.accounts.compression_program.to_account_info(),
         recipient: ctx.accounts.recipient.to_account_info(),
       },
@@ -99,11 +99,11 @@ pub fn handler<'info>(
 
   let remaining_accounts = ctx.remaining_accounts.to_vec();
   let transfer_accounts = bubblegum_cpi::bubblegum::cpi::accounts::Transfer {
-    tree_authority: ctx.accounts.tree_authority.clone(),
+    tree_authority: ctx.accounts.tree_authority.to_account_info(),
     leaf_owner: welcome_pack.to_account_info(),
     leaf_delegate: welcome_pack.to_account_info(),
     new_leaf_owner: ctx.accounts.owner.to_account_info(),
-    merkle_tree: ctx.accounts.merkle_tree.clone(),
+    merkle_tree: ctx.accounts.merkle_tree.to_account_info(),
     log_wrapper: ctx.accounts.log_wrapper.to_account_info(),
     compression_program: ctx.accounts.compression_program.to_account_info(),
     system_program: ctx.accounts.system_program.to_account_info(),

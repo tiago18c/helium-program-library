@@ -17,18 +17,18 @@ no-genesis = []
 no-entrypoint = []
 no-idl = []
 no-log-ix-name = []
+anchor-debug = []
+custom-heap = []
+custom-panic = []
 cpi = ["no-entrypoint"]
 default = []
 
-[profile.release]
-overflow-checks = true
 
 [dependencies]
 anchor-lang = { workspace = true }
 anchor-spl = { workspace = true }
 solana-zk-sdk = { workspace = true }
 bytemuck = "1.12.3"
-solana-program = { workspace = true }
 static_assertions = "1.1"
 mpl-token-metadata = { workspace = true }
 itertools = "0.10.2"
@@ -36,3 +36,6 @@ modular-governance = { workspace = true }
 shared-utils = { workspace = true }
 solana-security-txt = { workspace = true }
 default-env = { workspace = true }
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))'] }

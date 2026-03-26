@@ -62,12 +62,12 @@ impl<'info> UnstakeV0<'info> {
       to: self.to_account.to_account_info(),
       authority: self.voucher.to_account_info(),
     };
-    CpiContext::new(self.token_program.to_account_info(), cpi_accounts)
+    CpiContext::new(Token::id(), cpi_accounts)
   }
 
   fn burn_ctx(&self) -> CpiContext<'_, '_, '_, 'info, Burn<'info>> {
     CpiContext::new(
-      self.token_program.to_account_info(),
+      Token::id(),
       Burn {
         mint: self.mint.to_account_info(),
         from: self.receipt_account.to_account_info(),
@@ -78,7 +78,7 @@ impl<'info> UnstakeV0<'info> {
 
   fn close_receipt_ctx(&self) -> CpiContext<'_, '_, '_, 'info, CloseAccount<'info>> {
     CpiContext::new(
-      self.token_program.to_account_info(),
+      Token::id(),
       CloseAccount {
         account: self.receipt_account.to_account_info(),
         destination: self.sol_destination.to_account_info(),
@@ -89,7 +89,7 @@ impl<'info> UnstakeV0<'info> {
 
   fn close_stake_ctx(&self) -> CpiContext<'_, '_, '_, 'info, CloseAccount<'info>> {
     CpiContext::new(
-      self.token_program.to_account_info(),
+      Token::id(),
       CloseAccount {
         account: self.stake_account.to_account_info(),
         destination: self.sol_destination.to_account_info(),

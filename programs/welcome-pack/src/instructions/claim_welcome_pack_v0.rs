@@ -58,16 +58,16 @@ pub struct ClaimWelcomePackV0<'info> {
     // otherwise send to the rent_refund
     constraint = (welcome_pack.rent_refund != Pubkey::default() && rent_refund.key() == welcome_pack.rent_refund) || (welcome_pack.rent_refund == Pubkey::default() && rent_refund.key() == claimer.key()) @ ErrorCode::InvalidRentRefund
   )]
-  pub rent_refund: AccountInfo<'info>,
+  pub rent_refund: UncheckedAccount<'info>,
   /// CHECK: by constraint
   #[account(
     // If asset_return_address is Pubkey::default, that indicates we want to send the asset to the claimer
     // otherwise send to the asset_return_address
     constraint =  (welcome_pack.asset_return_address != Pubkey::default() && asset_return_address.key() == welcome_pack.asset_return_address) || (welcome_pack.asset_return_address == Pubkey::default() && asset_return_address.key() == claimer.key()) @ ErrorCode::InvalidAssetReturnAddress
   )]
-  pub asset_return_address: AccountInfo<'info>,
+  pub asset_return_address: UncheckedAccount<'info>,
   /// CHECK: Just needed for setting the ownwer of the mini fanout
-  pub owner: AccountInfo<'info>,
+  pub owner: UncheckedAccount<'info>,
   #[account(
     mut,
     has_one = owner,
@@ -83,28 +83,28 @@ pub struct ClaimWelcomePackV0<'info> {
   pub recipient: Box<Account<'info, RecipientV0>>,
   /// CHECK: This should either be the fanout wallet or the address if single recipient.
   #[account(mut)]
-  pub rewards_recipient: AccountInfo<'info>,
+  pub rewards_recipient: UncheckedAccount<'info>,
   /// CHECK: Needed if initializing a fanout
   #[account(mut)]
-  pub token_account: AccountInfo<'info>,
+  pub token_account: UncheckedAccount<'info>,
   /// CHECK: Just needed for CPI into mini fanout program
-  pub queue_authority: AccountInfo<'info>,
+  pub queue_authority: UncheckedAccount<'info>,
   /// CHECK: Just needed for CPI into mini fanout program
   #[account(mut)]
-  pub task_queue: AccountInfo<'info>,
+  pub task_queue: UncheckedAccount<'info>,
   /// CHECK: Just needed for CPI into mini fanout program
-  pub task_queue_authority: AccountInfo<'info>,
+  pub task_queue_authority: UncheckedAccount<'info>,
   /// CHECK: Used in CPI into mini fanout program
   #[account(mut)]
-  pub task: AccountInfo<'info>,
+  pub task: UncheckedAccount<'info>,
   /// CHECK: Used in CPI into mini fanout program
   #[account(mut)]
-  pub pre_task: AccountInfo<'info>,
+  pub pre_task: UncheckedAccount<'info>,
   /// CHECK: Checked by cpi
-  pub tree_authority: AccountInfo<'info>,
+  pub tree_authority: UncheckedAccount<'info>,
   /// CHECK: Checked by cpi
   #[account(mut)]
-  pub merkle_tree: AccountInfo<'info>,
+  pub merkle_tree: UncheckedAccount<'info>,
   pub log_wrapper: Program<'info, Noop>,
   pub compression_program: Program<'info, SplAccountCompression>,
   pub system_program: Program<'info, System>,
@@ -117,7 +117,7 @@ pub struct ClaimWelcomePackV0<'info> {
 }
 
 pub fn handler<'info>(
-  ctx: Context<'_, '_, '_, 'info, ClaimWelcomePackV0<'info>>,
+  ctx: Context<'info, ClaimWelcomePackV0<'info>>,
   args: ClaimWelcomePackArgsV0,
 ) -> Result<()> {
   require_gt!(
@@ -193,11 +193,11 @@ pub fn handler<'info>(
   );
   update_compression_destination_v0(
     CpiContext::new_with_signer(
-      ctx.accounts.lazy_distributor_program.to_account_info(),
+      LazyDistributor::id(),
       UpdateCompressionDestinationV0 {
         owner: welcome_pack.to_account_info().clone(),
         destination: ctx.accounts.rewards_recipient.to_account_info(),
-        merkle_tree: ctx.accounts.merkle_tree.clone(),
+        merkle_tree: ctx.accounts.merkle_tree.to_account_info(),
         compression_program: ctx.accounts.compression_program.to_account_info(),
         recipient: ctx.accounts.recipient.to_account_info(),
       },
@@ -214,11 +214,11 @@ pub fn handler<'info>(
 
   let remaining_accounts = ctx.remaining_accounts.to_vec();
   let transfer_accounts = bubblegum_cpi::bubblegum::cpi::accounts::Transfer {
-    tree_authority: ctx.accounts.tree_authority.clone(),
+    tree_authority: ctx.accounts.tree_authority.to_account_info(),
     leaf_owner: welcome_pack.to_account_info(),
     leaf_delegate: welcome_pack.to_account_info(),
     new_leaf_owner: ctx.accounts.asset_return_address.to_account_info(),
-    merkle_tree: ctx.accounts.merkle_tree.clone(),
+    merkle_tree: ctx.accounts.merkle_tree.to_account_info(),
     log_wrapper: ctx.accounts.log_wrapper.to_account_info(),
     compression_program: ctx.accounts.compression_program.to_account_info(),
     system_program: ctx.accounts.system_program.to_account_info(),
@@ -256,7 +256,7 @@ pub fn handler<'info>(
     // Create a fanout
     initialize_mini_fanout_v0(
       CpiContext::new_with_signer(
-        ctx.accounts.mini_fanout_program.to_account_info(),
+        MiniFanout::id(),
         InitializeMiniFanoutV0 {
           payer: ctx.accounts.claimer.to_account_info(),
           namespace: welcome_pack.to_account_info().clone(),
@@ -279,7 +279,7 @@ pub fn handler<'info>(
     // Schedule the task
     schedule_task_v0(
       CpiContext::new(
-        ctx.accounts.mini_fanout_program.to_account_info(),
+        MiniFanout::id(),
         ScheduleTaskV0 {
           payer: ctx.accounts.claimer.to_account_info(),
           mini_fanout: ctx.accounts.rewards_recipient.to_account_info(),
@@ -303,7 +303,7 @@ pub fn handler<'info>(
     // Fund the fanout so it can schedule tasks
     transfer(
       CpiContext::new(
-        ctx.accounts.system_program.to_account_info(),
+        System::id(),
         Transfer {
           from: ctx.accounts.claimer.to_account_info(),
           to: ctx.accounts.rewards_recipient.to_account_info(),

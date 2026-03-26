@@ -44,7 +44,7 @@ impl<'info> BurnCommonV0<'info> {
       authority: self.owner.to_account_info(),
     };
 
-    CpiContext::new(self.token_program.to_account_info(), cpi_accounts)
+    CpiContext::new(Token::id(), cpi_accounts)
   }
 
   pub fn thaw_ctx(&self) -> CpiContext<'_, '_, '_, 'info, ThawAccount<'info>> {
@@ -53,7 +53,7 @@ impl<'info> BurnCommonV0<'info> {
       mint: self.dc_mint.to_account_info(),
       authority: self.data_credits.to_account_info(),
     };
-    CpiContext::new(self.token_program.to_account_info(), cpi_accounts)
+    CpiContext::new(Token::id(), cpi_accounts)
   }
 
   pub fn freeze_ctx(&self) -> CpiContext<'_, '_, '_, 'info, FreezeAccount<'info>> {
@@ -62,6 +62,6 @@ impl<'info> BurnCommonV0<'info> {
       mint: self.dc_mint.to_account_info(),
       authority: self.data_credits.to_account_info(),
     };
-    CpiContext::new(self.token_program.to_account_info(), cpi_accounts)
+    CpiContext::new(Token::id(), cpi_accounts)
   }
 }

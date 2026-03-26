@@ -96,10 +96,7 @@ pub mod voter_stake_registry {
     instructions::update_registrar_authority_v0::handler(ctx, args)
   }
 
-  pub fn vote_v0<'info>(
-    ctx: Context<'_, '_, '_, 'info, VoteV0<'info>>,
-    args: VoteArgsV0,
-  ) -> Result<()> {
+  pub fn vote_v0<'info>(ctx: Context<'info, VoteV0<'info>>, args: VoteArgsV0) -> Result<()> {
     instructions::vote_v0::handler(ctx, args)
   }
 

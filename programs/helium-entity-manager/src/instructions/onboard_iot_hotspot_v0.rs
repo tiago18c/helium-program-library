@@ -125,12 +125,12 @@ impl<'info> OnboardIotHotspotV0<'info> {
       },
     };
 
-    CpiContext::new(self.data_credits_program.to_account_info(), cpi_accounts)
+    CpiContext::new(DataCredits::id(), cpi_accounts)
   }
 }
 
 pub fn handler<'info>(
-  ctx: Context<'_, '_, '_, 'info, OnboardIotHotspotV0<'info>>,
+  ctx: Context<'info, OnboardIotHotspotV0<'info>>,
   args: OnboardIotHotspotArgsV0,
 ) -> Result<()> {
   let asset_id = get_asset_id(&ctx.accounts.merkle_tree.key(), args.index.into());

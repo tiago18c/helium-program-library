@@ -36,13 +36,13 @@ pub mod dc_auto_top {
   }
 
   pub fn top_off_dc_v0<'info>(
-    ctx: Context<'_, '_, '_, 'info, TopOffDcV0<'info>>,
+    ctx: Context<'info, TopOffDcV0<'info>>,
   ) -> Result<tuktuk_program::RunTaskReturnV0> {
     instructions::top_off_dc_v0::handler(ctx)
   }
 
   pub fn top_off_hnt_v0<'info>(
-    ctx: Context<'_, '_, '_, 'info, TopOffHntV0<'info>>,
+    ctx: Context<'info, TopOffHntV0<'info>>,
   ) -> Result<tuktuk_program::RunTaskReturnV0> {
     instructions::top_off_hnt_v0::handler(ctx)
   }

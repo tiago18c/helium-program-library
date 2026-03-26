@@ -1,7 +1,7 @@
 use std::{cmp::max, vec};
 
+use anchor_lang::solana_program::instruction::Instruction;
 use anchor_lang::{prelude::*, system_program, InstructionData};
-use spl_token::solana_program::instruction::Instruction;
 use tuktuk_program::{
   compile_transaction, RunTaskReturnV0, TaskReturnV0, TransactionSourceV0, TriggerV0,
 };

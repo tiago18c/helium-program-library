@@ -119,7 +119,7 @@ impl<'info> InitializePositionV0<'info> {
       to: self.position_token_account.to_account_info(),
       authority: self.position.to_account_info(),
     };
-    CpiContext::new(self.token_program.to_account_info(), cpi_accounts)
+    CpiContext::new(Token::id(), cpi_accounts)
   }
 
   fn freeze_ctx(&self) -> CpiContext<'_, '_, '_, 'info, FreezeAccount<'info>> {
@@ -128,7 +128,7 @@ impl<'info> InitializePositionV0<'info> {
       mint: self.mint.to_account_info(),
       authority: self.position.to_account_info(),
     };
-    CpiContext::new(self.token_program.to_account_info(), cpi_accounts)
+    CpiContext::new(Token::id(), cpi_accounts)
   }
 }
 
@@ -186,11 +186,7 @@ pub fn handler(ctx: Context<InitializePositionV0>, args: InitializePositionArgsV
 
   create_metadata_accounts_v3(
     CpiContext::new_with_signer(
-      ctx
-        .accounts
-        .token_metadata_program
-        .to_account_info()
-        .clone(),
+      Metadata::id(),
       CreateMetadataAccountsV3 {
         metadata: ctx.accounts.metadata.to_account_info().clone(),
         mint: ctx.accounts.mint.to_account_info().clone(),
@@ -227,11 +223,7 @@ pub fn handler(ctx: Context<InitializePositionV0>, args: InitializePositionArgsV
 
   verify_sized_collection_item(
     CpiContext::new_with_signer(
-      ctx
-        .accounts
-        .token_metadata_program
-        .to_account_info()
-        .clone(),
+      Metadata::id(),
       VerifySizedCollectionItem {
         payer: ctx.accounts.payer.to_account_info().clone(),
         metadata: ctx.accounts.metadata.to_account_info().clone(),

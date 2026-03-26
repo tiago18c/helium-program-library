@@ -1,13 +1,12 @@
 use anchor_lang::{
   prelude::{Pubkey, *},
-  solana_program::{
-    instruction::Instruction,
-    pubkey,
-    sysvar::instructions::{load_current_index_checked, load_instruction_at_checked, ID as IX_ID},
-  },
+  solana_program::instruction::Instruction,
   Discriminator,
 };
 use shared_utils::resize_to_fit;
+use solana_instructions_sysvar::{
+  load_current_index_checked, load_instruction_at_checked, ID as IX_ID,
+};
 
 use crate::{ed25519::*, error::ErrorCode, state::*, SetCurrentRewardsArgsV0};
 
@@ -30,7 +29,7 @@ pub struct SetCurrentRewardsV1<'info> {
   /// The Instruction Sysvar has not been implemented
   /// in the Anchor framework yet, so this is the safe approach.
   #[account(address = IX_ID)]
-  pub sysvar_instructions: AccountInfo<'info>,
+  pub sysvar_instructions: UncheckedAccount<'info>,
   pub system_program: Program<'info, System>,
 }
 

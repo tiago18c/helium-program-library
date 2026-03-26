@@ -43,7 +43,7 @@ pub struct IssueIotOperationsFundV0<'info> {
   )]
   pub key_to_asset: Box<Account<'info, KeyToAssetV0>>,
   /// CHECK: Used in cpi
-  pub recipient: AccountInfo<'info>,
+  pub recipient: UncheckedAccount<'info>,
   #[account(
     init_if_needed,
     payer = payer,
@@ -90,7 +90,7 @@ impl<'info> IssueIotOperationsFundV0<'info> {
       to: self.recipient_account.to_account_info(),
       authority: self.authority.to_account_info(),
     };
-    CpiContext::new(self.token_program.to_account_info(), cpi_accounts)
+    CpiContext::new(Token::id(), cpi_accounts)
   }
 }
 
@@ -109,11 +109,7 @@ pub fn handler(ctx: Context<IssueIotOperationsFundV0>) -> Result<()> {
   let signer_seeds: &[&[&[u8]]] = &[entity_creator_seeds];
   create_metadata_accounts_v3(
     CpiContext::new_with_signer(
-      ctx
-        .accounts
-        .token_metadata_program
-        .to_account_info()
-        .clone(),
+      Metadata::id(),
       CreateMetadataAccountsV3 {
         metadata: ctx.accounts.metadata.to_account_info().clone(),
         mint: ctx.accounts.mint.to_account_info().clone(),
@@ -149,11 +145,7 @@ pub fn handler(ctx: Context<IssueIotOperationsFundV0>) -> Result<()> {
 
   create_master_edition_v3(
     CpiContext::new_with_signer(
-      ctx
-        .accounts
-        .token_metadata_program
-        .to_account_info()
-        .clone(),
+      Metadata::id(),
       CreateMasterEditionV3 {
         edition: ctx.accounts.master_edition.to_account_info().clone(),
         mint: ctx.accounts.mint.to_account_info().clone(),

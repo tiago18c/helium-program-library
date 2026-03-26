@@ -39,7 +39,7 @@ pub fn handler(ctx: Context<MintV0>, args: MintArgsV0) -> Result<()> {
 
   mint_to(
     CpiContext::new_with_signer(
-      ctx.accounts.token_program.to_account_info(),
+      Token::id(),
       MintTo {
         mint: ctx.accounts.mint.to_account_info(),
         to: ctx.accounts.to.to_account_info(),

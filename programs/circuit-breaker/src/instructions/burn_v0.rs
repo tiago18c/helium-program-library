@@ -38,7 +38,7 @@ pub fn handler(ctx: Context<BurnV0>, args: BurnArgsV0) -> Result<()> {
 
   burn(
     CpiContext::new_with_signer(
-      ctx.accounts.token_program.to_account_info(),
+      Token::id(),
       Burn {
         mint: ctx.accounts.mint.to_account_info(),
         authority: circuit_breaker.to_account_info(),

@@ -19,7 +19,7 @@
     "poll-blocks": "ts-node-dev --project tsconfig.cjs.json src/blockPoller.ts"
   },
   "dependencies": {
-    "@coral-xyz/anchor": "^0.31.0",
+    "@anchor-lang/core": "^1.0.0-rc.5",
     "@helium/lazy-distributor-sdk": "^0.11.11",
     "@helium/spl-utils": "^0.11.11",
     "@solana/spl-token": "^0.3.8",

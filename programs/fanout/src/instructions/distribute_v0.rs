@@ -57,7 +57,7 @@ impl<'info> DistributeV0<'info> {
       to: self.to_account.to_account_info(),
       authority: self.fanout.to_account_info(),
     };
-    CpiContext::new(self.token_program.to_account_info(), cpi_accounts)
+    CpiContext::new(Token::id(), cpi_accounts)
   }
 }
 

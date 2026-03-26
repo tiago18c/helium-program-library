@@ -46,7 +46,7 @@ pub struct InitializeTreasuryManagementV0<'info> {
     seeds::program = circuit_breaker_program.key(),
     bump,
   )]
-  pub circuit_breaker: AccountInfo<'info>,
+  pub circuit_breaker: UncheckedAccount<'info>,
   #[account(
     init_if_needed,
     payer = payer,
@@ -66,7 +66,7 @@ pub fn handler(
 ) -> Result<()> {
   initialize_account_windowed_breaker_v0(
     CpiContext::new_with_signer(
-      ctx.accounts.circuit_breaker_program.to_account_info(),
+      CircuitBreaker::id(),
       InitializeAccountWindowedBreakerV0 {
         payer: ctx.accounts.payer.to_account_info(),
         circuit_breaker: ctx.accounts.circuit_breaker.to_account_info(),

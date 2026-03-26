@@ -5,6 +5,9 @@ overflow-checks = true
 members = [
   "programs/*",
   "utils/modular-governance",
+  "vendor/bubblegum-cpi",
+  "vendor/account-compression-cpi",
+  "vendor/tuktuk-program",
 ]
 
 exclude = [
@@ -21,14 +24,15 @@ exclude = [
   "utils/pyth_solana_receiver_sdk",
   "utils/atomic-data-publisher",
 ]
+resolver = "2"
 
 [workspace.dependencies]
-anchor-lang = { version = "0.31.1", features = ["init-if-needed"] }
-anchor-spl = { version = "0.31.1", features = ["mint", "token", "metadata"] }
-mpl-token-metadata = { version = "5.1.0" }
-account-compression-cpi = { rev = "1584d8e", git = "https://github.com/helium/account-compression-anchor-gen.git", features = ["cpi", "no-entrypoint"]}
-solana-program = "2.2.1"
-bubblegum-cpi = { rev = "1584d8e", git = "https://github.com/helium/account-compression-anchor-gen.git", features = ["cpi", "no-entrypoint"]}
+anchor-lang = { version = "=1.0.0-rc.5", features = ["init-if-needed"] }
+anchor-spl = { version = "=1.0.0-rc.5", features = ["mint", "token", "metadata"] }
+mpl-token-metadata = { version = "=5.1.2-alpha.2" }
+account-compression-cpi = { path = "./vendor/account-compression-cpi", features = ["cpi", "no-entrypoint"]}
+solana-program = "^4"
+bubblegum-cpi = { path = "./vendor/bubblegum-cpi", features = ["cpi", "no-entrypoint"]}
 solana-security-txt = "1.1.1"
 default-env = { path = "./utils/default-env" }
 shared-utils = { path = "./utils/shared-utils" }
@@ -46,10 +50,20 @@ data-credits = { path = "./programs/data-credits" }
 pyth-solana-receiver-sdk = { path = "./utils/pyth_solana_receiver_sdk" }
 pythnet-sdk = "=2.3.1"
 tuktuk-sdk = { version = "0.3.2" }
-tuktuk-program = { version = "0.3.2" }
+tuktuk-program = { path = "./vendor/tuktuk-program" }
 modular-governance = { path = "./utils/modular-governance" }
-solana-zk-sdk = "2.2.3"
+solana-zk-sdk = "^5"
+solana-keccak-hasher = "^3"
+solana-sha256-hasher = "^3"
+solana-instructions-sysvar = "^3"
+solana-sdk-ids = "^3"
 tuktuk = "0"
 clockwork-cron = "2.0.19"
 chrono = "0.4.39"
 bytemuck = "1.14.0"
+
+[workspace.lints.rust.unexpected_cfgs]
+level = "warn"
+check-cfg = [
+    'cfg(target_os, values("solana"))',
+]

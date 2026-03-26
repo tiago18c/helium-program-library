@@ -2,7 +2,9 @@ use std::io::Write;
 
 use anchor_lang::{
   prelude::*,
-  solana_program::{entrypoint::MAX_PERMITTED_DATA_INCREASE, program::invoke, system_instruction},
+  solana_program::{
+    account_info::MAX_PERMITTED_DATA_INCREASE, program::invoke, system_instruction,
+  },
 };
 
 use crate::error::ErrorCode;
@@ -49,7 +51,7 @@ pub fn resize_to_fit<'info, T: AccountSerialize + AccountDeserialize + Owner + C
     ],
   )?;
 
-  account.to_account_info().realloc(new_size, false)?;
+  account.to_account_info().resize(new_size)?;
 
   Ok(())
 }
@@ -100,7 +102,7 @@ pub fn resize_to_fit_pda<'info, T: AccountSerialize + AccountDeserialize + Owner
     total_change = -(lamports_diff as i64);
   }
 
-  account.to_account_info().realloc(new_size, false)?;
+  account.to_account_info().resize(new_size)?;
 
   Ok(total_change)
 }

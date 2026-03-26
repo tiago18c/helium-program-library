@@ -38,7 +38,7 @@ pub mod mini_fanout {
   }
 
   pub fn distribute_v0<'info>(
-    ctx: Context<'_, '_, '_, 'info, DistributeV0<'info>>,
+    ctx: Context<'info, DistributeV0<'info>>,
   ) -> Result<tuktuk_program::RunTaskReturnV0> {
     instructions::distribute_v0::handler(ctx)
   }

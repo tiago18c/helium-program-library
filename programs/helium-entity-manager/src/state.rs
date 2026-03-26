@@ -325,7 +325,7 @@ macro_rules! iot_info_seeds {
     &[
       "iot_info".as_bytes(),
       $rewardable_entity_config.key().as_ref(),
-      &anchor_lang::solana_program::hash::hash(&$entity_key).to_bytes(),
+      &solana_sha256_hasher::hash(&$entity_key).to_bytes(),
       &[$iot_info.bump_seed],
     ]
   };
@@ -337,7 +337,7 @@ macro_rules! mobile_info_seeds {
     &[
       "mobile_info".as_bytes(),
       $rewardable_entity_config.key().as_ref(),
-      &anchor_lang::solana_program::hash::hash(&$entity_key).to_bytes(),
+      &solana_sha256_hasher::hash(&$entity_key).to_bytes(),
       &[$mobile_info.bump_seed],
     ]
   };
@@ -349,7 +349,7 @@ macro_rules! key_to_asset_seeds {
     &[
       "key_to_asset".as_bytes(),
       $key_to_asset.dao.as_ref(),
-      &anchor_lang::solana_program::hash::hash(&$key_to_asset.entity_key[..]).to_bytes(),
+      &solana_sha256_hasher::hash(&$key_to_asset.entity_key[..]).to_bytes(),
       &[$key_to_asset.bump_seed],
     ]
   };

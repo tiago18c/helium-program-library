@@ -9,13 +9,13 @@ pub fn close<'info>(info: AccountInfo<'info>, sol_destination: AccountInfo<'info
   **info.lamports.borrow_mut() = 0;
 
   info.assign(&system_program::ID);
-  info.realloc(0, false).map_err(Into::into)
+  info.resize(0).map_err(Into::into)
 }
 
 #[derive(Accounts)]
 pub struct CloseCanopyV0<'info> {
-  #[account(mut)]
   /// CHECK: Just receiving funds
+  #[account(mut)]
   pub refund: UncheckedAccount<'info>,
   pub authority: Signer<'info>,
   #[account(
